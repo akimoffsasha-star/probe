@@ -4,7 +4,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -23,6 +23,18 @@ def _current_kyiv_date() -> str:
 
 def _current_kyiv_timestamp() -> str:
     return datetime.now(KYIV_TZ).strftime("%d.%m.%Y %H:%M:%S")
+
+
+def _dedupe_by(items: list[dict[str, Any]], key_fn: Callable[[dict[str, Any]], str]) -> list[dict[str, Any]]:
+    seen: set[str] = set()
+    out: list[dict[str, Any]] = []
+    for item in items:
+        key = key_fn(item).strip().lower()
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(item)
+    return out
 
 
 def validate_dashboard_payload(payload: dict[str, Any]) -> list[str]:
@@ -85,8 +97,6 @@ def _fetch_table(supabase_url: str, api_key: str, table: str, order_by: str = "s
         "apikey": api_key,
         "Accept": "application/json",
     }
-    # Authorization: Bearer потрібен лише для JWT-ключів (eyJ...);
-    # для нових ключів sb_publishable_* / sb_secret_* достатньо заголовка apikey.
     if api_key.count(".") == 2:
         headers["Authorization"] = f"Bearer {api_key}"
 
@@ -107,74 +117,68 @@ def _try_fetch_optional_table(supabase_url: str, api_key: str, table: str, order
         return None
 
 
-def _build_vessels_from_portsecurity(
+def _build_vessels_summary_and_breakdown(
     supabase_url: str,
     api_key: str,
-    computed_summary: dict[str, int],
+    breakdown_rows: list[dict[str, Any]],
     fallback_summary: dict[str, Any],
     fallback_breakdown: list[dict[str, Any]],
 ) -> tuple[dict[str, int], list[dict[str, Any]]]:
     """
-    Якщо в Supabase заповнені таблиці PortSecurity (`convention_vessels` або `vessels_annual_stats`),
-    формує показники суден та ISSC; інакше використовує дані з `vessel_breakdown` / fallback.
+    Пріоритет:
+    1. Поіменний реєстр `convention_vessels` (якщо містить активні судна).
+    2. Розбивка по категоріях `vessel_breakdown` (дедуплікована).
+    3. Локальний fallback.
     """
     conv_rows = _try_fetch_optional_table(supabase_url, api_key, "convention_vessels", "id.asc")
     if conv_rows:
-        active_rows = [r for r in conv_rows if r.get("is_active") is not False]
-        total_v = len(active_rows)
-        bad_tokens = ("недійсн", "анульов", "призупин", "відмов")
-        issc_cnt = sum(
-            1
-            for r in active_rows
-            if str(r.get("cert_expiry") or "").strip()
-            and not any(bad in str(r.get("conclusion") or "").lower() for bad in bad_tokens)
+        active_rows = _dedupe_by(
+            [r for r in conv_rows if r.get("is_active") is not False],
+            lambda r: str(r.get("name") or r.get("id") or ""),
         )
-        return (
-            {"total": total_v, "isscIssued": issc_cnt},
-            [
-                {
-                    "category": "Конвенційні судна під прапором України (реєстр PortSecurity / SOLAS гл. XI-2)",
-                    "total": total_v,
-                    "issc": issc_cnt,
-                    "flag": "Україна",
-                    "note": f"Активних записів у convention_vessels: {total_v} (із чинним свідоцтвом: {issc_cnt})",
-                }
-            ],
-        )
+        if active_rows:
+            total_v = len(active_rows)
+            bad_tokens = ("недійсн", "анульов", "призупин", "відмов")
+            issc_cnt = sum(
+                1
+                for r in active_rows
+                if str(r.get("cert_expiry") or "").strip()
+                and not any(bad in str(r.get("conclusion") or "").lower() for bad in bad_tokens)
+            )
+            return (
+                {"total": total_v, "isscIssued": issc_cnt},
+                [
+                    {
+                        "category": "Конвенційні судна під прапором України (реєстр PortSecurity / SOLAS гл. XI-2)",
+                        "total": total_v,
+                        "issc": issc_cnt,
+                        "flag": "Україна",
+                        "note": f"Активних записів у convention_vessels: {total_v} (із чинним свідоцтвом: {issc_cnt})",
+                    }
+                ],
+            )
 
-    effective_summary = (
-        computed_summary
-        if computed_summary.get("total", 0) > 0
-        else {
+    clean_rows = _dedupe_by(
+        breakdown_rows,
+        lambda r: f"{r.get('category', '')}|{r.get('flag', '')}",
+    )
+    if clean_rows:
+        total_v = sum(int(v["total"]) for v in clean_rows)
+        total_issc = sum(int(v["issc"]) for v in clean_rows)
+        if total_v > 0:
+            return {"total": total_v, "isscIssued": total_issc}, clean_rows
+
+    clean_fallback = [
+        r for r in fallback_breakdown
+        if "vessels_annual_stats" not in str(r.get("note") or "")
+    ]
+    return (
+        {
             "total": int(fallback_summary.get("total", 0)),
             "isscIssued": int(fallback_summary.get("isscIssued", 0)),
-        }
+        },
+        _dedupe_by(clean_fallback, lambda r: f"{r.get('category', '')}|{r.get('flag', '')}"),
     )
-
-    annual_rows = _try_fetch_optional_table(supabase_url, api_key, "vessels_annual_stats", "year.desc")
-    if annual_rows:
-        latest_year = max((int(r["year"]) for r in annual_rows if r.get("year") is not None), default=None)
-        if latest_year is not None:
-            yr_rows = sorted(
-                (r for r in annual_rows if int(r.get("year") or 0) == latest_year),
-                key=lambda x: int(x.get("metric_order") or 0),
-            )
-            if yr_rows:
-                mapped = []
-                for idx, r in enumerate(yr_rows, start=1):
-                    val = int(r.get("metric_value") or r.get("total_vessels") or 0)
-                    mapped.append(
-                        {
-                            "category": str(r.get("metric_name") or f"Показник {idx}"),
-                            "total": val,
-                            "issc": val,
-                            "flag": "Україна",
-                            "note": f"Звітний рік {latest_year} (vessels_annual_stats)",
-                        }
-                    )
-                return effective_summary, mapped
-
-    return effective_summary, fallback_breakdown
 
 
 def build_payload_from_supabase(supabase_url: str, api_key: str, fallback: dict[str, Any]) -> dict[str, Any]:
@@ -183,73 +187,88 @@ def build_payload_from_supabase(supabase_url: str, api_key: str, fallback: dict[
         raise RuntimeError("Table sar_metrics returned no rows.")
     m = metrics_rows[0]
 
-    op_ports = [
-        {
-            "id": r["id"],
-            "name": r["name"],
-            "locode": r["locode"],
-            "statusType": r["status_type"],
-            "statusLabel": r["status_label"],
-            "format": r["format_work"],
-            "berthsActive": r["berths_active"],
-            "draftMax": r["draft_max"],
-            "note": r["note"],
-        }
-        for r in _fetch_table(supabase_url, api_key, "operating_ports", "sort_order.asc")
-    ]
+    op_ports = _dedupe_by(
+        [
+            {
+                "id": r["id"],
+                "name": r["name"],
+                "locode": r["locode"],
+                "statusType": r["status_type"],
+                "statusLabel": r["status_label"],
+                "format": r["format_work"],
+                "berthsActive": r["berths_active"],
+                "draftMax": r["draft_max"],
+                "note": r["note"],
+            }
+            for r in _fetch_table(supabase_url, api_key, "operating_ports", "sort_order.asc")
+        ],
+        lambda p: str(p.get("id") or p.get("locode") or p.get("name") or ""),
+    )
 
-    ch_rows = [
-        {
-            "id": r["id"],
-            "name": r["name"],
-            "shortDesc": r["short_desc"],
-            "statusType": r["status_type"],
-            "statusLabel": r["status_label"],
-            "maxDraft": r["max_draft"],
-            "mode": r["mode"],
-            "details": r["details"],
-        }
-        for r in _fetch_table(supabase_url, api_key, "channels_status", "sort_order.asc")
-    ]
+    ch_rows = _dedupe_by(
+        [
+            {
+                "id": r["id"],
+                "name": r["name"],
+                "shortDesc": r["short_desc"],
+                "statusType": r["status_type"],
+                "statusLabel": r["status_label"],
+                "maxDraft": r["max_draft"],
+                "mode": r["mode"],
+                "details": r["details"],
+            }
+            for r in _fetch_table(supabase_url, api_key, "channels_status", "sort_order.asc")
+        ],
+        lambda c: str(c.get("id") or c.get("name") or ""),
+    )
 
-    ports_reg = [
-        {
-            "name": r["name"],
-            "locode": r["locode"],
-            "basin": r["basin"],
-            "status": r["status"],
-            "statusLabel": r["status_label"],
-            "facilities": int(r["facilities_count"]),
-            "note": r["note"],
-        }
-        for r in _fetch_table(supabase_url, api_key, "seaports", "sort_order.asc")
-    ]
+    ports_reg = _dedupe_by(
+        [
+            {
+                "name": r["name"],
+                "locode": r["locode"],
+                "basin": r["basin"],
+                "status": r["status"],
+                "statusLabel": r["status_label"],
+                "facilities": int(r["facilities_count"]),
+                "note": r["note"],
+            }
+            for r in _fetch_table(supabase_url, api_key, "seaports", "sort_order.asc")
+        ],
+        lambda p: str(p.get("locode") or p.get("name") or ""),
+    )
 
-    fac_rows = [
-        {
-            "id": r["id"],
-            "name": r["name"],
-            "port": r["port_name"],
-            "status": r["status"],
-            "statusLabel": r["status_label"],
-            "secLevel": r["security_level"],
-            "actCode": r["act_code"],
-            "actValid": bool(r["act_valid"]),
-            "planStatus": r["plan_status"],
-            "planLabel": r["plan_label"],
-        }
-        for r in _fetch_table(supabase_url, api_key, "port_facilities", "sort_order.asc")
-    ]
+    fac_rows = _dedupe_by(
+        [
+            {
+                "id": r["id"],
+                "name": r["name"],
+                "port": r["port_name"],
+                "status": r["status"],
+                "statusLabel": r["status_label"],
+                "secLevel": r["security_level"],
+                "actCode": r["act_code"],
+                "actValid": bool(r["act_valid"]),
+                "planStatus": r["plan_status"],
+                "planLabel": r["plan_label"],
+            }
+            for r in _fetch_table(supabase_url, api_key, "port_facilities", "sort_order.asc")
+        ],
+        lambda f: str(f.get("id") or f"{f.get('port', '')}|{f.get('name', '')}"),
+    )
 
-    units_rows = [
-        {
-            "unit": r["unit_name"],
-            "base": r["base_name"],
-            "status": r["status"],
-            "readiness": r["readiness"],
-        }
-        for r in _fetch_table(supabase_url, api_key, "sar_units", "sort_order.asc")
-    ]
+    units_rows = _dedupe_by(
+        [
+            {
+                "unit": r["unit_name"],
+                "base": r["base_name"],
+                "status": r["status"],
+                "readiness": r["readiness"],
+            }
+            for r in _fetch_table(supabase_url, api_key, "sar_units", "sort_order.asc")
+        ],
+        lambda u: f"{u.get('unit', '')}|{u.get('base', '')}",
+    )
 
     kpi_details: dict[str, Any] = {
         key: {"title": base_block.get("title", key), "events": []}
@@ -270,6 +289,11 @@ def build_payload_from_supabase(supabase_url: str, api_key: str, fallback: dict[
                 "status": r["status_label"],
             }
         )
+    for k, block in kpi_details.items():
+        block["events"] = _dedupe_by(
+            block["events"],
+            lambda ev: f"{ev.get('time', '')}|{ev.get('vessel', '')}|{ev.get('action', '')}",
+        )
 
     vessels_rows = [
         {
@@ -282,14 +306,12 @@ def build_payload_from_supabase(supabase_url: str, api_key: str, fallback: dict[
         for r in _fetch_table(supabase_url, api_key, "vessel_breakdown", "sort_order.asc")
     ]
 
-    total_v = sum(v["total"] for v in vessels_rows)
-    total_issc = sum(v["issc"] for v in vessels_rows)
-    vessels_summary, vessels_rows = _build_vessels_from_portsecurity(
+    vessels_summary, final_vessels_rows = _build_vessels_summary_and_breakdown(
         supabase_url,
         api_key,
-        {"total": total_v, "isscIssued": total_issc},
+        vessels_rows,
         fallback.get("vesselsSummary") or {},
-        vessels_rows or fallback["vesselBreakdown"],
+        fallback.get("vesselBreakdown") or [],
     )
 
     return {
@@ -318,7 +340,7 @@ def build_payload_from_supabase(supabase_url: str, api_key: str, fallback: dict[
         "portFacilities": fac_rows or fallback["portFacilities"],
         "sarUnits": units_rows or fallback["sarUnits"],
         "sarKpiDetails": kpi_details,
-        "vesselBreakdown": vessels_rows or fallback["vesselBreakdown"],
+        "vesselBreakdown": final_vessels_rows,
     }
 
 

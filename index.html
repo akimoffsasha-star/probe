@@ -1212,6 +1212,21 @@
         }
       }
 
+      function dedupeBy(list, keyFn) {
+        if (!Array.isArray(list)) return [];
+        var seen = Object.create(null);
+        var out = [];
+        for (var i = 0; i < list.length; i++) {
+          var item = list[i];
+          if (!item || typeof item !== 'object') continue;
+          var k = String(keyFn(item) || '').trim().toLowerCase();
+          if (!k || seen[k]) continue;
+          seen[k] = true;
+          out.push(item);
+        }
+        return out;
+      }
+
       function applyDataset(data) {
         if (!data || typeof data !== 'object') return;
         if (typeof data.reference_date === 'string' && data.reference_date.trim()) {
@@ -1226,23 +1241,55 @@
         if (data.sar && typeof data.sar === 'object') {
           state.sar = Object.assign({}, state.sar, data.sar);
         }
-        if (Array.isArray(data.operatingPorts)) state.operatingPorts = data.operatingPorts;
-        if (Array.isArray(data.channels)) state.channels = data.channels;
-        if (Array.isArray(data.allPortsRegistry)) state.allPortsRegistry = data.allPortsRegistry;
-        if (Array.isArray(data.portFacilities)) state.portFacilities = data.portFacilities;
-        if (Array.isArray(data.sarUnits)) state.sarUnits = data.sarUnits;
-        if (data.sarKpiDetails && typeof data.sarKpiDetails === 'object') state.sarKpiDetails = data.sarKpiDetails;
-        if (Array.isArray(data.vesselBreakdown)) state.vesselBreakdown = data.vesselBreakdown;
+        if (Array.isArray(data.operatingPorts)) {
+          state.operatingPorts = dedupeBy(data.operatingPorts, function (p) { return p.id || p.locode || p.name; });
+        }
+        if (Array.isArray(data.channels)) {
+          state.channels = dedupeBy(data.channels, function (c) { return c.id || c.name; });
+        }
+        if (Array.isArray(data.allPortsRegistry)) {
+          state.allPortsRegistry = dedupeBy(data.allPortsRegistry, function (p) { return p.locode || p.name; });
+        }
+        if (Array.isArray(data.portFacilities)) {
+          state.portFacilities = dedupeBy(data.portFacilities, function (f) { return f.id || (f.port + '|' + f.name); });
+        }
+        if (Array.isArray(data.sarUnits)) {
+          state.sarUnits = dedupeBy(data.sarUnits, function (u) { return (u.unit || '') + '|' + (u.base || ''); });
+        }
+        if (data.sarKpiDetails && typeof data.sarKpiDetails === 'object') {
+          var cleanKpi = {};
+          Object.keys(data.sarKpiDetails).forEach(function (k) {
+            var block = data.sarKpiDetails[k] || {};
+            cleanKpi[k] = {
+              title: block.title || k,
+              events: dedupeBy(block.events || [], function (ev) {
+                return (ev.time || '') + '|' + (ev.vessel || '') + '|' + (ev.action || '');
+              })
+            };
+          });
+          state.sarKpiDetails = cleanKpi;
+        }
 
-        if (data.vesselsSummary && typeof data.vesselsSummary === 'object') {
+        if (Array.isArray(data.vesselBreakdown)) {
+          var hasAnnualStatsNoise = data.vesselBreakdown.some(function (v) {
+            return String(v.note || '').indexOf('vessels_annual_stats') !== -1;
+          });
+          if (!hasAnnualStatsNoise) {
+            state.vesselBreakdown = dedupeBy(data.vesselBreakdown, function (v) {
+              return (v.category || '') + '|' + (v.flag || '');
+            });
+          }
+        }
+
+        if (data.vesselsSummary && typeof data.vesselsSummary === 'object' && Number(data.vesselsSummary.total) > 0) {
           state.vesselsSummary = {
             total: Number(data.vesselsSummary.total) || 0,
             isscIssued: Number(data.vesselsSummary.isscIssued) || 0
           };
-        } else if (Array.isArray(data.vesselBreakdown) && data.vesselBreakdown.length) {
-          var vSum = data.vesselBreakdown.reduce(function (acc, v) { return acc + (Number(v.total) || 0); }, 0);
-          var iSum = data.vesselBreakdown.reduce(function (acc, v) { return acc + (Number(v.issc) || 0); }, 0);
-          if (vSum > 0 || !state.vesselsSummary.total) {
+        } else if (state.vesselBreakdown.length) {
+          var vSum = state.vesselBreakdown.reduce(function (acc, v) { return acc + (Number(v.total) || 0); }, 0);
+          var iSum = state.vesselBreakdown.reduce(function (acc, v) { return acc + (Number(v.issc) || 0); }, 0);
+          if (vSum > 0) {
             state.vesselsSummary = { total: vSum, isscIssued: iSum };
           }
         }
@@ -1822,8 +1869,7 @@
             fetchSupabaseTable('sar_units', 'sort_order.asc'),
             fetchSupabaseTable('sar_kpi_events', 'sort_order.asc'),
             fetchSupabaseTable('vessel_breakdown', 'sort_order.asc'),
-            tryFetchOptionalTable('convention_vessels', 'id.asc'),
-            tryFetchOptionalTable('vessels_annual_stats', 'year.desc')
+            tryFetchOptionalTable('convention_vessels', 'id.asc')
           ]);
 
           var mRows = results[0];
@@ -1859,42 +1905,25 @@
 
           var vesselsSummary = null;
           var convRows = results[8];
-          var annualRows = results[9];
-
           if (Array.isArray(convRows) && convRows.length > 0) {
-            var activeConv = convRows.filter(function (r) { return r.is_active !== false; });
-            var isscCnt = activeConv.filter(function (r) {
-              var certExp = String(r.cert_expiry || '').trim();
-              var concl = String(r.conclusion || '').toLowerCase();
-              return certExp && !/(недійсн|анульов|призупин|відмов)/.test(concl);
-            }).length;
-            vesselsSummary = { total: activeConv.length, isscIssued: isscCnt };
-            vesselsList = [{
-              category: 'Конвенційні судна під прапором України (convention_vessels)',
-              total: activeConv.length,
-              issc: isscCnt,
-              flag: 'Україна',
-              note: 'Активних записів: ' + activeConv.length
-            }];
-          } else if (Array.isArray(annualRows) && annualRows.length > 0) {
-            var maxYear = annualRows.reduce(function (mx, r) {
-              var y = Number(r.year) || 0;
-              return y > mx ? y : mx;
-            }, 0);
-            var yrRows = annualRows
-              .filter(function (r) { return (Number(r.year) || 0) === maxYear; })
-              .sort(function (a, b) { return (Number(a.metric_order) || 0) - (Number(b.metric_order) || 0); });
-            if (yrRows.length > 0) {
-              vesselsList = yrRows.map(function (r, idx) {
-                var val = Number(r.metric_value || r.total_vessels) || 0;
-                return {
-                  category: String(r.metric_name || ('Показник ' + (idx + 1))),
-                  total: val,
-                  issc: val,
-                  flag: 'Україна',
-                  note: 'Звітний рік ' + maxYear + ' (vessels_annual_stats)'
-                };
-              });
+            var activeConv = dedupeBy(
+              convRows.filter(function (r) { return r.is_active !== false; }),
+              function (r) { return r.name || r.id; }
+            );
+            if (activeConv.length > 0) {
+              var isscCnt = activeConv.filter(function (r) {
+                var certExp = String(r.cert_expiry || '').trim();
+                var concl = String(r.conclusion || '').toLowerCase();
+                return certExp && !/(недійсн|анульов|призупин|відмов)/.test(concl);
+              }).length;
+              vesselsSummary = { total: activeConv.length, isscIssued: isscCnt };
+              vesselsList = [{
+                category: 'Конвенційні судна під прапором України (convention_vessels)',
+                total: activeConv.length,
+                issc: isscCnt,
+                flag: 'Україна',
+                note: 'Активних записів: ' + activeConv.length
+              }];
             }
           }
 
