@@ -11,9 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
-    /* =========================================================================
-       THEME: CHIEF (Modern Marine Engine Control Room / K-Chief Console)
-       ========================================================================= */
     :root,
     :root[data-theme="chief"] {
       color-scheme: dark;
@@ -21,13 +18,10 @@
       --surface-container-low: #151c26;
       --surface-container: #1b2430;
       --surface-container-high: #232f3e;
-
       --on-surface: #e7eef6;
       --on-surface-variant: #96a8bd;
-
       --outline: #3b4d63;
       --outline-variant: #263344;
-
       --primary: #48b8e8;
       --on-primary: #07131a;
       --primary-container: #143547;
@@ -36,11 +30,9 @@
       --tertiary: #39c786;
       --error: #e56a6f;
       --on-error: #1f0606;
-
       --positive: #39c786;
       --warning: #e6b347;
       --focus: #48b8e8;
-
       --panel-gradient: linear-gradient(180deg, #18202b 0%, #131a23 100%);
     }
 
@@ -179,7 +171,6 @@
     button, input, select, textarea { font-family: inherit; }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-    /* ECR Console surface polish for Chief theme */
     :root[data-theme="chief"] .panel,
     :root[data-theme="chief"] .sec-panel {
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -231,7 +222,6 @@
       border-bottom: var(--hairline-strong);
       flex-shrink: 0;
     }
-
     .topbar-left { display: flex; align-items: center; gap: var(--space-sm-md); min-width: 0; }
     .ministry-emblem {
       display: flex;
@@ -247,34 +237,9 @@
     }
 
     .topbar-title-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .ministry-org-line {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: var(--warning);
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ministry-dept-line {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--on-surface-variant);
-      line-height: 1.22;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .topbar-title {
-      margin: 1px 0 0;
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
-      font-weight: 700;
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.15;
-      color: var(--on-surface);
-    }
+    .ministry-org-line { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.01em; color: var(--warning); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ministry-dept-line { font-size: 0.78rem; font-weight: 500; color: var(--on-surface-variant); line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-title { margin: 1px 0 0; font-family: var(--font-headline); font-size: var(--display-size); font-weight: 700; letter-spacing: var(--heading-tracking); line-height: 1.15; color: var(--on-surface); }
     .topbar-subtitle { margin: 0; font-size: var(--label-size); color: var(--on-surface-variant); }
     .topbar-controls { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; justify-content: flex-end; }
 
@@ -1174,6 +1139,21 @@
           .replace(/'/g, '&#39;');
       }
 
+      function dedupeBy(list, keyFn) {
+        if (!Array.isArray(list)) return [];
+        var seen = Object.create(null);
+        var out = [];
+        for (var i = 0; i < list.length; i++) {
+          var item = list[i];
+          if (!item || typeof item !== 'object') continue;
+          var k = String(keyFn(item) || '').trim().toLowerCase();
+          if (!k || seen[k]) continue;
+          seen[k] = true;
+          out.push(item);
+        }
+        return out;
+      }
+
       function formatDateNow(dateObj) {
         var d = dateObj || new Date();
         return (
@@ -1210,21 +1190,6 @@
           var widthPct = sum > 0 ? ((Number(segments[i]) || 0) / sum) * 100 : 0;
           children[i].style.width = widthPct.toFixed(1) + '%';
         }
-      }
-
-      function dedupeBy(list, keyFn) {
-        if (!Array.isArray(list)) return [];
-        var seen = Object.create(null);
-        var out = [];
-        for (var i = 0; i < list.length; i++) {
-          var item = list[i];
-          if (!item || typeof item !== 'object') continue;
-          var k = String(keyFn(item) || '').trim().toLowerCase();
-          if (!k || seen[k]) continue;
-          seen[k] = true;
-          out.push(item);
-        }
-        return out;
       }
 
       function applyDataset(data) {
@@ -1270,7 +1235,7 @@
           state.sarKpiDetails = cleanKpi;
         }
 
-        if (Array.isArray(data.vesselBreakdown)) {
+        if (Array.isArray(data.vesselBreakdown) && data.vesselBreakdown.length > 0) {
           var hasAnnualStatsNoise = data.vesselBreakdown.some(function (v) {
             return String(v.note || '').indexOf('vessels_annual_stats') !== -1;
           });
@@ -1286,7 +1251,7 @@
             total: Number(data.vesselsSummary.total) || 0,
             isscIssued: Number(data.vesselsSummary.isscIssued) || 0
           };
-        } else if (state.vesselBreakdown.length) {
+        } else if (state.vesselBreakdown.length > 0) {
           var vSum = state.vesselBreakdown.reduce(function (acc, v) { return acc + (Number(v.total) || 0); }, 0);
           var iSum = state.vesselBreakdown.reduce(function (acc, v) { return acc + (Number(v.issc) || 0); }, 0);
           if (vSum > 0) {
@@ -1828,7 +1793,7 @@
         }).join('');
 
         renderTableOrEmpty(
-          '<th>Категорія суден / Показник (SOLAS / ISPS)</th><th class="num-cell">Суден</th><th class="num-cell">ISSC</th><th class="num-cell">Охоплення</th><th>Примітка</th>',
+          '<th>Категорія суден (SOLAS / ISPS)</th><th class="num-cell">Суден</th><th class="num-cell">ISSC</th><th class="num-cell">Охоплення</th><th>Примітка</th>',
           rows,
           'Немає деталізації по флоту',
           'Таблиця vessel_breakdown порожня.'
@@ -1905,6 +1870,7 @@
 
           var vesselsSummary = null;
           var convRows = results[8];
+
           if (Array.isArray(convRows) && convRows.length > 0) {
             var activeConv = dedupeBy(
               convRows.filter(function (r) { return r.is_active !== false; }),
@@ -1924,6 +1890,16 @@
                 flag: 'Україна',
                 note: 'Активних записів: ' + activeConv.length
               }];
+            }
+          } else if (vesselsList.length > 0) {
+            var cleanVB = dedupeBy(vesselsList, function (v) {
+              return (v.category || '') + '|' + (v.flag || '');
+            });
+            var vbTotal = cleanVB.reduce(function (acc, v) { return acc + (Number(v.total) || 0); }, 0);
+            var vbIssc = cleanVB.reduce(function (acc, v) { return acc + (Number(v.issc) || 0); }, 0);
+            if (vbTotal > 0) {
+              vesselsSummary = { total: vbTotal, isscIssued: vbIssc };
+              vesselsList = cleanVB;
             }
           }
 
@@ -1982,9 +1958,9 @@
                 status: u.status, readiness: u.readiness
               };
             }),
-            sarKpiDetails: kpiMap,
-            vesselBreakdown: vesselsList
+            sarKpiDetails: kpiMap
           };
+          if (vesselsList.length > 0) payload.vesselBreakdown = vesselsList;
           if (vesselsSummary) payload.vesselsSummary = vesselsSummary;
 
           applyDataset(payload);
