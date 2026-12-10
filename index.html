@@ -1,17 +1,49 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="ministry">
+<html lang="uk" data-theme="chief">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
-  <meta name="design-style" content="ministry-ergonomic">
+  <meta name="design-style" content="marine-ecr-chief">
   <title>Оперативний дашборд — МІВТ / ДМВВТ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
+    /* =========================================================================
+       THEME: CHIEF (Modern Marine Engine Control Room / K-Chief Console)
+       ========================================================================= */
     :root,
+    :root[data-theme="chief"] {
+      color-scheme: dark;
+      --background: #0f141b;
+      --surface-container-low: #151c26;
+      --surface-container: #1b2430;
+      --surface-container-high: #232f3e;
+
+      --on-surface: #e7eef6;
+      --on-surface-variant: #96a8bd;
+
+      --outline: #3b4d63;
+      --outline-variant: #263344;
+
+      --primary: #48b8e8;
+      --on-primary: #07131a;
+      --primary-container: #143547;
+      --on-primary-container: #d4f0fc;
+      --secondary: #778ba1;
+      --tertiary: #39c786;
+      --error: #e56a6f;
+      --on-error: #1f0606;
+
+      --positive: #39c786;
+      --warning: #e6b347;
+      --focus: #48b8e8;
+
+      --panel-gradient: linear-gradient(180deg, #18202b 0%, #131a23 100%);
+    }
+
     :root[data-theme="ministry"] {
       color-scheme: dark;
       --background: #0b1422;
@@ -88,8 +120,8 @@
       --font-headline: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-label: 'JetBrains Mono', monospace;
-      --rounded: 0.5rem;
-      --rounded-lg: 0.75rem;
+      --rounded: 0.45rem;
+      --rounded-lg: 0.65rem;
       --rounded-full: 9999px;
       --hairline: 1px solid var(--outline-variant);
       --hairline-strong: 1px solid var(--outline);
@@ -146,6 +178,36 @@
     header { position: static !important; }
     button, input, select, textarea { font-family: inherit; }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    /* ECR Console surface polish for Chief theme */
+    :root[data-theme="chief"] .panel,
+    :root[data-theme="chief"] .sec-panel {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="chief"] .kpi-tile,
+    :root[data-theme="chief"] .sec-stat-btn,
+    :root[data-theme="chief"] .sub-well,
+    :root[data-theme="chief"] .clock-well {
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.48);
+    }
+    :root[data-theme="chief"] .kpi-hero,
+    :root[data-theme="chief"] .sec-stat-num,
+    :root[data-theme="chief"] .clock-time {
+      font-family: var(--font-label);
+      letter-spacing: -0.02em;
+    }
+    :root[data-theme="chief"] .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 6px currentColor;
+      flex-shrink: 0;
+    }
+    :root[data-theme="chief"] .section-banner {
+      background: linear-gradient(90deg, #17202b 0%, #121821 100%);
+    }
 
     .dashboard-shell {
       display: grid;
@@ -687,7 +749,11 @@
 
       <div class="topbar-controls">
         <div class="theme-switcher" role="group" aria-label="Вибір колірної теми інтерфейсу">
-          <button type="button" class="theme-btn" data-theme-choice="ministry" aria-pressed="true" onclick="setTheme('ministry')">
+          <button type="button" class="theme-btn" data-theme-choice="chief" aria-pressed="true" onclick="setTheme('chief')">
+            <span class="theme-swatch" style="background:#48b8e8;box-shadow:0 0 0 1px #39c786;"></span>
+            <span>Chief</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="ministry" aria-pressed="false" onclick="setTheme('ministry')">
             <span class="theme-swatch" style="background:#5eaeff;box-shadow:0 0 0 1px #ecc258;"></span>
             <span>Міністерська</span>
           </button>
@@ -1054,8 +1120,8 @@
       'use strict';
 
       var AUTO_REFRESH_PERIOD = 30;
-      var THEME_STORAGE_KEY = 'miwt_dmvvt_dashboard_theme_v1';
-      var VALID_THEMES = ['ministry', 'aurora', 'light'];
+      var THEME_STORAGE_KEY = 'miwt_dmvvt_dashboard_theme_v2';
+      var VALID_THEMES = ['chief', 'ministry', 'aurora', 'light'];
 
       var SUPABASE_CONFIG = {
         url: 'https://bwbbchtyrjuapmgffwnb.supabase.co',
@@ -1063,7 +1129,7 @@
       };
 
       var state = {
-        theme: 'ministry',
+        theme: 'chief',
         autoRefresh: true,
         countdown: AUTO_REFRESH_PERIOD,
         reportDate: '',
@@ -1327,7 +1393,7 @@
       }
 
       function setTheme(themeName) {
-        var chosen = VALID_THEMES.indexOf(themeName) !== -1 ? themeName : 'ministry';
+        var chosen = VALID_THEMES.indexOf(themeName) !== -1 ? themeName : 'chief';
         state.theme = chosen;
         document.documentElement.setAttribute('data-theme', chosen);
 
@@ -1727,12 +1793,13 @@
       function fetchSupabaseTable(table, orderBy) {
         var base = SUPABASE_CONFIG.url.replace(/\/+$/, '');
         var url = base + '/rest/v1/' + table + '?select=*&order=' + encodeURIComponent(orderBy || 'sort_order.asc');
+        var headers = { apikey: SUPABASE_CONFIG.anonKey };
+        if (SUPABASE_CONFIG.anonKey.split('.').length === 3) {
+          headers.Authorization = 'Bearer ' + SUPABASE_CONFIG.anonKey;
+        }
         return fetch(url, {
           cache: 'no-store',
-          headers: {
-            apikey: SUPABASE_CONFIG.anonKey,
-            Authorization: 'Bearer ' + SUPABASE_CONFIG.anonKey
-          }
+          headers: headers
         }).then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status + ' on ' + table);
           return r.json();
@@ -1950,7 +2017,7 @@
       async function initDashboard() {
         loadFallbackDataset();
 
-        var savedTheme = 'ministry';
+        var savedTheme = 'chief';
         try {
           var lsTheme = localStorage.getItem(THEME_STORAGE_KEY);
           if (lsTheme && VALID_THEMES.indexOf(lsTheme) !== -1) savedTheme = lsTheme;
