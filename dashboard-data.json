@@ -1,0 +1,1438 @@
+{
+  "reference_date": "30.11.2026",
+  "ministry": "Міністерство з відновлення, інфраструктури та транспорту України",
+  "department": "Департамент морського та внутрішнього водного транспорту",
+  "sar": {
+    "distress24h": 0,
+    "distressYtd": 25,
+    "ops24h": 0,
+    "opsYtd": 254,
+    "rescued24h": 0,
+    "rescuedYtd": 5,
+    "escort24h": 0,
+    "escortYtd": 0,
+    "safety24h": 4,
+    "safetyYtd": 7,
+    "unitsOnDuty": 4,
+    "unitsTotal": 7
+  },
+  "vesselsSummary": {
+    "total": 114,
+    "isscIssued": 108
+  },
+  "operatingPorts": [
+    {
+      "id": "pivdennyi",
+      "name": "МТП «Південний»",
+      "locode": "UAYUZ",
+      "statusType": "restricted",
+      "statusLabel": "Відновлено / інцидент",
+      "format": "Цілодобово (24/7)",
+      "berthsActive": "12 / 14",
+      "draftMax": "18.5 м",
+      "note": "12:00 28.11 відсутнє електропостачання на всіх об’єктах; 14:00 28.11 відновлено на АТ «ОПЗ», ПФ ДП «АМПУ», ТОВ «Дельта Вільмар»; 10:20 29.11 відновлено на всіх об’єктах. Працює без обмежень. 10:56–11:00 29.11.2026 влучання БПЛА в адмінбудівлю ПФ ДП «АМПУ» №605 (не використовується). Пожежу ліквідовано о 12:24 ДСНС. Постраждалих немає."
+    },
+    {
+      "id": "chornomorsk",
+      "name": "МТП «Чорноморськ»",
+      "locode": "UAILK",
+      "statusType": "unrestricted",
+      "statusLabel": "Без обмежень",
+      "format": "Цілодобово (24/7)",
+      "berthsActive": "14 / 16",
+      "draftMax": "14.5 м",
+      "note": "Без обмежень по енергозабезпеченню"
+    },
+    {
+      "id": "odessa",
+      "name": "МТП «Одеса»",
+      "locode": "UAODS",
+      "statusType": "unrestricted",
+      "statusLabel": "Без обмежень",
+      "format": "Цілодобово (24/7)",
+      "berthsActive": "18 / 22",
+      "draftMax": "13.5 м",
+      "note": "Без обмежень по енергозабезпеченню"
+    },
+    {
+      "id": "izmail",
+      "name": "МТП «Ізмаїл»",
+      "locode": "UAIZM",
+      "statusType": "unrestricted",
+      "statusLabel": "Без обмежень",
+      "format": "Цілодобово (24/7)",
+      "berthsActive": "11 / 12",
+      "draftMax": "7.0 м",
+      "note": "Без обмежень по енергозабезпеченню"
+    },
+    {
+      "id": "reni",
+      "name": "МТП «Рені»",
+      "locode": "UARKI",
+      "statusType": "unrestricted",
+      "statusLabel": "Без обмежень",
+      "format": "Цілодобово (24/7)",
+      "berthsActive": "9 / 10",
+      "draftMax": "7.0 м",
+      "note": "Без обмежень. РП «Орлівка» та паромний комплекс працюють у штатному режимі."
+    },
+    {
+      "id": "ust-dunaisk",
+      "name": "МТП «Усть-Дунайськ»",
+      "locode": "UAUDN",
+      "statusType": "restricted",
+      "statusLabel": "Обмеження живлення",
+      "format": "Обмеження живлення",
+      "berthsActive": "3 / 4",
+      "draftMax": "5.2 м",
+      "note": "Працює з обмеженнями по енергозабезпеченню: на об’єктах ТОВ «Вімексім Логістік» (м. Вилкове та причальна споруда на 40-му км р. Дунай) відсутнє електроживлення."
+    },
+    {
+      "id": "mykolaiv",
+      "name": "МТП «Миколаїв»",
+      "locode": "UAMKV",
+      "statusType": "unrestricted",
+      "statusLabel": "Без обмежень",
+      "format": "Штатний режим",
+      "berthsActive": "0 / 15",
+      "draftMax": "10.3 м",
+      "note": "Працює в штатному режимі"
+    },
+    {
+      "id": "olvia",
+      "name": "СМП «Ольвія»",
+      "locode": "UAOLV",
+      "statusType": "unrestricted",
+      "statusLabel": "Без обмежень",
+      "format": "Штатний режим",
+      "berthsActive": "0 / 7",
+      "draftMax": "10.5 м",
+      "note": "Працює в штатному режимі"
+    },
+    {
+      "id": "bilhorod-dnistrovskyi",
+      "name": "МТП «Білгород-Дністровський»",
+      "locode": "UABDG",
+      "statusType": "unrestricted",
+      "statusLabel": "Без обмежень",
+      "format": "Штатний режим",
+      "berthsActive": "2 / 5",
+      "draftMax": "5.5 м",
+      "note": "Працює в штатному режимі"
+    }
+  ],
+  "channels": [
+    {
+      "id": "sulina",
+      "name": "Канал Суліна",
+      "shortDesc": "Транзит Дунай — Чорне море",
+      "statusType": "closed",
+      "statusLabel": "Закрито",
+      "maxDraft": "7.32 м",
+      "mode": "Рух суден закрито через погоду",
+      "details": "Несприятливі погодні умови з 22:00 27.11.2026"
+    },
+    {
+      "id": "bystre",
+      "name": "МПК гирло «Бистре»",
+      "shortDesc": "Судновий хід р. Дунай — Чорне море",
+      "statusType": "open",
+      "statusLabel": "Відкрито",
+      "maxDraft": "6.50 м",
+      "mode": "Прохід суден до портів Дунаю відкрито",
+      "details": "Прохід суден до портів Дунаю відкрито"
+    },
+    {
+      "id": "bdlk",
+      "name": "Бузько-Дніпровсько-Лиманський канал",
+      "shortDesc": "Підхід до портів Миколаїв та Ольвія",
+      "statusType": "closed",
+      "statusLabel": "Закрито",
+      "maxDraft": "—",
+      "mode": "Обмеження навігації воєнного стану",
+      "details": "Обмеження навігації воєнного стану"
+    },
+    {
+      "id": "kherson-ch",
+      "name": "Херсонський морський канал",
+      "shortDesc": "Акваторія Дніпро-Бузького лиману",
+      "statusType": "closed",
+      "statusLabel": "Закрито",
+      "maxDraft": "—",
+      "mode": "Обмеження навігації воєнного стану",
+      "details": "Обмеження навігації воєнного стану"
+    },
+    {
+      "id": "ua-corridor",
+      "name": "Український морський коридор (Велика Одеса)",
+      "shortDesc": "Одеса · Чорноморськ · Південний",
+      "statusType": "open",
+      "statusLabel": "Відкрито",
+      "maxDraft": "15.0 м",
+      "mode": "Прохід суден коридором відкрито",
+      "details": "Прохід суден коридором до портів Великої Одеси відкрито"
+    }
+  ],
+  "allPortsRegistry": [
+    {
+      "name": "Одеса",
+      "locode": "UAODS",
+      "basin": "Чорне море",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "facilities": 14,
+      "note": "Працює 24/7 через Український морський коридор"
+    },
+    {
+      "name": "Чорноморськ",
+      "locode": "UAILK",
+      "basin": "Чорне море",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "facilities": 11,
+      "note": "Працює 24/7, задіяні контейнерні та зернові термінали"
+    },
+    {
+      "name": "Південний",
+      "locode": "UAYUZ",
+      "basin": "Чорне море",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "facilities": 9,
+      "note": "Працює з оперативними безпековими обмеженнями"
+    },
+    {
+      "name": "Ізмаїл",
+      "locode": "UAIZM",
+      "basin": "Дунай",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "facilities": 7,
+      "note": "Цілодобова перевалка вантажів Дунайського кластера"
+    },
+    {
+      "name": "Рені",
+      "locode": "UAREN",
+      "basin": "Дунай",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "facilities": 5,
+      "note": "Працює з обмеженнями за світловим часом та рівнем води"
+    },
+    {
+      "name": "Усть-Дунайськ",
+      "locode": "UAUDY",
+      "basin": "Дунай",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "facilities": 2,
+      "note": "Робота за заявками та погодними умовами"
+    },
+    {
+      "name": "Миколаїв",
+      "locode": "UANLV",
+      "basin": "Бузький лиман",
+      "status": "closed",
+      "statusLabel": "Закритий",
+      "facilities": 6,
+      "note": "Тимчасово закритий через неможливість виходу через БДЛК"
+    },
+    {
+      "name": "Ольвія",
+      "locode": "UAOLV",
+      "basin": "Бузький лиман",
+      "status": "closed",
+      "statusLabel": "Закритий",
+      "facilities": 2,
+      "note": "Спеціалізований порт; рух суден заблоковано"
+    },
+    {
+      "name": "Херсон",
+      "locode": "UAKHE",
+      "basin": "Дніпро",
+      "status": "closed",
+      "statusLabel": "Закритий",
+      "facilities": 2,
+      "note": "Закрито через воєнні дії в акваторії р. Дніпро"
+    },
+    {
+      "name": "Білгород-Дністровський",
+      "locode": "UABGD",
+      "basin": "Дністровський лиман",
+      "status": "closed",
+      "statusLabel": "Закритий",
+      "facilities": 1,
+      "note": "Закритий для суднозаходів; об'єкт в процесі реорганізації"
+    },
+    {
+      "name": "Скадовськ",
+      "locode": "UASKA",
+      "basin": "Джарилгацька зат.",
+      "status": "closed",
+      "statusLabel": "Закритий",
+      "facilities": 1,
+      "note": "Тимчасово окупований, закритий для міжнародного судноплавства"
+    },
+    {
+      "name": "Бердянськ",
+      "locode": "UABRD",
+      "basin": "Азовське море",
+      "status": "closed",
+      "statusLabel": "Закритий",
+      "facilities": 1,
+      "note": "Тимчасово окупований, офіційно закритий наказом МІУ"
+    },
+    {
+      "name": "Маріуполь",
+      "locode": "UAMPW",
+      "basin": "Азовське море",
+      "status": "closed",
+      "statusLabel": "Закритий",
+      "facilities": 3,
+      "note": "Тимчасово окупований, офіційно закритий наказом МІУ"
+    },
+    {
+      "name": "Севастополь",
+      "locode": "UASVP",
+      "basin": "АР Крим",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "facilities": 0,
+      "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"
+    },
+    {
+      "name": "Керч",
+      "locode": "UAKER",
+      "basin": "АР Крим",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "facilities": 0,
+      "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"
+    },
+    {
+      "name": "Феодосія",
+      "locode": "UAFEO",
+      "basin": "АР Крим",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "facilities": 0,
+      "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"
+    },
+    {
+      "name": "Євпаторія",
+      "locode": "UAEVP",
+      "basin": "АР Крим",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "facilities": 0,
+      "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"
+    },
+    {
+      "name": "Ялта",
+      "locode": "UAYAL",
+      "basin": "АР Крим",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "facilities": 0,
+      "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"
+    }
+  ],
+  "portFacilities": [
+    {
+      "id": "PF-001",
+      "name": "Термінал генеральних вантажів №1",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202401",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-002",
+      "name": "Рудно-вугільний причальний комплекс №2",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202402",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-003",
+      "name": "Поромно-логістичний термінал №3",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202403",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-004",
+      "name": "Причал нафтопродуктів та бункерування №4",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202404",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-005",
+      "name": "Металургійний вантажний район №5",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-ODS-202405",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-006",
+      "name": "Зерновий перевантажувальний комплекс №6",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202406",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-007",
+      "name": "Термінал генеральних вантажів №7",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202407",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-008",
+      "name": "Рудно-вугільний причальний комплекс №8",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202408",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-009",
+      "name": "Поромно-логістичний термінал №9",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202409",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-010",
+      "name": "Причал нафтопродуктів та бункерування №10",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-ODS-202410",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-011",
+      "name": "Металургійний вантажний район №11",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202411",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-012",
+      "name": "Зерновий перевантажувальний комплекс №12",
+      "port": "Одеса",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ODS-202412",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-013",
+      "name": "Термінал генеральних вантажів №1",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ILK-202413",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-014",
+      "name": "Рудно-вугільний причальний комплекс №2",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ILK-202414",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-015",
+      "name": "Поромно-логістичний термінал №3",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-ILK-202415",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-016",
+      "name": "Причал нафтопродуктів та бункерування №4",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ILK-202416",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-017",
+      "name": "Металургійний вантажний район №5",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ILK-202417",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-018",
+      "name": "Зерновий перевантажувальний комплекс №6",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ILK-202418",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-019",
+      "name": "Термінал генеральних вантажів №7",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ILK-202419",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-020",
+      "name": "Рудно-вугільний причальний комплекс №8",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-ILK-202420",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-021",
+      "name": "Поромно-логістичний термінал №9",
+      "port": "Чорноморськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-ILK-202421",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-022",
+      "name": "Пасажирсько-службовий пірс №1",
+      "port": "Південний",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-YUZ-202422",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-023",
+      "name": "Контейнерний термінал №2",
+      "port": "Південний",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-YUZ-202423",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-024",
+      "name": "Наливний та олійний термінал №3",
+      "port": "Південний",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-YUZ-202424",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-025",
+      "name": "Хіміко-індустріальний причал №4",
+      "port": "Південний",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-YUZ-202425",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-026",
+      "name": "Універсальний стивідорний термінал №5",
+      "port": "Південний",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-YUZ-202426",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-027",
+      "name": "Агропромисловий експортний термінал №6",
+      "port": "Південний",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-YUZ-202427",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-028",
+      "name": "Пасажирсько-службовий пірс №7",
+      "port": "Південний",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-YUZ-202428",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-029",
+      "name": "Поромно-логістичний термінал №1",
+      "port": "Ізмаїл",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-IZM-202429",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-030",
+      "name": "Причал нафтопродуктів та бункерування №2",
+      "port": "Ізмаїл",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-IZM-202430",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-031",
+      "name": "Металургійний вантажний район №3",
+      "port": "Ізмаїл",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-IZM-202431",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-032",
+      "name": "Зерновий перевантажувальний комплекс №4",
+      "port": "Ізмаїл",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-IZM-202432",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-033",
+      "name": "Термінал генеральних вантажів №5",
+      "port": "Ізмаїл",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-IZM-202433",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-034",
+      "name": "Пасажирсько-службовий пірс №1",
+      "port": "Рені",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-REN-202434",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-035",
+      "name": "Контейнерний термінал №2",
+      "port": "Рені",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 2",
+      "actCode": "UA-REN-202435",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-036",
+      "name": "Наливний та олійний термінал №3",
+      "port": "Рені",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-REN-202436",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-037",
+      "name": "Хіміко-індустріальний причал №4",
+      "port": "Рені",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-REN-202437",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-038",
+      "name": "Наливний та олійний термінал №1",
+      "port": "Усть-Дунайськ",
+      "status": "open",
+      "statusLabel": "Відкритий",
+      "secLevel": "Рівень 1",
+      "actCode": "UA-UDY-202438",
+      "actValid": true,
+      "planStatus": "active",
+      "planLabel": "Діючий PFSP"
+    },
+    {
+      "id": "PF-039",
+      "name": "Портовий засіб ODS-1 (Консервація причалу / ремонт)",
+      "port": "Одеса",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "UA-ODS-202439",
+      "actValid": true,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-040",
+      "name": "Портовий засіб ODS-2 (Консервація причалу / ремонт)",
+      "port": "Одеса",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "UA-ODS-202440",
+      "actValid": true,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-041",
+      "name": "Портовий засіб ILK-1 (Технічне переоснащення)",
+      "port": "Чорноморськ",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "UA-ILK-202441",
+      "actValid": true,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-042",
+      "name": "Портовий засіб ILK-2 (Технічне переоснащення)",
+      "port": "Чорноморськ",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "UA-ILK-202442",
+      "actValid": true,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-043",
+      "name": "Портовий засіб NLV-1 (Порт тимчасово закритий)",
+      "port": "Миколаїв",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-044",
+      "name": "Портовий засіб NLV-2 (Порт тимчасово закритий)",
+      "port": "Миколаїв",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-045",
+      "name": "Портовий засіб NLV-3 (Порт тимчасово закритий)",
+      "port": "Миколаїв",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-046",
+      "name": "Портовий засіб NLV-4 (Порт тимчасово закритий)",
+      "port": "Миколаїв",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-047",
+      "name": "Портовий засіб NLV-5 (Порт тимчасово закритий)",
+      "port": "Миколаїв",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-048",
+      "name": "Портовий засіб NLV-6 (Порт тимчасово закритий)",
+      "port": "Миколаїв",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-049",
+      "name": "Портовий засіб OLV-1 (Порт тимчасово закритий)",
+      "port": "Ольвія",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-050",
+      "name": "Портовий засіб OLV-2 (Порт тимчасово закритий)",
+      "port": "Ольвія",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-051",
+      "name": "Портовий засіб KHE-1 (Зона бойових дій)",
+      "port": "Херсон",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-052",
+      "name": "Портовий засіб KHE-2 (Зона бойових дій)",
+      "port": "Херсон",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-053",
+      "name": "Портовий засіб MPW-1 (Тимчасова окупація)",
+      "port": "Маріуполь",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-054",
+      "name": "Портовий засіб MPW-2 (Тимчасова окупація)",
+      "port": "Маріуполь",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-055",
+      "name": "Портовий засіб MPW-3 (Тимчасова окупація)",
+      "port": "Маріуполь",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-056",
+      "name": "Портовий засіб BRD-1 (Тимчасова окупація)",
+      "port": "Бердянськ",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-057",
+      "name": "Портовий засіб SKA-1 (Тимчасова окупація)",
+      "port": "Скадовськ",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-058",
+      "name": "Портовий засіб BGD-1 (Суднозаходи призупинено)",
+      "port": "Білгород-Дністровський",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-059",
+      "name": "Портовий засіб REN-1 (План на перегляді)",
+      "port": "Рені",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-060",
+      "name": "Портовий засіб UDY-1 (Резервний термінал)",
+      "port": "Усть-Дунайськ",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-061",
+      "name": "Портовий засіб YUZ-1 (Реконструкція гідротехніки)",
+      "port": "Південний",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-062",
+      "name": "Портовий засіб YUZ-2 (Реконструкція гідротехніки)",
+      "port": "Південний",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-063",
+      "name": "Портовий засіб IZM-1 (Оновлення оцінки охорони)",
+      "port": "Ізмаїл",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    },
+    {
+      "id": "PF-064",
+      "name": "Портовий засіб IZM-2 (Оновлення оцінки охорони)",
+      "port": "Ізмаїл",
+      "status": "inactive",
+      "statusLabel": "Неактивний",
+      "secLevel": "Призупинено",
+      "actCode": "Термін дії призуп.",
+      "actValid": false,
+      "planStatus": "inactive",
+      "planLabel": "Недіючий PFSP"
+    }
+  ],
+  "sarUnits": [
+    {
+      "unit": "РК «Сапфір»",
+      "base": "Одеса",
+      "status": "На чергуванні",
+      "readiness": "15 хв"
+    },
+    {
+      "unit": "РК «Олександр Охрименко»",
+      "base": "Південний",
+      "status": "На чергуванні",
+      "readiness": "15 хв"
+    },
+    {
+      "unit": "ПРК-01 «Чорноморець»",
+      "base": "Чорноморськ",
+      "status": "На чергуванні",
+      "readiness": "10 хв"
+    },
+    {
+      "unit": "ПРК-03 «Дунай»",
+      "base": "Ізмаїл",
+      "status": "На чергуванні",
+      "readiness": "10 хв"
+    },
+    {
+      "unit": "ПРК-05 «Рені»",
+      "base": "Рені",
+      "status": "На чергуванні",
+      "readiness": "15 хв"
+    },
+    {
+      "unit": "ПРК-07 «Шквал»",
+      "base": "Усть-Дунайськ",
+      "status": "На чергуванні",
+      "readiness": "20 хв"
+    },
+    {
+      "unit": "ШРЧ-12 (швидкісний катер)",
+      "base": "Одеса",
+      "status": "На чергуванні",
+      "readiness": "5 хв"
+    },
+    {
+      "unit": "ШРЧ-14 (швидкісний катер)",
+      "base": "Чорноморськ",
+      "status": "На чергуванні",
+      "readiness": "5 хв"
+    },
+    {
+      "unit": "ШРЧ-16 (швидкісний катер)",
+      "base": "Ізмаїл",
+      "status": "На чергуванні",
+      "readiness": "5 хв"
+    },
+    {
+      "unit": "МРКЦ Одеса (берегова група)",
+      "base": "Одеса",
+      "status": "На чергуванні",
+      "readiness": "Постійна"
+    },
+    {
+      "unit": "МРКП Ізмаїл (берегова група)",
+      "base": "Ізмаїл",
+      "status": "На чергуванні",
+      "readiness": "Постійна"
+    },
+    {
+      "unit": "ГРП-02 (водолазно-рятувальна)",
+      "base": "Одеса",
+      "status": "На чергуванні",
+      "readiness": "20 хв"
+    },
+    {
+      "unit": "Авіаційна група (вертоліт Мі-8)",
+      "base": "Одеса-Схід",
+      "status": "На чергуванні",
+      "readiness": "30 хв"
+    },
+    {
+      "unit": "ПРК-09 «Бриз»",
+      "base": "Південний",
+      "status": "На чергуванні",
+      "readiness": "15 хв"
+    },
+    {
+      "unit": "ПРК-02 «Аметист»",
+      "base": "Одеса",
+      "status": "Технічний резерв",
+      "readiness": "Регламент"
+    },
+    {
+      "unit": "ШРЧ-11",
+      "base": "Чорноморськ",
+      "status": "Технічний резерв",
+      "readiness": "ТО-2"
+    },
+    {
+      "unit": "ПРК-04 «Лиман»",
+      "base": "Резервна база",
+      "status": "Передислокація",
+      "readiness": "Резерв"
+    },
+    {
+      "unit": "БРЗ «Азов»",
+      "base": "Резервна база",
+      "status": "Консервація",
+      "readiness": "Не активний"
+    }
+  ],
+  "sarKpiDetails": {
+    "distress": {
+      "title": "Сигнали лиха (отримано та опрацьовано)",
+      "events": [
+        {
+          "time": "09.12 04:18",
+          "vessel": "m/v Kestrel (IMO 9412803)",
+          "channel": "GMDSS DSC Ch.70 / VHF 16",
+          "action": "Підтверджено, встановлено зв'язок, залучено РК",
+          "status": "Опрацьовано"
+        },
+        {
+          "time": "08.12 21:40",
+          "vessel": "Маломірне судно «Альбатрос»",
+          "channel": "VHF 16 / ЦУР Одеса",
+          "action": "Втрата ходу в прибережній зоні, надано буксирування",
+          "status": "Завершено"
+        },
+        {
+          "time": "08.12 15:05",
+          "vessel": "EPIRB 406 МГц (тестова/хибна)",
+          "channel": "Cospas-Sarsat LUT",
+          "action": "Верифіковано через судновласника, хибне спрацювання",
+          "status": "Закрито"
+        }
+      ]
+    },
+    "operations": {
+      "title": "Пошуково-рятувальні операції",
+      "events": [
+        {
+          "time": "09.12 04:25",
+          "vessel": "Операція SAR-2026-094",
+          "channel": "Район підходу до п. Чорноморськ",
+          "action": "Вихід ПРК-01, стабілізація аварійного буксира",
+          "status": "Успішно"
+        },
+        {
+          "time": "08.12 21:48",
+          "vessel": "Операція SAR-2026-093",
+          "channel": "Сулинський підхід, миля 4",
+          "action": "Евакуація 3 членів екіпажу на борт ПРК-03",
+          "status": "Успішно"
+        }
+      ]
+    },
+    "rescued": {
+      "title": "Врятовано / надано допомогу особам",
+      "events": [
+        {
+          "time": "09.12 05:10",
+          "vessel": "Екіпаж аварійного судна (4 особи)",
+          "channel": "Мед. евакуація / огляд",
+          "action": "Доставлено на причал, стан задовільний",
+          "status": "Врятовано: 4"
+        },
+        {
+          "time": "08.12 22:30",
+          "vessel": "Екіпаж «Альбатрос» (3 особи)",
+          "channel": "Порт Ізмаїл",
+          "action": "Обігрів та первинна медична допомога",
+          "status": "Врятовано: 3"
+        }
+      ]
+    },
+    "escort": {
+      "title": "Супровід суден рятувальними засобами",
+      "events": [
+        {
+          "time": "09.12 07:15",
+          "vessel": "m/v Nordica Grain (DWT 62,000)",
+          "channel": "Підхідний канал п. Південний",
+          "action": "Супровід ПРК-09 під час проходження в штормових умовах",
+          "status": "Завершено"
+        },
+        {
+          "time": "09.12 02:30",
+          "vessel": "m/v Maris Star",
+          "channel": "МПК гирло «Бистре»",
+          "action": "Чергування ПРК-03 на точці зустрічі",
+          "status": "Завершено"
+        },
+        {
+          "time": "08.12 19:10",
+          "vessel": "Конвой №142 (2 судна)",
+          "channel": "Зовнішній рейд Одеса",
+          "action": "Прикриття РК «Сапфір» на період швартовних операцій",
+          "status": "Завершено"
+        }
+      ]
+    },
+    "safety": {
+      "title": "Повідомлення категорії «Безпека» (Safety)",
+      "events": [
+        {
+          "time": "09.12 08:00",
+          "vessel": "Берегові радіостанції НАВТЕКС",
+          "channel": "518 кГц / VHF",
+          "action": "Передано 11 навігаційних попереджень (ПРИП / NAVAREA III)",
+          "status": "Опрацьовано"
+        },
+        {
+          "time": "09.12 01:15",
+          "vessel": "Запити суден у коридорі (8 суден)",
+          "channel": "VHF Ch.16 / 14",
+          "action": "Підтверджено гідрометео- та безпекову обстановку",
+          "status": "Опрацьовано"
+        }
+      ]
+    }
+  },
+  "vesselBreakdown": [
+    {
+      "category": "Реквізити інформаційного листа РСУ",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден під наглядом РСУ, які підпадають під дію Гл ХІ-2 СОЛАС та Кодексу ОСПЗ",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден, які мають діюче Міжнародне свідоцтво про охорону судна",
+      "total": 7,
+      "issc": 7,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден для яких було схвалено/переглянуто плани охорони",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден яким було видано Міжнародні свідоцтва з охорони суден",
+      "total": 1,
+      "issc": 1,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден, яким були видані Тимчасові свідоцтва з охорони суден",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість аудитів/перевірок РСУ, здійснених на суднах",
+      "total": 3,
+      "issc": 3,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Перелік основних зауважень",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден, які підпадають під дію Рекомендацій із забезпечення охорони судноплавства на Дунаї, ДК/СЕС 97/8",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден, які мають діюче Міжнародне свідоцтво про охорону судна",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден для яких було схвалено/переглянуто плани охорони",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден яким було видано Міжнародні свідоцтва з охорони суден",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість суден, яким були видані Тимчасові свідоцтва з охорони суден",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Кількість аудитів/перевірок РСУ, здійснених на суднах",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    },
+    {
+      "category": "Перелік основних зауважень",
+      "total": 0,
+      "issc": 0,
+      "flag": "Україна",
+      "note": "Звітний рік 2025 (vessels_annual_stats)"
+    }
+  ]
+}
