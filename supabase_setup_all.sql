@@ -1,11 +1,10 @@
 -- =============================================================================
--- MIWT / DMVVT — Оперативний дашборд: ідемпотентна схема, RLS, індекси та дані
--- Виконується у Supabase SQL Editor одним блоком (безпечний для повторного запуску).
+-- MIWT / DMVVT — Оперативний дашборд: безпечна ідемпотентна схема, RLS та seed
+-- Виконується у Supabase SQL Editor одним блоком без затирання живих даних.
 -- =============================================================================
 
 BEGIN;
 
--- 1. Допоміжна тригерна функція для автоматичного оновлення updated_at
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -16,7 +15,6 @@ BEGIN
 END;
 $$;
 
--- 2. Основні таблиці оперативного дашборду
 CREATE TABLE IF NOT EXISTS public.sar_metrics (
     id INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
     reference_date TEXT NOT NULL DEFAULT to_char(NOW() AT TIME ZONE 'Europe/Kyiv', 'DD.MM.YYYY'),
@@ -118,7 +116,6 @@ CREATE TABLE IF NOT EXISTS public.vessel_breakdown (
     note TEXT NOT NULL
 );
 
--- 3. Додаткові таблиці контуру суден PortSecurity (сумісність з sync_script.py та фронтендом)
 CREATE TABLE IF NOT EXISTS public.convention_vessels (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name TEXT NOT NULL,
@@ -155,7 +152,7 @@ CREATE TABLE IF NOT EXISTS public.vessel_inspections (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 4. М'яке вирівнювання існуючих таблиць без DROP TABLE CASCADE
+-- Вирівнювання колонок без втрати даних
 ALTER TABLE public.seaports ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 100;
 ALTER TABLE public.seaports ADD COLUMN IF NOT EXISTS status_label TEXT NOT NULL DEFAULT 'Активний';
 ALTER TABLE public.seaports ADD COLUMN IF NOT EXISTS note TEXT NOT NULL DEFAULT '';
@@ -168,11 +165,8 @@ ALTER TABLE public.port_facilities ADD COLUMN IF NOT EXISTS act_code TEXT NOT NU
 ALTER TABLE public.port_facilities ADD COLUMN IF NOT EXISTS act_valid BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE public.port_facilities ADD COLUMN IF NOT EXISTS plan_status TEXT NOT NULL DEFAULT 'active';
 ALTER TABLE public.port_facilities ADD COLUMN IF NOT EXISTS plan_label TEXT NOT NULL DEFAULT 'Діючий PFSP';
-
--- Видаляємо можливий дублюючий constraint, якщо залишився зі старого скрипта
 ALTER TABLE public.port_facilities DROP CONSTRAINT IF EXISTS port_facilities_id_key;
 
--- 5. Тригери updated_at та індекси для швидких REST-запитів
 DROP TRIGGER IF EXISTS trg_sar_metrics_updated_at ON public.sar_metrics;
 CREATE TRIGGER trg_sar_metrics_updated_at
     BEFORE UPDATE ON public.sar_metrics
@@ -190,7 +184,7 @@ CREATE INDEX IF NOT EXISTS idx_port_facilities_sort ON public.port_facilities (s
 CREATE INDEX IF NOT EXISTS idx_port_facilities_port ON public.port_facilities (port_name);
 CREATE INDEX IF NOT EXISTS idx_sar_kpi_events_key_sort ON public.sar_kpi_events (kpi_key, sort_order);
 
--- 6. Заповнення / актуалізація даних (reference_date динамічно = поточна дата Києва)
+-- Початкове заповнення ТІЛЬКИ якщо записів ще немає (DO NOTHING не затирає живі дані)
 INSERT INTO public.sar_metrics (
     id, reference_date, ministry, department,
     distress_24h, distress_ytd, ops_24h, ops_ytd,
@@ -204,22 +198,7 @@ VALUES (
     'Департамент морського та внутрішнього водного транспорту',
     0, 25, 0, 254, 0, 5, 0, 0, 4, 7, 4, 7
 )
-ON CONFLICT (id) DO UPDATE SET
-    reference_date = EXCLUDED.reference_date,
-    ministry = EXCLUDED.ministry,
-    department = EXCLUDED.department,
-    distress_24h = EXCLUDED.distress_24h,
-    distress_ytd = EXCLUDED.distress_ytd,
-    ops_24h = EXCLUDED.ops_24h,
-    ops_ytd = EXCLUDED.ops_ytd,
-    rescued_24h = EXCLUDED.rescued_24h,
-    rescued_ytd = EXCLUDED.rescued_ytd,
-    escort_24h = EXCLUDED.escort_24h,
-    escort_ytd = EXCLUDED.escort_ytd,
-    safety_24h = EXCLUDED.safety_24h,
-    safety_ytd = EXCLUDED.safety_ytd,
-    units_on_duty = EXCLUDED.units_on_duty,
-    units_total = EXCLUDED.units_total;
+ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.operating_ports (id, sort_order, name, locode, status_type, status_label, format_work, berths_active, draft_max, note) VALUES
     ('pivdennyi', 1, 'МТП «Південний»', 'UAYUZ', 'restricted', 'Відновлено / інцидент', 'Цілодобово (24/7)', '12 / 14', '18.5 м', '12:00 28.11 відсутнє електропостачання на всіх об’єктах; 14:00 28.11 відновлено на АТ «ОПЗ», ПФ ДП «АМПУ», ТОВ «Дельта Вільмар»; 10:20 29.11 відновлено на всіх об’єктах. Працює без обмежень. 10:56–11:00 29.11.2026 влучання БПЛА в адмінбудівлю ПФ ДП «АМПУ» №605 (не використовується). Пожежу ліквідовано о 12:24 ДСНС. Постраждалих немає.'),
@@ -231,11 +210,7 @@ INSERT INTO public.operating_ports (id, sort_order, name, locode, status_type, s
     ('mykolaiv', 7, 'МТП «Миколаїв»', 'UAMKV', 'unrestricted', 'Без обмежень', 'Штатний режим', '0 / 15', '10.3 м', 'Працює в штатному режимі'),
     ('olvia', 8, 'СМП «Ольвія»', 'UAOLV', 'unrestricted', 'Без обмежень', 'Штатний режим', '0 / 7', '10.5 м', 'Працює в штатному режимі'),
     ('bilhorod-dnistrovskyi', 9, 'МТП «Білгород-Дністровський»', 'UABDG', 'unrestricted', 'Без обмежень', 'Штатний режим', '2 / 5', '5.5 м', 'Працює в штатному режимі')
-ON CONFLICT (id) DO UPDATE SET
-    sort_order = EXCLUDED.sort_order, name = EXCLUDED.name, locode = EXCLUDED.locode,
-    status_type = EXCLUDED.status_type, status_label = EXCLUDED.status_label,
-    format_work = EXCLUDED.format_work, berths_active = EXCLUDED.berths_active,
-    draft_max = EXCLUDED.draft_max, note = EXCLUDED.note;
+ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.channels_status (id, sort_order, name, short_desc, status_type, status_label, max_draft, mode, details) VALUES
     ('sulina', 1, 'Канал Суліна', 'Транзит Дунай — Чорне море', 'closed', 'Закрито', '7.32 м', 'Рух суден закрито через погоду', 'Несприятливі погодні умови з 22:00 27.11.2026'),
@@ -243,10 +218,7 @@ INSERT INTO public.channels_status (id, sort_order, name, short_desc, status_typ
     ('bdlk', 3, 'Бузько-Дніпровсько-Лиманський канал', 'Підхід до портів Миколаїв та Ольвія', 'closed', 'Закрито', '—', 'Обмеження навігації воєнного стану', 'Обмеження навігації воєнного стану'),
     ('kherson-ch', 4, 'Херсонський морський канал', 'Акваторія Дніпро-Бузького лиману', 'closed', 'Закрито', '—', 'Обмеження навігації воєнного стану', 'Обмеження навігації воєнного стану'),
     ('ua-corridor', 5, 'Український морський коридор (Велика Одеса)', 'Одеса · Чорноморськ · Південний', 'open', 'Відкрито', '15.0 м', 'Прохід суден коридором відкрито', 'Прохід суден коридором до портів Великої Одеси відкрито')
-ON CONFLICT (id) DO UPDATE SET
-    sort_order = EXCLUDED.sort_order, name = EXCLUDED.name, short_desc = EXCLUDED.short_desc,
-    status_type = EXCLUDED.status_type, status_label = EXCLUDED.status_label,
-    max_draft = EXCLUDED.max_draft, mode = EXCLUDED.mode, details = EXCLUDED.details;
+ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO public.seaports (locode, sort_order, name, basin, status, status_label, facilities_count, note) VALUES
     ('UAODS', 1, 'Одеса', 'Чорне море', 'open', 'Відкритий', 14, 'Працює 24/7 через Український морський коридор'),
@@ -267,10 +239,7 @@ INSERT INTO public.seaports (locode, sort_order, name, basin, status, status_lab
     ('UAFEO', 16, 'Феодосія', 'АР Крим', 'inactive', 'Неактивний', 0, 'Виведений з-під контролю; реєстрація ПЗ неактивна'),
     ('UAEVP', 17, 'Євпаторія', 'АР Крим', 'inactive', 'Неактивний', 0, 'Виведений з-під контролю; реєстрація ПЗ неактивна'),
     ('UAYAL', 18, 'Ялта', 'АР Крим', 'inactive', 'Неактивний', 0, 'Виведений з-під контролю; реєстрація ПЗ неактивна')
-ON CONFLICT (locode) DO UPDATE SET
-    sort_order = EXCLUDED.sort_order, name = EXCLUDED.name, basin = EXCLUDED.basin,
-    status = EXCLUDED.status, status_label = EXCLUDED.status_label,
-    facilities_count = EXCLUDED.facilities_count, note = EXCLUDED.note;
+ON CONFLICT (locode) DO NOTHING;
 
 INSERT INTO public.port_facilities (id, sort_order, name, port_name, status, status_label, security_level, act_code, act_valid, plan_status, plan_label) VALUES
     ('PF-001', 1, 'Термінал генеральних вантажів №1', 'Одеса', 'open', 'Відкритий', 'Рівень 1', 'UA-ODS-202401', TRUE, 'active', 'Діючий PFSP'),
@@ -337,57 +306,58 @@ INSERT INTO public.port_facilities (id, sort_order, name, port_name, status, sta
     ('PF-062', 62, 'Портовий засіб YUZ-2 (Реконструкція гідротехніки)', 'Південний', 'inactive', 'Неактивний', 'Призупинено', 'Термін дії призуп.', FALSE, 'inactive', 'Недіючий PFSP'),
     ('PF-063', 63, 'Портовий засіб IZM-1 (Оновлення оцінки охорони)', 'Ізмаїл', 'inactive', 'Неактивний', 'Призупинено', 'Термін дії призуп.', FALSE, 'inactive', 'Недіючий PFSP'),
     ('PF-064', 64, 'Портовий засіб IZM-2 (Оновлення оцінки охорони)', 'Ізмаїл', 'inactive', 'Неактивний', 'Призупинено', 'Термін дії призуп.', FALSE, 'inactive', 'Недіючий PFSP')
-ON CONFLICT (id) DO UPDATE SET
-    sort_order = EXCLUDED.sort_order, name = EXCLUDED.name, port_name = EXCLUDED.port_name,
-    status = EXCLUDED.status, status_label = EXCLUDED.status_label,
-    security_level = EXCLUDED.security_level, act_code = EXCLUDED.act_code,
-    act_valid = EXCLUDED.act_valid, plan_status = EXCLUDED.plan_status,
-    plan_label = EXCLUDED.plan_label;
+ON CONFLICT (id) DO NOTHING;
 
-TRUNCATE TABLE public.sar_units, public.sar_kpi_events, public.vessel_breakdown RESTART IDENTITY;
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM public.sar_units) THEN
+        INSERT INTO public.sar_units (sort_order, unit_name, base_name, status, readiness) VALUES
+            (1, 'РК «Сапфір»', 'Одеса', 'На чергуванні', '15 хв'),
+            (2, 'РК «Олександр Охрименко»', 'Південний', 'На чергуванні', '15 хв'),
+            (3, 'ПРК-01 «Чорноморець»', 'Чорноморськ', 'На чергуванні', '10 хв'),
+            (4, 'ПРК-03 «Дунай»', 'Ізмаїл', 'На чергуванні', '10 хв'),
+            (5, 'ПРК-05 «Рені»', 'Рені', 'На чергуванні', '15 хв'),
+            (6, 'ПРК-07 «Шквал»', 'Усть-Дунайськ', 'На чергуванні', '20 хв'),
+            (7, 'ШРЧ-12 (швидкісний катер)', 'Одеса', 'На чергуванні', '5 хв'),
+            (8, 'ШРЧ-14 (швидкісний катер)', 'Чорноморськ', 'На чергуванні', '5 хв'),
+            (9, 'ШРЧ-16 (швидкісний катер)', 'Ізмаїл', 'На чергуванні', '5 хв'),
+            (10, 'МРКЦ Одеса (берегова група)', 'Одеса', 'На чергуванні', 'Постійна'),
+            (11, 'МРКП Ізмаїл (берегова група)', 'Ізмаїл', 'На чергуванні', 'Постійна'),
+            (12, 'ГРП-02 (водолазно-рятувальна)', 'Одеса', 'На чергуванні', '20 хв'),
+            (13, 'Авіаційна група (вертоліт Мі-8)', 'Одеса-Схід', 'На чергуванні', '30 хв'),
+            (14, 'ПРК-09 «Бриз»', 'Південний', 'На чергуванні', '15 хв'),
+            (15, 'ПРК-02 «Аметист»', 'Одеса', 'Технічний резерв', 'Регламент'),
+            (16, 'ШРЧ-11', 'Чорноморськ', 'Технічний резерв', 'ТО-2'),
+            (17, 'ПРК-04 «Лиман»', 'Резервна база', 'Передислокація', 'Резерв'),
+            (18, 'БРЗ «Азов»', 'Резервна база', 'Консервація', 'Не активний');
+    END IF;
 
-INSERT INTO public.sar_units (sort_order, unit_name, base_name, status, readiness) VALUES
-    (1, 'РК «Сапфір»', 'Одеса', 'На чергуванні', '15 хв'),
-    (2, 'РК «Олександр Охрименко»', 'Південний', 'На чергуванні', '15 хв'),
-    (3, 'ПРК-01 «Чорноморець»', 'Чорноморськ', 'На чергуванні', '10 хв'),
-    (4, 'ПРК-03 «Дунай»', 'Ізмаїл', 'На чергуванні', '10 хв'),
-    (5, 'ПРК-05 «Рені»', 'Рені', 'На чергуванні', '15 хв'),
-    (6, 'ПРК-07 «Шквал»', 'Усть-Дунайськ', 'На чергуванні', '20 хв'),
-    (7, 'ШРЧ-12 (швидкісний катер)', 'Одеса', 'На чергуванні', '5 хв'),
-    (8, 'ШРЧ-14 (швидкісний катер)', 'Чорноморськ', 'На чергуванні', '5 хв'),
-    (9, 'ШРЧ-16 (швидкісний катер)', 'Ізмаїл', 'На чергуванні', '5 хв'),
-    (10, 'МРКЦ Одеса (берегова група)', 'Одеса', 'На чергуванні', 'Постійна'),
-    (11, 'МРКП Ізмаїл (берегова група)', 'Ізмаїл', 'На чергуванні', 'Постійна'),
-    (12, 'ГРП-02 (водолазно-рятувальна)', 'Одеса', 'На чергуванні', '20 хв'),
-    (13, 'Авіаційна група (вертоліт Мі-8)', 'Одеса-Схід', 'На чергуванні', '30 хв'),
-    (14, 'ПРК-09 «Бриз»', 'Південний', 'На чергуванні', '15 хв'),
-    (15, 'ПРК-02 «Аметист»', 'Одеса', 'Технічний резерв', 'Регламент'),
-    (16, 'ШРЧ-11', 'Чорноморськ', 'Технічний резерв', 'ТО-2'),
-    (17, 'ПРК-04 «Лиман»', 'Резервна база', 'Передислокація', 'Резерв'),
-    (18, 'БРЗ «Азов»', 'Резервна база', 'Консервація', 'Не активний');
+    IF NOT EXISTS (SELECT 1 FROM public.sar_kpi_events) THEN
+        INSERT INTO public.sar_kpi_events (kpi_key, kpi_title, sort_order, event_time, vessel, channel, action_text, status_label) VALUES
+            ('distress', 'Сигнали лиха (отримано та опрацьовано)', 1, '09.12 04:18', 'm/v Kestrel (IMO 9412803)', 'GMDSS DSC Ch.70 / VHF 16', 'Підтверджено, встановлено зв''язок, залучено РК', 'Опрацьовано'),
+            ('distress', 'Сигнали лиха (отримано та опрацьовано)', 2, '08.12 21:40', 'Маломірне судно «Альбатрос»', 'VHF 16 / ЦУР Одеса', 'Втрата ходу в прибережній зоні, надано буксирування', 'Завершено'),
+            ('distress', 'Сигнали лиха (отримано та опрацьовано)', 3, '08.12 15:05', 'EPIRB 406 МГц (тестова/хибна)', 'Cospas-Sarsat LUT', 'Верифіковано через судновласника, хибне спрацювання', 'Закрито'),
+            ('operations', 'Пошуково-рятувальні операції', 1, '09.12 04:25', 'Операція SAR-2026-094', 'Район підходу до п. Чорноморськ', 'Вихід ПРК-01, стабілізація аварійного буксира', 'Успішно'),
+            ('operations', 'Пошуково-рятувальні операції', 2, '08.12 21:48', 'Операція SAR-2026-093', 'Сулинський підхід, миля 4', 'Евакуація 3 членів екіпажу на борт ПРК-03', 'Успішно'),
+            ('rescued', 'Врятовано / надано допомогу особам', 1, '09.12 05:10', 'Екіпаж аварійного судна (4 особи)', 'Мед. евакуація / огляд', 'Доставлено на причал, стан задовільний', 'Врятовано: 4'),
+            ('rescued', 'Врятовано / надано допомогу особам', 2, '08.12 22:30', 'Екіпаж «Альбатрос» (3 особи)', 'Порт Ізмаїл', 'Обігрів та первинна медична допомога', 'Врятовано: 3'),
+            ('escort', 'Супровід суден рятувальними засобами', 1, '09.12 07:15', 'm/v Nordica Grain (DWT 62,000)', 'Підхідний канал п. Південний', 'Супровід ПРК-09 під час проходження в штормових умовах', 'Завершено'),
+            ('escort', 'Супровід суден рятувальними засобами', 2, '09.12 02:30', 'm/v Maris Star', 'МПК гирло «Бистре»', 'Чергування ПРК-03 на точці зустрічі', 'Завершено'),
+            ('escort', 'Супровід суден рятувальними засобами', 3, '08.12 19:10', 'Конвой №142 (2 судна)', 'Зовнішній рейд Одеса', 'Прикриття РК «Сапфір» на період швартовних операцій', 'Завершено'),
+            ('safety', 'Повідомлення категорії «Безпека» (Safety)', 1, '09.12 08:00', 'Берегові радіостанції НАВТЕКС', '518 кГц / VHF', 'Передано 11 навігаційних попереджень (ПРИП / NAVAREA III)', 'Опрацьовано'),
+            ('safety', 'Повідомлення категорії «Безпека» (Safety)', 2, '09.12 01:15', 'Запити суден у коридорі (8 суден)', 'VHF Ch.16 / 14', 'Підтверджено гідрометео- та безпекову обстановку', 'Опрацьовано');
+    END IF;
 
-INSERT INTO public.sar_kpi_events (kpi_key, kpi_title, sort_order, event_time, vessel, channel, action_text, status_label) VALUES
-    ('distress', 'Сигнали лиха (отримано та опрацьовано)', 1, '09.12 04:18', 'm/v Kestrel (IMO 9412803)', 'GMDSS DSC Ch.70 / VHF 16', 'Підтверджено, встановлено зв''язок, залучено РК', 'Опрацьовано'),
-    ('distress', 'Сигнали лиха (отримано та опрацьовано)', 2, '08.12 21:40', 'Маломірне судно «Альбатрос»', 'VHF 16 / ЦУР Одеса', 'Втрата ходу в прибережній зоні, надано буксирування', 'Завершено'),
-    ('distress', 'Сигнали лиха (отримано та опрацьовано)', 3, '08.12 15:05', 'EPIRB 406 МГц (тестова/хибна)', 'Cospas-Sarsat LUT', 'Верифіковано через судновласника, хибне спрацювання', 'Закрито'),
-    ('operations', 'Пошуково-рятувальні операції', 1, '09.12 04:25', 'Операція SAR-2026-094', 'Район підходу до п. Чорноморськ', 'Вихід ПРК-01, стабілізація аварійного буксира', 'Успішно'),
-    ('operations', 'Пошуково-рятувальні операції', 2, '08.12 21:48', 'Операція SAR-2026-093', 'Сулинський підхід, миля 4', 'Евакуація 3 членів екіпажу на борт ПРК-03', 'Успішно'),
-    ('rescued', 'Врятовано / надано допомогу особам', 1, '09.12 05:10', 'Екіпаж аварійного судна (4 особи)', 'Мед. евакуація / огляд', 'Доставлено на причал, стан задовільний', 'Врятовано: 4'),
-    ('rescued', 'Врятовано / надано допомогу особам', 2, '08.12 22:30', 'Екіпаж «Альбатрос» (3 особи)', 'Порт Ізмаїл', 'Обігрів та первинна медична допомога', 'Врятовано: 3'),
-    ('escort', 'Супровід суден рятувальними засобами', 1, '09.12 07:15', 'm/v Nordica Grain (DWT 62,000)', 'Підхідний канал п. Південний', 'Супровід ПРК-09 під час проходження в штормових умовах', 'Завершено'),
-    ('escort', 'Супровід суден рятувальними засобами', 2, '09.12 02:30', 'm/v Maris Star', 'МПК гирло «Бистре»', 'Чергування ПРК-03 на точці зустрічі', 'Завершено'),
-    ('escort', 'Супровід суден рятувальними засобами', 3, '08.12 19:10', 'Конвой №142 (2 судна)', 'Зовнішній рейд Одеса', 'Прикриття РК «Сапфір» на період швартовних операцій', 'Завершено'),
-    ('safety', 'Повідомлення категорії «Безпека» (Safety)', 1, '09.12 08:00', 'Берегові радіостанції НАВТЕКС', '518 кГц / VHF', 'Передано 11 навігаційних попереджень (ПРИП / NAVAREA III)', 'Опрацьовано'),
-    ('safety', 'Повідомлення категорії «Безпека» (Safety)', 2, '09.12 01:15', 'Запити суден у коридорі (8 суден)', 'VHF Ch.16 / 14', 'Підтверджено гідрометео- та безпекову обстановку', 'Опрацьовано');
+    IF NOT EXISTS (SELECT 1 FROM public.vessel_breakdown) THEN
+        INSERT INTO public.vessel_breakdown (sort_order, category, total_vessels, issc_issued, flag_state, note) VALUES
+            (1, 'Суховантажні та балкерні судна', 42, 41, 'Україна', 'Зернові та генеральні перевезення'),
+            (2, 'Танкери та газовози', 14, 14, 'Україна', '100% чинні свідоцтва ISSC'),
+            (3, 'Судна забезпечення, буксири та технічний флот (>500 GT)', 36, 33, 'Україна', '3 судна на плановому доковому ремонті'),
+            (4, 'Контейнеровози та судна Ro-Ro / пасажирські', 9, 9, 'Україна', '100% відповідність Главі XI-2 SOLAS'),
+            (5, 'Науково-дослідні та рятувальні судна', 13, 11, 'Україна', '2 судна у процедурі подовження ISSC');
+    END IF;
+END $$;
 
-INSERT INTO public.vessel_breakdown (sort_order, category, total_vessels, issc_issued, flag_state, note) VALUES
-    (1, 'Суховантажні та балкерні судна', 42, 41, 'Україна', 'Зернові та генеральні перевезення'),
-    (2, 'Танкери та газовози', 14, 14, 'Україна', '100% чинні свідоцтва ISSC'),
-    (3, 'Судна забезпечення, буксири та технічний флот (>500 GT)', 36, 33, 'Україна', '3 судна на плановому доковому ремонті'),
-    (4, 'Контейнеровози та судна Ro-Ro / пасажирські', 9, 9, 'Україна', '100% відповідність Главі XI-2 SOLAS'),
-    (5, 'Науково-дослідні та рятувальні судна', 13, 11, 'Україна', '2 судна у процедурі подовження ISSC');
-
--- 7. Єдина конфігурація RLS і прав доступу для ВСІХ таблиць (включно з PortSecurity)
 DO $$
 DECLARE
     tbl TEXT;
