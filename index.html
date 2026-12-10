@@ -371,6 +371,21 @@
     }
     .security-banner .section-code { color: var(--tertiary); background: var(--sage-tint); border-color: var(--sage-border); }
     .timestamp-readout { font-family: var(--font-label); font-size: 0.78rem; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sync-status-btn {
+      background: transparent;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 2px 8px;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--tertiary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .sync-status-btn:hover { background: var(--surface-container-high); border-color: var(--primary); }
+    .sync-status-btn.warn { color: var(--warning); border-color: var(--amber-border); }
+    .sync-status-btn.err { color: var(--error); border-color: var(--error-border); }
 
     .panel {
       background: var(--panel-gradient);
@@ -758,7 +773,7 @@
             <span class="section-code">Ops-Reporting</span>
             <span>Оперативна звітність та зведення</span>
           </h2>
-          <span class="timestamp-readout" id="ops-sync-label">Синхронізація…</span>
+          <button type="button" class="sync-status-btn" id="ops-sync-label" onclick="openSyncDiagnosticsModal()" title="Натисніть для діагностики підключення до Supabase">Синхронізація…</button>
         </div>
 
         <div class="ops-panels">
@@ -1079,7 +1094,7 @@
     </div>
   </div>
 
-  <script id="fallback-dashboard-data" type="application/json">{"ministry": "Міністерство з відновлення, інфраструктури та транспорту України", "department": "Департамент морського та внутрішнього водного транспорту", "sar": {"distress24h": 0, "distressYtd": 25, "ops24h": 0, "opsYtd": 254, "rescued24h": 0, "rescuedYtd": 5, "escort24h": 0, "escortYtd": 0, "safety24h": 4, "safetyYtd": 7, "unitsOnDuty": 4, "unitsTotal": 7}, "vesselsSummary": {"total": 114, "isscIssued": 108}, "operatingPorts": [{"id": "pivdennyi", "name": "МТП «Південний»", "locode": "UAYUZ", "statusType": "restricted", "statusLabel": "Відновлено / інцидент", "format": "Цілодобово (24/7)", "berthsActive": "12 / 14", "draftMax": "18.5 м", "note": "12:00 28.11 відсутнє електропостачання на всіх об’єктах; 14:00 28.11 відновлено на АТ «ОПЗ», ПФ ДП «АМПУ», ТОВ «Дельта Вільмар»; 10:20 29.11 відновлено на всіх об’єктах. Працює без обмежень. 10:56–11:00 29.11.2026 влучання БПЛА в адмінбудівлю ПФ ДП «АМПУ» №605 (не використовується). Пожежу ліквідовано о 12:24 ДСНС. Постраждалих немає."}, {"id": "chornomorsk", "name": "МТП «Чорноморськ»", "locode": "UAILK", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "14 / 16", "draftMax": "14.5 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "odessa", "name": "МТП «Одеса»", "locode": "UAODS", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "18 / 22", "draftMax": "13.5 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "izmail", "name": "МТП «Ізмаїл»", "locode": "UAIZM", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "11 / 12", "draftMax": "7.0 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "reni", "name": "МТП «Рені»", "locode": "UARKI", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "9 / 10", "draftMax": "7.0 м", "note": "Без обмежень. РП «Орлівка» та паромний комплекс працюють у штатному режимі."}, {"id": "ust-dunaisk", "name": "МТП «Усть-Дунайськ»", "locode": "UAUDN", "statusType": "restricted", "statusLabel": "Обмеження живлення", "format": "Обмеження живлення", "berthsActive": "3 / 4", "draftMax": "5.2 м", "note": "Працює з обмеженнями по енергозабезпеченню: на об’єктах ТОВ «Вімексім Логістік» (м. Вилкове та причальна споруда на 40-му км р. Дунай) відсутнє електроживлення."}, {"id": "mykolaiv", "name": "МТП «Миколаїв»", "locode": "UAMKV", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "0 / 15", "draftMax": "10.3 м", "note": "Працює в штатному режимі"}, {"id": "olvia", "name": "СМП «Ольвія»", "locode": "UAOLV", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "0 / 7", "draftMax": "10.5 м", "note": "Працює в штатному режимі"}, {"id": "bilhorod-dnistrovskyi", "name": "МТП «Білгород-Дністровський»", "locode": "UABDG", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "2 / 5", "draftMax": "5.5 м", "note": "Працює в штатному режимі"}], "channels": [{"id": "sulina", "name": "Канал Суліна", "shortDesc": "Транзит Дунай — Чорне море", "statusType": "closed", "statusLabel": "Закрито", "maxDraft": "7.32 м", "mode": "Рух суден закрито через погоду", "details": "Несприятливі погодні умови з 22:00 27.11.2026"}, {"id": "bystre", "name": "МПК гирло «Бистре»", "shortDesc": "Судновий хід р. Дунай — Чорне море", "statusType": "open", "statusLabel": "Відкрито", "maxDraft": "6.50 м", "mode": "Прохід суден до портів Дунаю відкрито", "details": "Прохід суден до портів Дунаю відкрито"}, {"id": "bdlk", "name": "Бузько-Дніпровсько-Лиманський канал", "shortDesc": "Підхід до портів Миколаїв та Ольвія", "statusType": "closed", "statusLabel": "Закрито", "maxDraft": "—", "mode": "Обмеження навігації воєнного стану", "details": "Обмеження навігації воєнного стану"}, {"id": "kherson-ch", "name": "Херсонський морський канал", "shortDesc": "Акваторія Дніпро-Бузького лиману", "statusType": "closed", "statusLabel": "Закрито", "maxDraft": "—", "mode": "Обмеження навігації воєнного стану", "details": "Обмеження навігації воєнного стану"}, {"id": "ua-corridor", "name": "Український морський коридор (Велика Одеса)", "shortDesc": "Одеса · Чорноморськ · Південний", "statusType": "open", "statusLabel": "Відкрито", "maxDraft": "15.0 м", "mode": "Прохід суден коридором відкрито", "details": "Прохід суден коридором до портів Великої Одеси відкрито"}], "allPortsRegistry": [{"name": "Одеса", "locode": "UAODS", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 14, "note": "Працює 24/7 через Український морський коридор"}, {"name": "Чорноморськ", "locode": "UAILK", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 11, "note": "Працює 24/7, задіяні контейнерні та зернові термінали"}, {"name": "Південний", "locode": "UAYUZ", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 9, "note": "Працює з оперативними безпековими обмеженнями"}, {"name": "Ізмаїл", "locode": "UAIZM", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 7, "note": "Цілодобова перевалка вантажів Дунайського кластера"}, {"name": "Рені", "locode": "UAREN", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 5, "note": "Працює з обмеженнями за світловим часом та рівнем води"}, {"name": "Усть-Дунайськ", "locode": "UAUDY", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 2, "note": "Робота за заявками та погодними умовами"}, {"name": "Миколаїв", "locode": "UANLV", "basin": "Бузький лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 6, "note": "Тимчасово закритий через неможливість виходу через БДЛК"}, {"name": "Ольвія", "locode": "UAOLV", "basin": "Бузький лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 2, "note": "Спеціалізований порт; рух суден заблоковано"}, {"name": "Херсон", "locode": "UAKHE", "basin": "Дніпро", "status": "closed", "statusLabel": "Закритий", "facilities": 2, "note": "Закрито через воєнні дії в акваторії р. Дніпро"}, {"name": "Білгород-Дністровський", "locode": "UABGD", "basin": "Дністровський лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Закритий для суднозаходів; об'єкт в процесі реорганізації"}, {"name": "Скадовськ", "locode": "UASKA", "basin": "Джарилгацька зат.", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Тимчасово окупований, закритий для міжнародного судноплавства"}, {"name": "Бердянськ", "locode": "UABRD", "basin": "Азовське море", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Тимчасово окупований, офіційно закритий наказом МІУ"}, {"name": "Маріуполь", "locode": "UAMPW", "basin": "Азовське море", "status": "closed", "statusLabel": "Закритий", "facilities": 3, "note": "Тимчасово окупований, офіційно закритий наказом МІУ"}, {"name": "Севастополь", "locode": "UASVP", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Керч", "locode": "UAKER", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Феодосія", "locode": "UAFEO", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Євпаторія", "locode": "UAEVP", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Ялта", "locode": "UAYAL", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}], "portFacilities": [{"id": "PF-001", "name": "Термінал генеральних вантажів №1", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202401", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-002", "name": "Рудно-вугільний причальний комплекс №2", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202402", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-003", "name": "Поромно-логістичний термінал №3", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202403", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-004", "name": "Причал нафтопродуктів та бункерування №4", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202404", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-005", "name": "Металургійний вантажний район №5", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-ODS-202405", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-006", "name": "Зерновий перевантажувальний комплекс №6", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202406", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-007", "name": "Термінал генеральних вантажів №7", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202407", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-008", "name": "Рудно-вугільний причальний комплекс №8", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202408", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-009", "name": "Поромно-логістичний термінал №9", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202409", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-010", "name": "Причал нафтопродуктів та бункерування №10", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-ODS-202410", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-011", "name": "Металургійний вантажний район №11", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202411", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-012", "name": "Зерновий перевантажувальний комплекс №12", "port": "Одеса", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ODS-202412", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-013", "name": "Термінал генеральних вантажів №1", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ILK-202413", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-014", "name": "Рудно-вугільний причальний комплекс №2", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ILK-202414", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-015", "name": "Поромно-логістичний термінал №3", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-ILK-202415", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-016", "name": "Причал нафтопродуктів та бункерування №4", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ILK-202416", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-017", "name": "Металургійний вантажний район №5", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ILK-202417", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-018", "name": "Зерновий перевантажувальний комплекс №6", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ILK-202418", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-019", "name": "Термінал генеральних вантажів №7", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ILK-202419", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-020", "name": "Рудно-вугільний причальний комплекс №8", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-ILK-202420", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-021", "name": "Поромно-логістичний термінал №9", "port": "Чорноморськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-ILK-202421", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-022", "name": "Пасажирсько-службовий пірс №1", "port": "Південний", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-YUZ-202422", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-023", "name": "Контейнерний термінал №2", "port": "Південний", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-YUZ-202423", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-024", "name": "Наливний та олійний термінал №3", "port": "Південний", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-YUZ-202424", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-025", "name": "Хіміко-індустріальний причал №4", "port": "Південний", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-YUZ-202425", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-026", "name": "Універсальний стивідорний термінал №5", "port": "Південний", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-YUZ-202426", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-027", "name": "Агропромисловий експортний термінал №6", "port": "Південний", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-YUZ-202427", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-028", "name": "Пасажирсько-службовий пірс №7", "port": "Південний", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-YUZ-202428", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-029", "name": "Поромно-логістичний термінал №1", "port": "Ізмаїл", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-IZM-202429", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-030", "name": "Причал нафтопродуктів та бункерування №2", "port": "Ізмаїл", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-IZM-202430", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-031", "name": "Металургійний вантажний район №3", "port": "Ізмаїл", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-IZM-202431", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-032", "name": "Зерновий перевантажувальний комплекс №4", "port": "Ізмаїл", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-IZM-202432", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-033", "name": "Термінал генеральних вантажів №5", "port": "Ізмаїл", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-IZM-202433", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-034", "name": "Пасажирсько-службовий пірс №1", "port": "Рені", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-REN-202434", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-035", "name": "Контейнерний термінал №2", "port": "Рені", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 2", "actCode": "UA-REN-202435", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-036", "name": "Наливний та олійний термінал №3", "port": "Рені", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-REN-202436", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-037", "name": "Хіміко-індустріальний причал №4", "port": "Рені", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-REN-202437", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-038", "name": "Наливний та олійний термінал №1", "port": "Усть-Дунайськ", "status": "open", "statusLabel": "Відкритий", "secLevel": "Рівень 1", "actCode": "UA-UDY-202438", "actValid": true, "planStatus": "active", "planLabel": "Діючий PFSP"}, {"id": "PF-039", "name": "Портовий засіб ODS-1 (Консервація причалу / ремонт)", "port": "Одеса", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "UA-ODS-202439", "actValid": true, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-040", "name": "Портовий засіб ODS-2 (Консервація причалу / ремонт)", "port": "Одеса", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "UA-ODS-202440", "actValid": true, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-041", "name": "Портовий засіб ILK-1 (Технічне переоснащення)", "port": "Чорноморськ", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "UA-ILK-202441", "actValid": true, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-042", "name": "Портовий засіб ILK-2 (Технічне переоснащення)", "port": "Чорноморськ", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "UA-ILK-202442", "actValid": true, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-043", "name": "Портовий засіб NLV-1 (Порт тимчасово закритий)", "port": "Миколаїв", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-044", "name": "Портовий засіб NLV-2 (Порт тимчасово закритий)", "port": "Миколаїв", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-045", "name": "Портовий засіб NLV-3 (Порт тимчасово закритий)", "port": "Миколаїв", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-046", "name": "Портовий засіб NLV-4 (Порт тимчасово закритий)", "port": "Миколаїв", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-047", "name": "Портовий засіб NLV-5 (Порт тимчасово закритий)", "port": "Миколаїв", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-048", "name": "Портовий засіб NLV-6 (Порт тимчасово закритий)", "port": "Миколаїв", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-049", "name": "Портовий засіб OLV-1 (Порт тимчасово закритий)", "port": "Ольвія", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-050", "name": "Портовий засіб OLV-2 (Порт тимчасово закритий)", "port": "Ольвія", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-051", "name": "Портовий засіб KHE-1 (Зона бойових дій)", "port": "Херсон", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-052", "name": "Портовий засіб KHE-2 (Зона бойових дій)", "port": "Херсон", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-053", "name": "Портовий засіб MPW-1 (Тимчасова окупація)", "port": "Маріуполь", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-054", "name": "Портовий засіб MPW-2 (Тимчасова окупація)", "port": "Маріуполь", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-055", "name": "Портовий засіб MPW-3 (Тимчасова окупація)", "port": "Маріуполь", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-056", "name": "Портовий засіб BRD-1 (Тимчасова окупація)", "port": "Бердянськ", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-057", "name": "Портовий засіб SKA-1 (Тимчасова окупація)", "port": "Скадовськ", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-058", "name": "Портовий засіб BGD-1 (Суднозаходи призупинено)", "port": "Білгород-Дністровський", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-059", "name": "Портовий засіб REN-1 (План на перегляді)", "port": "Рені", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-060", "name": "Портовий засіб UDY-1 (Резервний термінал)", "port": "Усть-Дунайськ", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-061", "name": "Портовий засіб YUZ-1 (Реконструкція гідротехніки)", "port": "Південний", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-062", "name": "Портовий засіб YUZ-2 (Реконструкція гідротехніки)", "port": "Південний", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-063", "name": "Портовий засіб IZM-1 (Оновлення оцінки охорони)", "port": "Ізмаїл", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}, {"id": "PF-064", "name": "Портовий засіб IZM-2 (Оновлення оцінки охорони)", "port": "Ізмаїл", "status": "inactive", "statusLabel": "Неактивний", "secLevel": "Призупинено", "actCode": "Термін дії призуп.", "actValid": false, "planStatus": "inactive", "planLabel": "Недіючий PFSP"}], "sarUnits": [{"unit": "РК «Сапфір»", "base": "Одеса", "status": "На чергуванні", "readiness": "15 хв"}, {"unit": "РК «Олександр Охрименко»", "base": "Південний", "status": "На чергуванні", "readiness": "15 хв"}, {"unit": "ПРК-01 «Чорноморець»", "base": "Чорноморськ", "status": "На чергуванні", "readiness": "10 хв"}, {"unit": "ПРК-03 «Дунай»", "base": "Ізмаїл", "status": "На чергуванні", "readiness": "10 хв"}, {"unit": "ПРК-05 «Рені»", "base": "Рені", "status": "На чергуванні", "readiness": "15 хв"}, {"unit": "ПРК-07 «Шквал»", "base": "Усть-Дунайськ", "status": "На чергуванні", "readiness": "20 хв"}, {"unit": "ШРЧ-12 (швидкісний катер)", "base": "Одеса", "status": "На чергуванні", "readiness": "5 хв"}, {"unit": "ШРЧ-14 (швидкісний катер)", "base": "Чорноморськ", "status": "На чергуванні", "readiness": "5 хв"}, {"unit": "ШРЧ-16 (швидкісний катер)", "base": "Ізмаїл", "status": "На чергуванні", "readiness": "5 хв"}, {"unit": "МРКЦ Одеса (берегова група)", "base": "Одеса", "status": "На чергуванні", "readiness": "Постійна"}, {"unit": "МРКП Ізмаїл (берегова група)", "base": "Ізмаїл", "status": "На чергуванні", "readiness": "Постійна"}, {"unit": "ГРП-02 (водолазно-рятувальна)", "base": "Одеса", "status": "На чергуванні", "readiness": "20 хв"}, {"unit": "Авіаційна група (вертоліт Мі-8)", "base": "Одеса-Схід", "status": "На чергуванні", "readiness": "30 хв"}, {"unit": "ПРК-09 «Бриз»", "base": "Південний", "status": "На чергуванні", "readiness": "15 хв"}, {"unit": "ПРК-02 «Аметист»", "base": "Одеса", "status": "Технічний резерв", "readiness": "Регламент"}, {"unit": "ШРЧ-11", "base": "Чорноморськ", "status": "Технічний резерв", "readiness": "ТО-2"}, {"unit": "ПРК-04 «Лиман»", "base": "Резервна база", "status": "Передислокація", "readiness": "Резерв"}, {"unit": "БРЗ «Азов»", "base": "Резервна база", "status": "Консервація", "readiness": "Не активний"}], "sarKpiDetails": {"distress": {"title": "Сигнали лиха (отримано та опрацьовано)", "events": [{"time": "09.12 04:18", "vessel": "m/v Kestrel (IMO 9412803)", "channel": "GMDSS DSC Ch.70 / VHF 16", "action": "Підтверджено, встановлено зв'язок, залучено РК", "status": "Опрацьовано"}, {"time": "08.12 21:40", "vessel": "Маломірне судно «Альбатрос»", "channel": "VHF 16 / ЦУР Одеса", "action": "Втрата ходу в прибережній зоні, надано буксирування", "status": "Завершено"}, {"time": "08.12 15:05", "vessel": "EPIRB 406 МГц (тестова/хибна)", "channel": "Cospas-Sarsat LUT", "action": "Верифіковано через судновласника, хибне спрацювання", "status": "Закрито"}]}, "operations": {"title": "Пошуково-рятувальні операції", "events": [{"time": "09.12 04:25", "vessel": "Операція SAR-2026-094", "channel": "Район підходу до п. Чорноморськ", "action": "Вихід ПРК-01, стабілізація аварійного буксира", "status": "Успішно"}, {"time": "08.12 21:48", "vessel": "Операція SAR-2026-093", "channel": "Сулинський підхід, миля 4", "action": "Евакуація 3 членів екіпажу на борт ПРК-03", "status": "Успішно"}]}, "rescued": {"title": "Врятовано / надано допомогу особам", "events": [{"time": "09.12 05:10", "vessel": "Екіпаж аварійного судна (4 особи)", "channel": "Мед. евакуація / огляд", "action": "Доставлено на причал, стан задовільний", "status": "Врятовано: 4"}, {"time": "08.12 22:30", "vessel": "Екіпаж «Альбатрос» (3 особи)", "channel": "Порт Ізмаїл", "action": "Обігрів та первинна медична допомога", "status": "Врятовано: 3"}]}, "escort": {"title": "Супровід суден рятувальними засобами", "events": [{"time": "09.12 07:15", "vessel": "m/v Nordica Grain (DWT 62,000)", "channel": "Підхідний канал п. Південний", "action": "Супровід ПРК-09 під час проходження в штормових умовах", "status": "Завершено"}, {"time": "09.12 02:30", "vessel": "m/v Maris Star", "channel": "МПК гирло «Бистре»", "action": "Чергування ПРК-03 на точці зустрічі", "status": "Завершено"}, {"time": "08.12 19:10", "vessel": "Конвой №142 (2 судна)", "channel": "Зовнішній рейд Одеса", "action": "Прикриття РК «Сапфір» на період швартовних операцій", "status": "Завершено"}]}, "safety": {"title": "Повідомлення категорії «Безпека» (Safety)", "events": [{"time": "09.12 08:00", "vessel": "Берегові радіостанції НАВТЕКС", "channel": "518 кГц / VHF", "action": "Передано 11 навігаційних попереджень (ПРИП / NAVAREA III)", "status": "Опрацьовано"}, {"time": "09.12 01:15", "vessel": "Запити суден у коридорі (8 суден)", "channel": "VHF Ch.16 / 14", "action": "Підтверджено гідрометео- та безпекову обстановку", "status": "Опрацьовано"}]}}, "vesselBreakdown": [{"category": "Суховантажні та балкерні судна", "total": 42, "issc": 41, "flag": "Україна", "note": "Зернові та генеральні перевезення"}, {"category": "Танкери та газовози", "total": 14, "issc": 14, "flag": "Україна", "note": "100% чинні свідоцтва ISSC"}, {"category": "Судна забезпечення, буксири та технічний флот (>500 GT)", "total": 36, "issc": 33, "flag": "Україна", "note": "3 судна на плановому доковому ремонті"}, {"category": "Контейнеровози та судна Ro-Ro / пасажирські", "total": 9, "issc": 9, "flag": "Україна", "note": "100% відповідність Главі XI-2 SOLAS"}, {"category": "Науково-дослідні та рятувальні судна", "total": 13, "issc": 11, "flag": "Україна", "note": "2 судна у процедурі подовження ISSC"}]}</script>
+  <script id="fallback-dashboard-data" type="application/json">{"ministry": "Міністерство з відновлення, інфраструктури та транспорту України", "department": "Департамент морського та внутрішнього водного транспорту", "sar": {"distress24h": 0, "distressYtd": 25, "ops24h": 0, "opsYtd": 254, "rescued24h": 0, "rescuedYtd": 5, "escort24h": 0, "escortYtd": 0, "safety24h": 4, "safetyYtd": 7, "unitsOnDuty": 4, "unitsTotal": 7}, "vesselsSummary": {"total": 114, "isscIssued": 108}, "operatingPorts": [{"id": "pivdennyi", "name": "МТП «Південний»", "locode": "UAYUZ", "statusType": "restricted", "statusLabel": "Відновлено / інцидент", "format": "Цілодобово (24/7)", "berthsActive": "12 / 14", "draftMax": "18.5 м", "note": "Локальний резерв (очікує синхронізацію з БД)"}, {"id": "chornomorsk", "name": "МТП «Чорноморськ»", "locode": "UAILK", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "14 / 16", "draftMax": "14.5 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "odessa", "name": "МТП «Одеса»", "locode": "UAODS", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "18 / 22", "draftMax": "13.5 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "izmail", "name": "МТП «Ізмаїл»", "locode": "UAIZM", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "11 / 12", "draftMax": "7.0 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "reni", "name": "МТП «Рені»", "locode": "UARKI", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "9 / 10", "draftMax": "7.0 м", "note": "Без обмежень. РП «Орлівка» та паромний комплекс працюють у штатному режимі."}, {"id": "ust-dunaisk", "name": "МТП «Усть-Дунайськ»", "locode": "UAUDN", "statusType": "restricted", "statusLabel": "Обмеження живлення", "format": "Обмеження живлення", "berthsActive": "3 / 4", "draftMax": "5.2 м", "note": "Працює з обмеженнями по енергозабезпеченню"}, {"id": "mykolaiv", "name": "МТП «Миколаїв»", "locode": "UAMKV", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "0 / 15", "draftMax": "10.3 м", "note": "Працює в штатному режимі"}, {"id": "olvia", "name": "СМП «Ольвія»", "locode": "UAOLV", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "0 / 7", "draftMax": "10.5 м", "note": "Працює в штатному режимі"}, {"id": "bilhorod-dnistrovskyi", "name": "МТП «Білгород-Дністровський»", "locode": "UABDG", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "2 / 5", "draftMax": "5.5 м", "note": "Працює в штатному режимі"}], "channels": [{"id": "sulina", "name": "Канал Суліна", "shortDesc": "Транзит Дунай — Чорне море", "statusType": "closed", "statusLabel": "Закрито", "maxDraft": "7.32 м", "mode": "Рух суден закрито через погоду", "details": "Очікує синхронізацію з БД"}, {"id": "bystre", "name": "МПК гирло «Бистре»", "shortDesc": "Судновий хід р. Дунай — Чорне море", "statusType": "open", "statusLabel": "Відкрито", "maxDraft": "6.50 м", "mode": "Прохід суден до портів Дунаю відкрито", "details": "Прохід суден до портів Дунаю відкрито"}, {"id": "bdlk", "name": "Бузько-Дніпровсько-Лиманський канал", "shortDesc": "Підхід до портів Миколаїв та Ольвія", "statusType": "closed", "statusLabel": "Закрито", "maxDraft": "—", "mode": "Обмеження навігації воєнного стану", "details": "Обмеження навігації воєнного стану"}, {"id": "kherson-ch", "name": "Херсонський морський канал", "shortDesc": "Акваторія Дніпро-Бузького лиману", "statusType": "closed", "statusLabel": "Закрито", "maxDraft": "—", "mode": "Обмеження навігації воєнного стану", "details": "Обмеження навігації воєнного стану"}, {"id": "ua-corridor", "name": "Український морський коридор (Велика Одеса)", "shortDesc": "Одеса · Чорноморськ · Південний", "statusType": "open", "statusLabel": "Відкрито", "maxDraft": "15.0 м", "mode": "Прохід суден коридором відкрито", "details": "Прохід суден коридором до портів Великої Одеси відкрито"}], "allPortsRegistry": [{"name": "Одеса", "locode": "UAODS", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 14, "note": "Працює 24/7 через Український морський коридор"}, {"name": "Чорноморськ", "locode": "UAILK", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 11, "note": "Працює 24/7, задіяні контейнерні та зернові термінали"}, {"name": "Південний", "locode": "UAYUZ", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 9, "note": "Працює з оперативними безпековими обмеженнями"}, {"name": "Ізмаїл", "locode": "UAIZM", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 7, "note": "Цілодобова перевалка вантажів Дунайського кластера"}, {"name": "Рені", "locode": "UAREN", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 5, "note": "Працює з обмеженнями за світловим часом та рівнем води"}, {"name": "Усть-Дунайськ", "locode": "UAUDY", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 2, "note": "Робота за заявками та погодними умовами"}, {"name": "Миколаїв", "locode": "UANLV", "basin": "Бузький лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 6, "note": "Тимчасово закритий через неможливість виходу через БДЛК"}, {"name": "Ольвія", "locode": "UAOLV", "basin": "Бузький лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 2, "note": "Спеціалізований порт; рух суден заблоковано"}, {"name": "Херсон", "locode": "UAKHE", "basin": "Дніпро", "status": "closed", "statusLabel": "Закритий", "facilities": 2, "note": "Закрито через воєнні дії в акваторії р. Дніпро"}, {"name": "Білгород-Дністровський", "locode": "UABGD", "basin": "Дністровський лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Закритий для суднозаходів; об'єкт в процесі реорганізації"}, {"name": "Скадовськ", "locode": "UASKA", "basin": "Джарилгацька зат.", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Тимчасово окупований, закритий для міжнародного судноплавства"}, {"name": "Бердянськ", "locode": "UABRD", "basin": "Азовське море", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Тимчасово окупований, офіційно закритий наказом МІУ"}, {"name": "Маріуполь", "locode": "UAMPW", "basin": "Азовське море", "status": "closed", "statusLabel": "Закритий", "facilities": 3, "note": "Тимчасово окупований, офіційно закритий наказом МІУ"}, {"name": "Севастополь", "locode": "UASVP", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Керч", "locode": "UAKER", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Феодосія", "locode": "UAFEO", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Євпаторія", "locode": "UAEVP", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Ялта", "locode": "UAYAL", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}], "portFacilities": [], "sarUnits": [], "sarKpiDetails": {}, "vesselBreakdown": [{"category": "Суховантажні та балкерні судна", "total": 42, "issc": 41, "flag": "Україна", "note": "Зернові та генеральні перевезення"}, {"category": "Танкери та газовози", "total": 14, "issc": 14, "flag": "Україна", "note": "100% чинні свідоцтва ISSC"}, {"category": "Судна забезпечення, буксири та технічний флот (>500 GT)", "total": 36, "issc": 33, "flag": "Україна", "note": "3 судна на плановому доковому ремонті"}, {"category": "Контейнеровози та судна Ro-Ro / пасажирські", "total": 9, "issc": 9, "flag": "Україна", "note": "100% відповідність Главі XI-2 SOLAS"}, {"category": "Науково-дослідні та рятувальні судна", "total": 13, "issc": 11, "flag": "Україна", "note": "2 судна у процедурі подовження ISSC"}]}</script>
   <script>
     (function () {
       'use strict';
@@ -1100,6 +1115,8 @@
         reportDate: '',
         lastSyncDate: '',
         lastSyncTime: '',
+        syncMode: 'init',
+        syncDiagnostics: [],
         sar: {
           distress24h: 0, distressYtd: 0,
           ops24h: 0, opsYtd: 0,
@@ -1270,6 +1287,27 @@
         }
       }
 
+      function updateSyncBadgeUI() {
+        var btn = $('ops-sync-label');
+        if (!btn) return;
+        var stamp = getSyncStamp();
+        btn.classList.remove('warn', 'err');
+
+        if (state.syncMode === 'supabase-ok') {
+          btn.textContent = 'БД Supabase · ' + stamp;
+        } else if (state.syncMode === 'supabase-partial') {
+          btn.classList.add('warn');
+          var okCount = state.syncDiagnostics.filter(function (d) { return d.ok; }).length;
+          btn.textContent = 'БД частково (' + okCount + '/' + state.syncDiagnostics.length + ') · ' + stamp;
+        } else if (state.syncMode === 'json-fallback') {
+          btn.classList.add('err');
+          btn.textContent = 'Помилка БД (локальний JSON) · ' + stamp;
+        } else {
+          btn.classList.add('err');
+          btn.textContent = 'Офлайн-кеш (БД недоступна) · ' + stamp;
+        }
+      }
+
       function updateClocksAndTimestamps(isSyncEvent) {
         var now = new Date();
         var curDate = formatDateNow(now);
@@ -1282,10 +1320,10 @@
           state.lastSyncDate = curDate;
           state.lastSyncTime = curTime;
           var fullStamp = state.lastSyncDate + ' · ' + state.lastSyncTime;
-          setText('ops-sync-label', 'Оновлено: ' + fullStamp);
           setText('mprs-timestamp', fullStamp);
           setText('ampu-timestamp', fullStamp);
           setText('security-timestamp', fullStamp);
+          updateSyncBadgeUI();
         }
       }
 
@@ -1320,7 +1358,7 @@
         if (!container) return;
 
         container.innerHTML = state.operatingPorts.map(function (p) {
-          var badgeClass = p.statusType === 'unrestricted'
+          var badgeClass = (p.statusType === 'unrestricted' || p.statusType === 'open')
             ? 'badge-sage'
             : (p.statusType === 'closed' ? 'badge-error' : 'badge-amber');
           return (
@@ -1344,11 +1382,12 @@
           var badgeClass = ch.statusType === 'restricted'
             ? 'badge-amber'
             : (ch.statusType === 'closed' ? 'badge-error' : 'badge-sage');
+          var subLine = ch.mode || ch.shortDesc || '';
           return (
             '<button type="button" class="list-row-btn" data-action="channel" data-id="' + escapeHtml(ch.id) + '">' +
               '<div class="row-main">' +
                 '<span class="row-name">' + escapeHtml(ch.name) + '</span>' +
-                '<span class="row-meta">' + escapeHtml(ch.shortDesc) + '</span>' +
+                '<span class="row-meta">' + escapeHtml(subLine) + '</span>' +
               '</div>' +
               '<span class="badge ' + badgeClass + '">' + escapeHtml(ch.statusLabel) + '</span>' +
             '</button>'
@@ -1402,6 +1441,7 @@
         renderOperatingPorts();
         renderChannels();
         renderSecurityCounters();
+        updateSyncBadgeUI();
       }
 
       function setTheme(themeName) {
@@ -1513,6 +1553,36 @@
           return;
         }
         bodyEl.innerHTML = '<table class="data-table"><thead><tr>' + headersHtml + '</tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+      }
+
+      function openSyncDiagnosticsModal() {
+        state.modalMode = 'detail';
+        showModalShell(
+          'Діагностика синхронізації з Supabase',
+          'Фактичний стан REST-запитів до ' + SUPABASE_CONFIG.url + ' (звітна дата в БД: ' + (state.reportDate || 'не задано') + ')',
+          false
+        );
+
+        var rows = state.syncDiagnostics.map(function (d) {
+          var badge = d.ok
+            ? '<span class="badge badge-sage">OK (' + d.rows + ' рядк.)</span>'
+            : '<span class="badge badge-error">Помилка</span>';
+          return '<tr>' +
+            '<td style="font-family:var(--font-label);"><strong>' + escapeHtml(d.table) + '</strong></td>' +
+            '<td>' + badge + '</td>' +
+            '<td class="num-cell">' + escapeHtml(d.rows) + '</td>' +
+            '<td style="font-size:var(--label-size);color:var(--on-surface-variant);">' + escapeHtml(d.note || 'Успішно') + '</td>' +
+          '</tr>';
+        }).join('');
+
+        renderTableOrEmpty(
+          '<th>Таблиця Supabase</th><th>Статус</th><th class="num-cell">Рядків</th><th>Деталі / Помилка</th>',
+          rows,
+          'Запити до Supabase ще не виконувались',
+          'Натисніть «Оновити дані».'
+        );
+        setText('modal-footer-left', 'Режим: ' + state.syncMode + ' · reportDate: ' + (state.reportDate || '—'));
+        setText('modal-footer-right', 'Оновлено: ' + getSyncStamp());
       }
 
       function openPortsModal(filterKey) {
@@ -1669,7 +1739,7 @@
         showModalShell(port.name + ' (' + port.locode + ')', 'Оперативний статус ДП «АМПУ» · ' + port.statusLabel, false);
 
         var bodyEl = $('modal-body');
-        var badgeCls = port.statusType === 'unrestricted'
+        var badgeCls = (port.statusType === 'unrestricted' || port.statusType === 'open')
           ? 'badge-sage'
           : (port.statusType === 'closed' ? 'badge-error' : 'badge-amber');
 
@@ -1802,50 +1872,161 @@
         setText('modal-footer-right', 'Оновлено: ' + getSyncStamp());
       }
 
-      function fetchSupabaseTable(table, orderBy) {
+      async function fetchSupabaseTable(table, orderBy) {
         var base = SUPABASE_CONFIG.url.replace(/\/+$/, '');
-        var url = base + '/rest/v1/' + table + '?select=*&order=' + encodeURIComponent(orderBy || 'sort_order.asc');
         var headers = { apikey: SUPABASE_CONFIG.anonKey };
         if (SUPABASE_CONFIG.anonKey.split('.').length === 3) {
           headers.Authorization = 'Bearer ' + SUPABASE_CONFIG.anonKey;
         }
-        return fetch(url, {
-          cache: 'no-store',
-          headers: headers
-        }).then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status + ' on ' + table);
-          return r.json();
-        });
-      }
-
-      function tryFetchOptionalTable(table, orderBy) {
-        return fetchSupabaseTable(table, orderBy).catch(function () { return null; });
+        var url = base + '/rest/v1/' + table + '?select=*' + (orderBy ? '&order=' + encodeURIComponent(orderBy) : '');
+        var resp = await fetch(url, { cache: 'no-store', headers: headers });
+        if (!resp.ok && orderBy) {
+          // Повтор без order=, якщо в таблиці немає колонки sort_order
+          var retryResp = await fetch(base + '/rest/v1/' + table + '?select=*', { cache: 'no-store', headers: headers });
+          if (retryResp.ok) return retryResp.json();
+        }
+        if (!resp.ok) {
+          var errText = '';
+          try { errText = await resp.text(); } catch (e) {}
+          throw new Error('HTTP ' + resp.status + (errText ? ': ' + errText.slice(0, 120) : ''));
+        }
+        return resp.json();
       }
 
       async function loadLiveDataFromSupabase() {
         if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey) return false;
-        try {
-          var results = await Promise.all([
-            fetchSupabaseTable('sar_metrics', 'id.asc'),
-            fetchSupabaseTable('operating_ports', 'sort_order.asc'),
-            fetchSupabaseTable('channels_status', 'sort_order.asc'),
-            fetchSupabaseTable('seaports', 'sort_order.asc'),
-            fetchSupabaseTable('port_facilities', 'sort_order.asc'),
-            fetchSupabaseTable('sar_units', 'sort_order.asc'),
-            fetchSupabaseTable('sar_kpi_events', 'sort_order.asc'),
-            fetchSupabaseTable('vessel_breakdown', 'sort_order.asc'),
-            tryFetchOptionalTable('convention_vessels', 'id.asc')
-          ]);
 
-          var mRows = results[0];
-          if (!Array.isArray(mRows) || mRows.length === 0) return false;
+        var specs = [
+          { table: 'sar_metrics', order: 'id.desc', required: true },
+          { table: 'operating_ports', order: 'sort_order.asc', required: true },
+          { table: 'channels_status', order: 'sort_order.asc', required: true },
+          { table: 'seaports', order: 'sort_order.asc', required: true },
+          { table: 'port_facilities', order: 'sort_order.asc', required: true },
+          { table: 'sar_units', order: 'sort_order.asc', required: true },
+          { table: 'sar_kpi_events', order: 'sort_order.asc', required: true },
+          { table: 'vessel_breakdown', order: 'sort_order.asc', required: true },
+          { table: 'convention_vessels', order: 'id.asc', required: false }
+        ];
+
+        var settled = await Promise.allSettled(specs.map(function (s) {
+          return fetchSupabaseTable(s.table, s.order);
+        }));
+
+        var diag = [];
+        var coreOkCount = 0;
+        var coreTotal = 0;
+        var byTable = {};
+
+        for (var i = 0; i < specs.length; i++) {
+          var sp = specs[i];
+          var res = settled[i];
+          if (sp.required) coreTotal += 1;
+          if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+            byTable[sp.table] = res.value;
+            if (sp.required) coreOkCount += 1;
+            diag.push({
+              table: sp.table,
+              ok: true,
+              rows: res.value.length,
+              note: sp.table === 'sar_metrics' && res.value[0]
+                ? 'reference_date=' + (res.value[0].reference_date || '—')
+                : 'Завантажено'
+            });
+          } else {
+            var reason = res.status === 'rejected' && res.reason ? res.reason.message : 'Invalid response';
+            diag.push({ table: sp.table, ok: false, rows: 0, note: reason });
+          }
+        }
+
+        state.syncDiagnostics = diag;
+
+        if (coreOkCount === 0) {
+          state.syncMode = 'offline-fallback';
+          return false;
+        }
+
+        var payload = {};
+
+        var mRows = byTable.sar_metrics;
+        if (Array.isArray(mRows) && mRows.length > 0) {
           var m = mRows[0];
+          payload.reference_date = m.reference_date;
+          payload.ministry = m.ministry;
+          payload.department = m.department;
+          payload.sar = {
+            distress24h: Number(m.distress_24h) || 0,
+            distressYtd: Number(m.distress_ytd) || 0,
+            ops24h: Number(m.ops_24h) || 0,
+            opsYtd: Number(m.ops_ytd) || 0,
+            rescued24h: Number(m.rescued_24h) || 0,
+            rescuedYtd: Number(m.rescued_ytd) || 0,
+            escort24h: Number(m.escort_24h) || 0,
+            escortYtd: Number(m.escort_ytd) || 0,
+            safety24h: Number(m.safety_24h) || 0,
+            safetyYtd: Number(m.safety_ytd) || 0,
+            unitsOnDuty: Number(m.units_on_duty) || 0,
+            unitsTotal: Number(m.units_total) || 1
+          };
+        }
 
+        if (Array.isArray(byTable.operating_ports) && byTable.operating_ports.length > 0) {
+          payload.operatingPorts = byTable.operating_ports.map(function (p) {
+            return {
+              id: p.id, name: p.name, locode: p.locode,
+              statusType: p.status_type, statusLabel: p.status_label,
+              format: p.format_work, berthsActive: p.berths_active,
+              draftMax: p.draft_max, note: p.note
+            };
+          });
+        }
+
+        if (Array.isArray(byTable.channels_status) && byTable.channels_status.length > 0) {
+          payload.channels = byTable.channels_status.map(function (c) {
+            return {
+              id: c.id, name: c.name, shortDesc: c.short_desc,
+              statusType: c.status_type, statusLabel: c.status_label,
+              maxDraft: c.max_draft, mode: c.mode, details: c.details
+            };
+          });
+        }
+
+        if (Array.isArray(byTable.seaports) && byTable.seaports.length > 0) {
+          payload.allPortsRegistry = byTable.seaports.map(function (pr) {
+            return {
+              name: pr.name, locode: pr.locode, basin: pr.basin,
+              status: pr.status, statusLabel: pr.status_label,
+              facilities: Number(pr.facilities_count) || 0, note: pr.note
+            };
+          });
+        }
+
+        if (Array.isArray(byTable.port_facilities) && byTable.port_facilities.length > 0) {
+          payload.portFacilities = byTable.port_facilities.map(function (f) {
+            return {
+              id: f.id, name: f.name, port: f.port_name,
+              status: f.status, statusLabel: f.status_label,
+              secLevel: f.security_level, actCode: f.act_code,
+              actValid: Boolean(f.act_valid), planStatus: f.plan_status,
+              planLabel: f.plan_label
+            };
+          });
+        }
+
+        if (Array.isArray(byTable.sar_units) && byTable.sar_units.length > 0) {
+          payload.sarUnits = byTable.sar_units.map(function (u) {
+            return {
+              unit: u.unit_name, base: u.base_name,
+              status: u.status, readiness: u.readiness
+            };
+          });
+        }
+
+        if (Array.isArray(byTable.sar_kpi_events)) {
           var kpiMap = {};
           Object.keys(state.sarKpiDetails || {}).forEach(function (k) {
             kpiMap[k] = { title: state.sarKpiDetails[k].title, events: [] };
           });
-          (results[6] || []).forEach(function (ev) {
+          byTable.sar_kpi_events.forEach(function (ev) {
             var k = ev.kpi_key;
             if (!kpiMap[k]) kpiMap[k] = { title: ev.kpi_title || k, events: [] };
             else if (ev.kpi_title) kpiMap[k].title = ev.kpi_title;
@@ -1857,118 +2038,55 @@
               status: ev.status_label
             });
           });
-
-          var vesselsList = (results[7] || []).map(function (v) {
-            return {
-              category: v.category,
-              total: Number(v.total_vessels) || 0,
-              issc: Number(v.issc_issued) || 0,
-              flag: v.flag_state || 'Україна',
-              note: v.note || ''
-            };
-          });
-
-          var vesselsSummary = null;
-          var convRows = results[8];
-
-          if (Array.isArray(convRows) && convRows.length > 0) {
-            var activeConv = dedupeBy(
-              convRows.filter(function (r) { return r.is_active !== false; }),
-              function (r) { return r.name || r.id; }
-            );
-            if (activeConv.length > 0) {
-              var isscCnt = activeConv.filter(function (r) {
-                var certExp = String(r.cert_expiry || '').trim();
-                var concl = String(r.conclusion || '').toLowerCase();
-                return certExp && !/(недійсн|анульов|призупин|відмов)/.test(concl);
-              }).length;
-              vesselsSummary = { total: activeConv.length, isscIssued: isscCnt };
-              vesselsList = [{
-                category: 'Конвенційні судна під прапором України (convention_vessels)',
-                total: activeConv.length,
-                issc: isscCnt,
-                flag: 'Україна',
-                note: 'Активних записів: ' + activeConv.length
-              }];
-            }
-          } else if (vesselsList.length > 0) {
-            var cleanVB = dedupeBy(vesselsList, function (v) {
-              return (v.category || '') + '|' + (v.flag || '');
-            });
-            var vbTotal = cleanVB.reduce(function (acc, v) { return acc + (Number(v.total) || 0); }, 0);
-            var vbIssc = cleanVB.reduce(function (acc, v) { return acc + (Number(v.issc) || 0); }, 0);
-            if (vbTotal > 0) {
-              vesselsSummary = { total: vbTotal, isscIssued: vbIssc };
-              vesselsList = cleanVB;
-            }
-          }
-
-          var payload = {
-            reference_date: m.reference_date,
-            ministry: m.ministry,
-            department: m.department,
-            sar: {
-              distress24h: Number(m.distress_24h) || 0,
-              distressYtd: Number(m.distress_ytd) || 0,
-              ops24h: Number(m.ops_24h) || 0,
-              opsYtd: Number(m.ops_ytd) || 0,
-              rescued24h: Number(m.rescued_24h) || 0,
-              rescuedYtd: Number(m.rescued_ytd) || 0,
-              escort24h: Number(m.escort_24h) || 0,
-              escortYtd: Number(m.escort_ytd) || 0,
-              safety24h: Number(m.safety_24h) || 0,
-              safetyYtd: Number(m.safety_ytd) || 0,
-              unitsOnDuty: Number(m.units_on_duty) || 0,
-              unitsTotal: Number(m.units_total) || 1
-            },
-            operatingPorts: (results[1] || []).map(function (p) {
-              return {
-                id: p.id, name: p.name, locode: p.locode,
-                statusType: p.status_type, statusLabel: p.status_label,
-                format: p.format_work, berthsActive: p.berths_active,
-                draftMax: p.draft_max, note: p.note
-              };
-            }),
-            channels: (results[2] || []).map(function (c) {
-              return {
-                id: c.id, name: c.name, shortDesc: c.short_desc,
-                statusType: c.status_type, statusLabel: c.status_label,
-                maxDraft: c.max_draft, mode: c.mode, details: c.details
-              };
-            }),
-            allPortsRegistry: (results[3] || []).map(function (pr) {
-              return {
-                name: pr.name, locode: pr.locode, basin: pr.basin,
-                status: pr.status, statusLabel: pr.status_label,
-                facilities: Number(pr.facilities_count) || 0, note: pr.note
-              };
-            }),
-            portFacilities: (results[4] || []).map(function (f) {
-              return {
-                id: f.id, name: f.name, port: f.port_name,
-                status: f.status, statusLabel: f.status_label,
-                secLevel: f.security_level, actCode: f.act_code,
-                actValid: Boolean(f.act_valid), planStatus: f.plan_status,
-                planLabel: f.plan_label
-              };
-            }),
-            sarUnits: (results[5] || []).map(function (u) {
-              return {
-                unit: u.unit_name, base: u.base_name,
-                status: u.status, readiness: u.readiness
-              };
-            }),
-            sarKpiDetails: kpiMap
-          };
-          if (vesselsList.length > 0) payload.vesselBreakdown = vesselsList;
-          if (vesselsSummary) payload.vesselsSummary = vesselsSummary;
-
-          applyDataset(payload);
-          return true;
-        } catch (e) {
-          console.warn('Supabase sync failed, keeping fallback/JSON data:', e);
-          return false;
+          payload.sarKpiDetails = kpiMap;
         }
+
+        var convRows = byTable.convention_vessels;
+        var vbRows = byTable.vessel_breakdown;
+        if (Array.isArray(convRows) && convRows.length > 0) {
+          var activeConv = dedupeBy(
+            convRows.filter(function (r) { return r.is_active !== false; }),
+            function (r) { return r.name || r.id; }
+          );
+          if (activeConv.length > 0) {
+            var isscCnt = activeConv.filter(function (r) {
+              var certExp = String(r.cert_expiry || '').trim();
+              var concl = String(r.conclusion || '').toLowerCase();
+              return certExp && !/(недійсн|анульов|призупин|відмов)/.test(concl);
+            }).length;
+            payload.vesselsSummary = { total: activeConv.length, isscIssued: isscCnt };
+            payload.vesselBreakdown = [{
+              category: 'Конвенційні судна під прапором України (convention_vessels)',
+              total: activeConv.length,
+              issc: isscCnt,
+              flag: 'Україна',
+              note: 'Активних записів: ' + activeConv.length
+            }];
+          }
+        } else if (Array.isArray(vbRows) && vbRows.length > 0) {
+          var cleanVB = dedupeBy(
+            vbRows.map(function (v) {
+              return {
+                category: v.category,
+                total: Number(v.total_vessels) || 0,
+                issc: Number(v.issc_issued) || 0,
+                flag: v.flag_state || 'Україна',
+                note: v.note || ''
+              };
+            }),
+            function (v) { return (v.category || '') + '|' + (v.flag || ''); }
+          );
+          var vbTotal = cleanVB.reduce(function (acc, v) { return acc + v.total; }, 0);
+          var vbIssc = cleanVB.reduce(function (acc, v) { return acc + v.issc; }, 0);
+          payload.vesselBreakdown = cleanVB;
+          if (vbTotal > 0) {
+            payload.vesselsSummary = { total: vbTotal, isscIssued: vbIssc };
+          }
+        }
+
+        applyDataset(payload);
+        state.syncMode = coreOkCount === coreTotal ? 'supabase-ok' : 'supabase-partial';
+        return true;
       }
 
       async function loadExternalJsonIfAvailable() {
@@ -1985,7 +2103,10 @@
 
       async function refreshLiveSource() {
         var ok = await loadLiveDataFromSupabase();
-        if (!ok) await loadExternalJsonIfAvailable();
+        if (!ok) {
+          var jsonOk = await loadExternalJsonIfAvailable();
+          if (jsonOk) state.syncMode = 'json-fallback';
+        }
         renderAll();
       }
 
@@ -2039,7 +2160,10 @@
         }
 
         await loadExternalJsonIfAvailable();
-        await loadLiveDataFromSupabase();
+        var liveOk = await loadLiveDataFromSupabase();
+        if (!liveOk && state.syncMode === 'init') {
+          state.syncMode = 'offline-fallback';
+        }
 
         renderAll();
         updateClocksAndTimestamps(true);
@@ -2071,6 +2195,7 @@
       window.setTheme = setTheme;
       window.toggleAutoRefresh = toggleAutoRefresh;
       window.manualRefresh = manualRefresh;
+      window.openSyncDiagnosticsModal = openSyncDiagnosticsModal;
       window.openPortsModal = openPortsModal;
       window.openFacilitiesModal = openFacilitiesModal;
       window.openSecurityDocsModal = openSecurityDocsModal;
