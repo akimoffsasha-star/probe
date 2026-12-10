@@ -622,7 +622,7 @@
       border-radius: var(--rounded-lg);
       box-shadow: var(--panel-shadow);
       width: 100%;
-      max-width: 960px;
+      max-width: 1080px;
       max-height: 86vh;
       display: flex;
       flex-direction: column;
@@ -679,7 +679,7 @@
     .field-label { font-size: 0.78rem; color: var(--on-surface-variant); font-weight: 500; }
     .field-input { min-height: 38px; padding: var(--space-xs) var(--space-sm-md); border-radius: var(--rounded); border: var(--hairline-strong); background: var(--background); color: var(--on-surface); font-size: var(--body-size); }
 
-    .modal-body { padding: var(--space-md) var(--space-lg); overflow-y: auto; flex: 1; }
+    .modal-body { padding: var(--space-md) var(--space-lg); overflow: auto; flex: 1; }
     .data-table { width: 100%; border-collapse: collapse; font-size: var(--body-size); }
     .data-table th {
       text-align: left;
@@ -694,6 +694,7 @@
       top: 0;
       background: var(--surface-container-low);
       z-index: 1;
+      white-space: nowrap;
     }
     .data-table td { padding: var(--space-sm) var(--space-sm-md); border-bottom: var(--hairline); color: var(--on-surface); vertical-align: middle; }
     .data-table tr:hover td { background: var(--surface-container); }
@@ -1139,7 +1140,7 @@
     </div>
   </div>
 
-  <script id="fallback-dashboard-data" type="application/json">{"ministry": "Міністерство з відновлення, інфраструктури та транспорту України", "department": "Департамент морського та внутрішнього водного транспорту", "sar": {"distress24h": 0, "distressYtd": 25, "ops24h": 0, "opsYtd": 254, "rescued24h": 0, "rescuedYtd": 5, "escort24h": 0, "escortYtd": 0, "safety24h": 4, "safetyYtd": 7, "unitsOnDuty": 4, "unitsTotal": 7}, "vesselsSummary": {"total": 114, "isscIssued": 108}, "operatingPorts": [], "channels": [], "allPortsRegistry": [], "portFacilities": [], "sarUnits": [], "sarKpiDetails": {}, "vesselBreakdown": [{"category": "Суховантажні та балкерні судна", "total": 42, "issc": 41, "flag": "Україна", "note": "Зернові та генеральні перевезення"}, {"category": "Танкери та газовози", "total": 14, "issc": 14, "flag": "Україна", "note": "100% чинні свідоцтва ISSC"}, {"category": "Судна забезпечення, буксири та технічний флот (>500 GT)", "total": 36, "issc": 33, "flag": "Україна", "note": "3 судна на плановому доковому ремонті"}, {"category": "Контейнеровози та судна Ro-Ro / пасажирські", "total": 9, "issc": 9, "flag": "Україна", "note": "100% відповідність Главі XI-2 SOLAS"}, {"category": "Науково-дослідні та рятувальні судна", "total": 13, "issc": 11, "flag": "Україна", "note": "2 судна у процедурі подовження ISSC"}]}</script>
+  <script id="fallback-dashboard-data" type="application/json">{"ministry": "Міністерство з відновлення, інфраструктури та транспорту України", "department": "Департамент морського та внутрішнього водного транспорту", "sar": {"distress24h": 0, "distressYtd": 25, "ops24h": 0, "opsYtd": 254, "rescued24h": 0, "rescuedYtd": 5, "escort24h": 0, "escortYtd": 0, "safety24h": 4, "safetyYtd": 7, "unitsOnDuty": 4, "unitsTotal": 7}, "vesselsSummary": {"total": 114, "isscIssued": 108}, "operatingPorts": [{"id": "pivdennyi", "name": "МТП «Південний»", "locode": "UAYUZ", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "12 / 14", "draftMax": "18.5 м", "note": "Працює без обмежень."}, {"id": "chornomorsk", "name": "МТП «Чорноморськ»", "locode": "UAILK", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "14 / 16", "draftMax": "14.5 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "odessa", "name": "МТП «Одеса»", "locode": "UAODS", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "18 / 22", "draftMax": "13.5 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "izmail", "name": "МТП «Ізмаїл»", "locode": "UAIZM", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "11 / 12", "draftMax": "7.0 м", "note": "Без обмежень по енергозабезпеченню"}, {"id": "reni", "name": "МТП «Рені»", "locode": "UAREN", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Цілодобово (24/7)", "berthsActive": "9 / 10", "draftMax": "7.0 м", "note": "Без обмежень. РП «Орлівка» та паромний комплекс працюють у штатному режимі."}, {"id": "ust-dunaisk", "name": "МТП «Усть-Дунайськ»", "locode": "UAUDY", "statusType": "restricted", "statusLabel": "Обмеження живлення", "format": "Обмеження живлення", "berthsActive": "3 / 4", "draftMax": "5.2 м", "note": "Працює з обмеженнями по енергозабезпеченню"}, {"id": "mykolaiv", "name": "МТП «Миколаїв»", "locode": "UANLV", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "0 / 15", "draftMax": "10.3 м", "note": "Працює в штатному режимі"}, {"id": "olvia", "name": "СМП «Ольвія»", "locode": "UAOLV", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "0 / 7", "draftMax": "10.5 м", "note": "Працює в штатному режимі"}, {"id": "bilhorod-dnistrovskyi", "name": "МТП «Білгород-Дністровський»", "locode": "UABGD", "statusType": "unrestricted", "statusLabel": "Без обмежень", "format": "Штатний режим", "berthsActive": "2 / 5", "draftMax": "5.5 м", "note": "Працює в штатному режимі"}], "channels": [{"id": "sulina", "name": "Канал Суліна", "shortDesc": "Транзит Дунай — Чорне море", "statusType": "open", "statusLabel": "Відкрито", "maxDraft": "7.32 м", "mode": "Прохід суден відкрито", "details": "Транзитний рух у штатному режимі"}, {"id": "bystre", "name": "МПК гирло «Бистре»", "shortDesc": "Судновий хід р. Дунай — Чорне море", "statusType": "open", "statusLabel": "Відкрито", "maxDraft": "6.50 м", "mode": "Прохід суден до портів Дунаю відкрито", "details": "Прохід суден до портів Дунаю відкрито"}, {"id": "bdlk", "name": "Бузько-Дніпровсько-Лиманський канал", "shortDesc": "Підхід до портів Миколаїв та Ольвія", "statusType": "closed", "statusLabel": "Закрито", "maxDraft": "—", "mode": "Обмеження навігації воєнного стану", "details": "Обмеження навігації воєнного стану"}, {"id": "kherson-ch", "name": "Херсонський морський канал", "shortDesc": "Акваторія Дніпро-Бузького лиману", "statusType": "closed", "statusLabel": "Закрито", "maxDraft": "—", "mode": "Обмеження навігації воєнного стану", "details": "Обмеження навігації воєнного стану"}, {"id": "ua-corridor", "name": "Український морський коридор (Велика Одеса)", "shortDesc": "Одеса · Чорноморськ · Південний", "statusType": "open", "statusLabel": "Відкрито", "maxDraft": "15.0 м", "mode": "Прохід суден коридором відкрито", "details": "Прохід суден коридором до портів Великої Одеси відкрито"}], "allPortsRegistry": [{"name": "Одеса", "locode": "UAODS", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 14, "note": "Працює 24/7 через Український морський коридор"}, {"name": "Чорноморськ", "locode": "UAILK", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 11, "note": "Працює 24/7, задіяні контейнерні та зернові термінали"}, {"name": "Південний", "locode": "UAYUZ", "basin": "Чорне море", "status": "open", "statusLabel": "Відкритий", "facilities": 9, "note": "Працює з оперативними безпековими обмеженнями"}, {"name": "Ізмаїл", "locode": "UAIZM", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 7, "note": "Цілодобова перевалка вантажів Дунайського кластера"}, {"name": "Рені", "locode": "UAREN", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 5, "note": "Працює з обмеженнями за світловим часом та рівнем води"}, {"name": "Усть-Дунайськ", "locode": "UAUDY", "basin": "Дунай", "status": "open", "statusLabel": "Відкритий", "facilities": 2, "note": "Робота за заявками та погодними умовами"}, {"name": "Миколаїв", "locode": "UANLV", "basin": "Бузький лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 6, "note": "Тимчасово закритий через неможливість виходу через БДЛК"}, {"name": "Ольвія", "locode": "UAOLV", "basin": "Бузький лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 2, "note": "Спеціалізований порт; рух суден заблоковано"}, {"name": "Херсон", "locode": "UAKHE", "basin": "Дніпро", "status": "closed", "statusLabel": "Закритий", "facilities": 2, "note": "Закрито через воєнні дії в акваторії р. Дніпро"}, {"name": "Білгород-Дністровський", "locode": "UABGD", "basin": "Дністровський лиман", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Закритий для суднозаходів; об'єкт в процесі реорганізації"}, {"name": "Скадовськ", "locode": "UASKA", "basin": "Джарилгацька зат.", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Тимчасово окупований, закритий для міжнародного судноплавства"}, {"name": "Бердянськ", "locode": "UABRD", "basin": "Азовське море", "status": "closed", "statusLabel": "Закритий", "facilities": 1, "note": "Тимчасово окупований, офіційно закритий наказом МІУ"}, {"name": "Маріуполь", "locode": "UAMPW", "basin": "Азовське море", "status": "closed", "statusLabel": "Закритий", "facilities": 3, "note": "Тимчасово окупований, офіційно закритий наказом МІУ"}, {"name": "Севастополь", "locode": "UASVP", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Керч", "locode": "UAKER", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Феодосія", "locode": "UAFEO", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Євпаторія", "locode": "UAEVP", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}, {"name": "Ялта", "locode": "UAYAL", "basin": "АР Крим", "status": "inactive", "statusLabel": "Неактивний", "facilities": 0, "note": "Виведений з-під контролю; реєстрація ПЗ неактивна"}], "portFacilities": [], "sarUnits": [], "sarKpiDetails": {}, "vesselBreakdown": [{"category": "Суховантажні та балкерні судна", "total": 42, "issc": 41, "flag": "Україна", "note": "Зернові та генеральні перевезення"}, {"category": "Танкери та газовози", "total": 14, "issc": 14, "flag": "Україна", "note": "100% чинні свідоцтва ISSC"}, {"category": "Судна забезпечення, буксири та технічний флот (>500 GT)", "total": 36, "issc": 33, "flag": "Україна", "note": "3 судна на плановому доковому ремонті"}, {"category": "Контейнеровози та судна Ro-Ro / пасажирські", "total": 9, "issc": 9, "flag": "Україна", "note": "100% відповідність Главі XI-2 SOLAS"}, {"category": "Науково-дослідні та рятувальні судна", "total": 13, "issc": 11, "flag": "Україна", "note": "2 судна у процедурі подовження ISSC"}]}</script>
   <script>
     (function () {
       'use strict';
@@ -1473,10 +1474,15 @@
         if (!container) return;
 
         container.innerHTML = state.channels.map(function (ch) {
-          var badgeClass = ch.statusType === 'restricted'
-            ? 'badge-amber'
-            : (ch.statusType === 'closed' ? 'badge-error' : 'badge-sage');
-          var subLine = ch.mode || ch.shortDesc || '';
+          var badgeClass = 'badge-sage';
+          if (ch.statusType === 'restricted') badgeClass = 'badge-amber';
+          else if (ch.statusType === 'closed') badgeClass = 'badge-error';
+          else if (ch.statusType === 'inactive') badgeClass = 'badge-muted';
+
+          var subLine = (ch.shortDesc && ch.mode && ch.shortDesc !== ch.mode)
+            ? (ch.shortDesc + ' · ' + ch.mode)
+            : (ch.mode || ch.shortDesc || '');
+
           return (
             '<button type="button" class="list-row-btn" data-action="channel" data-id="' + escapeHtml(ch.id) + '">' +
               '<div class="row-main">' +
@@ -1690,8 +1696,8 @@
         if (!cfg) return;
         state.modalMode = 'detail';
         showModalShell(
-          'Діагностика SQL: ' + cfg.title,
-          'Сирі дані, отримані напряму з REST API Supabase (' + cfg.tables.join(', ') + ')',
+          'Перевірка даних SQL: ' + cfg.title,
+          'Актуальний зріз записів із Supabase REST API (' + cfg.tables.join(', ') + ')',
           false
         );
 
@@ -1705,24 +1711,24 @@
 
         cfg.tables.forEach(function (tbl) {
           var raw = state.rawTables[tbl];
-          html += '<div class="diag-section-title">Сирі рядки з таблиці: public.' + escapeHtml(tbl) + '</div>';
+          html += '<div class="diag-section-title">2. Дані з таблиці: public.' + escapeHtml(tbl) + '</div>';
           if (!Array.isArray(raw) || raw.length === 0) {
-            html += '<div class="detail-card"><span class="field-label">Рядки відсутні (0 записів або помилка доступу)</span></div>';
+            html += '<div class="detail-card"><span class="field-label">Записи відсутні (0 рядків у таблиці або обмеження доступу)</span></div>';
             return;
           }
-          var cols = Object.keys(raw[0]).slice(0, 7);
+          var cols = Object.keys(raw[0]);
           var thead = cols.map(function (c) { return '<th>' + escapeHtml(c) + '</th>'; }).join('');
-          var tbody = raw.slice(0, 20).map(function (row) {
+          var tbody = raw.slice(0, 25).map(function (row) {
             return '<tr>' + cols.map(function (c) {
               var v = row[c];
               var text = v == null ? '—' : String(v);
-              if (text.length > 75) text = text.slice(0, 72) + '…';
-              return '<td style="font-size:var(--label-size);">' + escapeHtml(text) + '</td>';
+              if (text.length > 90) text = text.slice(0, 87) + '…';
+              return '<td style="font-size:var(--label-size);white-space:nowrap;">' + escapeHtml(text) + '</td>';
             }).join('') + '</tr>';
           }).join('');
           html += '<table class="data-table"><thead><tr>' + thead + '</tr></thead><tbody>' + tbody + '</tbody></table>';
-          if (raw.length > 20) {
-            html += '<p style="font-size:var(--label-size);color:var(--on-surface-variant);margin:6px 0 0;">Показано перші 20 з ' + raw.length + ' рядків.</p>';
+          if (raw.length > 25) {
+            html += '<p style="font-size:var(--label-size);color:var(--on-surface-variant);margin:6px 0 0;">Показано перші 25 з ' + raw.length + ' рядків.</p>';
           }
         });
 
