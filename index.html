@@ -1735,8 +1735,16 @@
         bodyEl.innerHTML = html;
         setText('modal-footer-left', 'Таблиці блоку: ' + cfg.tables.join(', '));
         setText('modal-footer-right', 'Оновлено: ' + getSyncStamp());
-      }
 
+        if (!Array.isArray(raw) || raw.length === 0) {
+        var diagItem = state.syncDiagnostics.find(function (d) { return d.table === tbl; });
+        var emptyMsg = (diagItem && diagItem.ok)
+          ? 'Таблиця порожня (0 рядків; доступ OK)'
+          : 'Помилка доступу до таблиці (' + (diagItem ? diagItem.note : 'невідомо') + ')';
+        html += '<div class="detail-card"><span class="field-label">' + escapeHtml(emptyMsg) + '</span></div>';
+        return;
+      }
+      
       function openPortsModal(filterKey) {
         state.modalMode = 'ports';
         state.modalFilter = filterKey || 'all';
