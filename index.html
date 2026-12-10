@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ops-Reporting — Система оперативної звітності морського та внутрішнього водного транспорту">
+<meta name="theme-color" content="#0c2340">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ps_theme")||"brand"}catch(e){document.documentElement.dataset.theme="brand"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚓</text></svg>">
+<title>Ops-Reporting — Оперативна аналітика МПРС та АМПУ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-is@18.3.1/umd/react-is.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
+:root{--navy:#0c2340;--deep:#071629;--gold:#c59b27;--sea:#0284c7;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--bd:#e2e8f0}
+html{font-size:calc(16px * var(--fs,1));scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);margin:0}
+h1,h2,h3,h4,.font-display{font-family:'Manrope',system-ui,sans-serif}
+.font-mono,.tabular-nums{font-variant-numeric:tabular-nums;font-family:'JetBrains Mono',ui-monospace,monospace}
+.bar{background:linear-gradient(90deg,#071629,#0c2340 55%,#12355b);border-bottom:3px solid var(--gold)}
+.hero{background:radial-gradient(1100px 380px at 88% -15%,#1d4f86 0,transparent 60%),linear-gradient(135deg,#071629 0%,#0c2340 60%,#102e52 100%);position:relative;overflow:hidden}
+.wave{position:absolute;inset:auto 0 0 0;height:56px;opacity:.22;pointer-events:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 1px 3px rgba(12,35,64,.05);transition:border-color .18s,box-shadow .18s}
+.card-click{cursor:pointer}.card-click:hover{border-color:#c59b27;box-shadow:0 6px 18px rgba(12,35,64,.08)}
+.kpi-card{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:14px;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;text-align:left}
+.kpi-card:hover{transform:translateY(-2px);border-color:rgba(197,155,39,.75);background:rgba(255,255,255,.13)}
+#themeGroup [aria-pressed=true]{background:#c59b27!important;color:#071629!important}
+[data-theme=light]{--bg:#f8fafc;--bd:#d9e2ec}
+[data-theme=light] :is(#siteHeader,.hero),[data-theme=light] :is(#siteHeader,.hero) .text-white{color:#0c2340!important}
+[data-theme=light] #siteHeader{background:#fff}
+[data-theme=light] .hero{background:linear-gradient(135deg,#e6eef8,#fff)}
+[data-theme=light] .kpi-card{background:rgba(12,35,64,.05);border-color:rgba(12,35,64,.16)}
+[data-theme=light] :is(#siteHeader,.hero) [class*="text-sky-"]{color:#475569!important}
+[data-theme=light] :is(#siteHeader,.hero) [class*="text-[#f3d06b]"]{color:#8a6a10!important}
+[data-theme=light] #siteHeader [class*="bg-[#071629]"]{background:#eef3f9!important}
+[data-theme=light] #siteHeader [class*="bg-[#14375f]"]{background:#e6eef8!important}
+[data-theme=light] #siteFooter{background:#fff!important;color:#334155!important}
+[data-theme=dark]{color-scheme:dark;--bg:#050a14;--card:#0b1324;--text:#f8fafc;--muted:#94a3b8;--bd:#1e293b}
+[data-theme=dark] :is(#siteHeader,.hero){background:#020617!important;color:#fff}
+[data-theme=dark] #siteHeader{border-bottom-color:#ffd400}
+[data-theme=dark] #siteHeader :is([class*="bg-[#071629]"],[class*="bg-[#14375f]"]){background:#020617!important}
+[data-theme=dark] #siteFooter{background:#020617!important;color:#f8fafc!important;border-top-color:#ffd400}
+[data-theme=dark] .bg-white,[data-theme=dark] .card{background:var(--card)!important;border-color:var(--bd)!important}
+[data-theme=dark] :is(.bg-slate-50,.bg-slate-100){background:#0f172a!important;border-color:#1e293b!important}
+[data-theme=dark] :is(input,select,textarea){background:#0f172a!important;color:#f8fafc!important;border-color:#334155!important}
+[data-theme=dark] .text-slate-500,[data-theme=dark] .text-slate-600{color:#94a3b8!important}
+[data-theme=dark] .text-slate-700,[data-theme=dark] .text-slate-900,[data-theme=dark] [class*="text-[#0c2340]"]{color:#f1f5f9!important}
+[data-theme=dark] .border-slate-200,[data-theme=dark] .border-slate-100{border-color:#1e293b!important}
+@keyframes pulseRing{0%{r:7;opacity:.85}100%{r:17;opacity:0}}.pulse-ring{animation:pulseRing 1.8s ease-out infinite}
+@keyframes gisPulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.1);opacity:0}}.gis-pulse{width:22px;height:22px;border-radius:50%;border:2.5px solid #dc2626;background:rgba(220,38,38,.25);animation:gisPulse 1.6s ease-out infinite}
+.port-lbl{background:rgba(255,255,255,.92);border:1px solid #cbd5e1;color:#0f172a;font-weight:700;font-size:10px;padding:1px 5px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.15);white-space:nowrap}.port-lbl::before{display:none}
+.canal-lbl{background:rgba(255,255,255,.9);border:1px solid #94a3b8;font-weight:700;font-size:9.5px;padding:1px 5px;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.15)}.canal-lbl::before{display:none}
+[data-theme=dark] .leaflet-tile-pane{filter:invert(92%) hue-rotate(180deg) brightness(95%) contrast(90%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<header id="siteHeader" class="bar text-white sticky top-0 z-40">
+  <div class="bg-[#071629] border-b border-white/10">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-3 text-xs">
+      <span class="font-semibold text-[#f3d06b] truncate">Система оперативної звітності · Державні підприємства сфери морського та внутрішнього водного транспорту</span>
+      <span class="shrink-0 flex items-center gap-2 text-sky-100 tabular-nums"><span id="kyivDate" class="hidden sm:inline"></span><b id="kyivTime">--:--:--</b><span class="text-sky-300">Київ</span></span>
+    </div>
+  </div>
+  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-[#14375f] border border-[#c59b27]/80 grid place-items-center text-lg shrink-0 shadow-sm">⚓</div>
+      <div class="min-w-0">
+        <div id="connBadge" class="text-[10px] uppercase tracking-widest font-semibold text-[#f3d06b] truncate">Supabase · ops_reporting</div>
+        <div class="text-base sm:text-lg font-extrabold tracking-tight truncate">Ops-Reporting <span id="roleTag" class="ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 text-sky-200"></span></div>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+      <span id="themeGroup" class="inline-flex rounded-lg border border-white/20 overflow-hidden" role="group" aria-label="Тема">
+        <button data-theme-set="brand" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20" title="Міністерська">🏛</button>
+        <button data-theme-set="light" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20" title="Світла">☀</button>
+        <button data-theme-set="dark" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20" title="Темна">◐</button>
+      </span>
+      <span class="inline-flex rounded-lg border border-white/20 overflow-hidden" role="group" aria-label="Шрифт">
+        <button id="fsDown" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20">A−</button>
+        <button id="fsReset" class="px-2.5 py-1.5 bg-white/5 hover:bg-white/20 tabular-nums">100%</button>
+        <button id="fsUp" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20">A+</button>
+      </span>
+      <button id="exportZipBtn" style="display:none" class="px-3 py-1.5 rounded-lg bg-[#c59b27] text-[#071629] font-bold whitespace-nowrap hover:brightness-110">⤓ Експорт zip1</button>
+      <button id="authActionBtn" style="display:none" class="px-3 py-1.5 rounded-lg bg-white text-[#0c2340] font-bold whitespace-nowrap hover:bg-sky-50">Вихід / Змінити роль</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero text-white">
+  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 grid lg:grid-cols-12 gap-6 items-center relative z-10">
+    <div class="lg:col-span-5 space-y-1.5">
+      <div class="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-[#f3d06b] border border-[#c59b27]/50 rounded-full px-3 py-0.5"><span>●</span> Ops-Reporting · Аналітичний центр</div>
+      <h1 id="heroTitle" class="text-xl sm:text-2xl lg:text-3xl font-extrabold leading-tight">Оперативний облік звітів від ДП</h1>
+      <p id="heroSub" class="text-sky-100/90 text-xs sm:text-sm max-w-2xl">Розпізнавання PDF і Word-звітів, моніторинг судноплавних каналів, енергозабезпечення портів та пошуково-рятувальної готовності ДМРКЦ / ГМЗЛБ.</p>
+    </div>
+    <div id="heroKpis" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="var(--bg)" d="M0 50 C200 10 400 90 600 50 S1000 10 1200 50 V90 H0Z"/></svg>
+</section>
+
+<main id="appRoot" class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1"></main>
+
+<footer id="siteFooter" class="bg-[#0c2340] text-slate-200 text-xs border-t-2 border-[#c59b27] py-3 px-4 text-center sticky bottom-0 z-40">
+  © 2026 Усі права захищено. Міністерство з відновлення, інфраструктури та транспорту України | Департамент морського та внутрішнього водного транспорту
+</footer>
+
+<script id="seedData" type="application/json">{"enterprises":[{"id":1,"code":"MPRS","name":"Казенне підприємство «Морська пошуково-рятувальна служба»","shortName":"КП «МПРС»","category":"sar","description":"Державний морський рятувально-координаційний центр (ДМРКЦ) та Береговий радіоцентр ГМЗЛБ Морських районів А1, А2.","isActive":true,"hasPasscode":false},{"id":2,"code":"AMPU","name":"Державне підприємство «Адміністрація морських портів України»","shortName":"ДП «АМПУ»","category":"port_authority","description":"Оперативний моніторинг морських портів України, судноплавних каналів, енергозабезпечення та надзвичайних ситуацій.","isActive":true,"hasPasscode":false}],"reports":[]}</script>
+<script>
+(function(){
+  var NEXT_PUBLIC_SUPABASE_URL = "https://bwbbchtyrjuapmgffwnb.supabase.co";
+  var NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QN5a5daGNsZSsj8jG7kUTA_RA3osyNZ";
+  var SUPABASE_SCHEMA = "ops_reporting";
+  var seed = JSON.parse(document.getElementById("seedData").textContent);
+  var DB_KEY = "ops_reporting_db_v3", SESS_KEY = "ops_reporting_sess_v3", SB_CFG_KEY = "ops_reporting_sb_cfg_v2";
+  var $ = function(id){ return document.getElementById(id); };
+
+  var kyD = new Intl.DateTimeFormat("uk-UA",{timeZone:"Europe/Kyiv",weekday:"short",day:"numeric",month:"long",year:"numeric"});
+  var kyT = new Intl.DateTimeFormat("uk-UA",{timeZone:"Europe/Kyiv",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+  function tick(){ var n=new Date(); $("kyivTime").textContent=kyT.format(n); $("kyivDate").textContent=kyD.format(n); }
+  tick(); setInterval(tick, 1000);
+
+  function setTheme(t){ document.documentElement.dataset.theme=t; document.querySelectorAll("[data-theme-set]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.themeSet===t));}); try{localStorage.setItem("ps_theme",t);}catch(e){} }
+  document.querySelectorAll("[data-theme-set]").forEach(function(b){ b.onclick=function(){ setTheme(b.dataset.themeSet); }; });
+  setTheme(document.documentElement.dataset.theme||"brand");
+
+  var fs = Number(localStorage.getItem("ps_fs"))||1;
+  function setFs(v){ fs=Math.min(1.5,Math.max(0.85,Math.round(v*100)/100)); document.documentElement.style.setProperty("--fs",fs); $("fsReset").textContent=Math.round(fs*100)+"%"; try{localStorage.setItem("ps_fs",fs);}catch(e){} }
+  $("fsDown").onclick=function(){setFs(fs-0.1);}; $("fsUp").onclick=function(){setFs(fs+0.1);}; $("fsReset").onclick=function(){setFs(1);}; setFs(fs);
+
+  function hashStr(s){ var h=2166136261,v="ps-salt-v2:"+s; for(var r=0;r<64;r++) for(var i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619);} return (h>>>0).toString(16); }
+  var ADMIN_PASS_HASH = hashStr("46amimop");
+
+  function getSbConfig(){ try{var s=JSON.parse(localStorage.getItem(SB_CFG_KEY)||"null");if(s&&s.url&&s.key)return s;}catch(e){} return {url:NEXT_PUBLIC_SUPABASE_URL,key:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY}; }
+  function getSupabaseClient(){ var c=getSbConfig(); if(!c||!c.url||!c.key||!window.supabase||!window.supabase.createClient)return null; return window.supabase.createClient(c.url,c.key,{db:{schema:SUPABASE_SCHEMA}}); }
+
+  function loadDb(){ try{var r=localStorage.getItem(DB_KEY);if(r){var p=JSON.parse(r);if(p&&Array.isArray(p.reports))return p;}}catch(e){} var init={adminPass:ADMIN_PASS_HASH,enterprises:seed.enterprises.map(function(e){return Object.assign({},e,{pass:null,formSchema:null});}),reports:seed.reports}; localStorage.setItem(DB_KEY,JSON.stringify(init)); return init; }
+  function saveDb(d){ localStorage.setItem(DB_KEY, JSON.stringify(d)); }
+
+  function mapReport(r, entMap){
+    var ent = r.enterprise || entMap[r.enterprise_id] || { id:r.enterprise_id, code:r.enterprise_id===1?"MPRS":"AMPU", shortName:r.enterprise_id===1?"КП «МПРС»":"ДП «АМПУ»" };
+    return {
+      id:r.id, enterpriseId:r.enterprise_id, reportType:r.report_type, reportDate:r.report_date, reportTime:r.report_time,
+      periodStart:r.period_start, periodEnd:r.period_end, title:r.title, dispatcherName:r.dispatcher_name,
+      sourceFilename:r.source_filename, status:r.status, unitsOnDuty:r.units_on_duty, unitsTotal:r.units_total,
+      summaryNotes:r.summary_notes, rawPayload:r.raw_payload||null, createdAt:r.created_at,
+      enterprise:{ id:ent.id, code:ent.code, name:ent.name, shortName:ent.short_name||ent.shortName, category:ent.category },
+      mprsIndicators:(r.mprs_indicators||[]).slice().sort(function(a,b){return a.indicator_order-b.indicator_order;}).map(function(x){return{indicatorOrder:x.indicator_order,indicatorCode:x.indicator_code,indicatorName:x.indicator_name,dailyCount:x.daily_count,ytdCount:x.ytd_count,hasAppendix:x.has_appendix};}),
+      portStatuses:(r.port_statuses||[]).map(function(x){return{portName:x.port_name,powerStatus:x.power_status,powerDetails:x.power_details,incidentsSummary:x.incidents_summary,hasIncident:x.has_incident,operationalMode:x.operational_mode};}),
+      canalStatuses:(r.canal_statuses||[]).map(function(x){return{canalName:x.canal_name,isOpen:x.is_open,statusText:x.status_text,reason:x.reason};}),
+      securityIncidents:(r.security_incidents||[]).map(function(x){return{id:x.id,reportId:x.report_id,enterpriseId:x.enterprise_id,portOrArea:x.port_or_area,incidentTime:x.incident_time,category:x.category,severity:x.severity,description:x.description,resolution:x.resolution,casualties:x.casualties};})
+    };
+  }
+
+  function escSql(v){ return v==null?"NULL":"'"+String(v).replace(/'/g,"''")+"'"; }
+  function escHtml(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function toCsv(headers, rows){ var esc=function(v){var s=v==null?"":String(v);return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}; return [headers.map(esc).join(",")].concat(rows.map(function(r){return r.map(esc).join(",");})).join("\n"); }
+  function dlFile(name, content, type){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"})); a.download=name; a.click(); }
+  function normDateStr(v){ if(!v)return ""; var s=String(v).trim(), m=s.match(/(\d{2})\.(\d{2})\.(\d{4})/); return m?(m[3]+"-"+m[2]+"-"+m[1]):s.slice(0,10); }
+
+  function findRepForDate(reps, type, targetDate){
+    var dmy = targetDate.split("-").reverse().join(".");
+    var exact = (reps||[]).filter(function(r){ return r.reportType===type && normDateStr(r.reportDate)===targetDate; });
+    if(exact.length) return exact[exact.length-1];
+    if(type==="ampu_bulletin"){
+      var byP = (reps||[]).filter(function(r){ return r.reportType===type && r.periodStart && r.periodStart.indexOf(dmy)>=0; });
+      if(byP.length) return byP[byP.length-1];
+    }
+    return null;
+  }
+
+  function makeChartPng(title, labels, values, kind, color){
+    var c=document.createElement("canvas"); c.width=1120; c.height=400; var ctx=c.getContext("2d");
+    ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height); ctx.strokeStyle="#cbd5e1"; ctx.lineWidth=2; ctx.strokeRect(1,1,c.width-2,c.height-2);
+    ctx.fillStyle="#0c2340"; ctx.font="bold 22px Arial"; ctx.fillText(title,28,36);
+    if(!values||!values.length){ ctx.fillStyle="#64748b"; ctx.font="18px Arial"; ctx.fillText("Немає даних за обраний період",28,190); return c.toDataURL("image/png"); }
+    if(kind==="donut"){
+      var tot=values.reduce(function(a,b){return a+b;},0)||1, cols=Array.isArray(color)?color:["#16a34a","#0284c7","#d97706","#dc2626"], cx=230, cy=220, R=125, r=68, ang=-Math.PI/2;
+      values.forEach(function(v,i){ var sl=(v/tot)*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R,ang,ang+sl); ctx.closePath(); ctx.fillStyle=cols[i%cols.length]; ctx.fill(); ang+=sl; });
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill();
+      ctx.fillStyle="#0c2340"; ctx.font="bold 28px Arial"; ctx.textAlign="center"; ctx.fillText(String(tot),cx,cy+10); ctx.textAlign="left";
+      labels.forEach(function(lb,i){ var y=130+i*44; ctx.fillStyle=cols[i%cols.length]; ctx.fillRect(430,y-16,22,22); ctx.fillStyle="#0f172a"; ctx.font="bold 18px Arial"; ctx.fillText(lb+": "+values[i]+" ("+Math.round(values[i]*100/tot)+"%)",465,y+2); });
+      return c.toDataURL("image/png");
+    }
+    var padL=78,padR=32,padT=65,padB=58,W=c.width-padL-padR,H=c.height-padT-padB, minV=kind==="line"?Math.min.apply(null,values):0, maxV=Math.max.apply(null,values);
+    if(minV===maxV){minV=Math.max(0,minV-1);maxV=maxV+1;} else if(kind==="line"){var sp=maxV-minV;minV=Math.max(0,Math.floor(minV-sp*0.15));maxV=Math.ceil(maxV+sp*0.15);} else {maxV=Math.ceil(maxV*1.15)||1;}
+    ctx.strokeStyle="#e2e8f0"; ctx.lineWidth=1; ctx.font="14px Arial"; ctx.fillStyle="#64748b";
+    for(var g=0;g<=4;g++){ var gy=padT+H-(g/4)*H; ctx.beginPath(); ctx.moveTo(padL,gy); ctx.lineTo(padL+W,gy); ctx.stroke(); ctx.textAlign="right"; ctx.fillText(Math.round(minV+(maxV-minV)*(g/4)).toLocaleString("uk-UA"),padL-10,gy+5); }
+    var n=values.length, step=W/Math.max(1,kind==="bar"?n:n-1);
+    if(kind==="bar"){
+      var bw=Math.min(54,step*0.62);
+      values.forEach(function(v,i){ var x=padL+i*step+(step-bw)/2, bh=((v-minV)/(maxV-minV))*H, y=padT+H-bh; ctx.fillStyle=color||"#0284c7"; ctx.fillRect(x,y,bw,bh); ctx.fillStyle="#0c2340"; ctx.font="bold 14px Arial"; ctx.textAlign="center"; ctx.fillText(String(v),x+bw/2,y-6); ctx.fillStyle="#475569"; ctx.font="12px Arial"; ctx.fillText(String(labels[i]).slice(0,11),x+bw/2,padT+H+22); });
+    } else {
+      var pts=values.map(function(v,i){return{x:n===1?padL+W/2:padL+i*step,y:padT+H-((v-minV)/(maxV-minV))*H,v:v};});
+      var gr=ctx.createLinearGradient(0,padT,0,padT+H); gr.addColorStop(0,"rgba(2,132,199,0.28)"); gr.addColorStop(1,"rgba(2,132,199,0.02)");
+      ctx.beginPath(); ctx.moveTo(pts[0].x,padT+H); pts.forEach(function(p){ctx.lineTo(p.x,p.y);}); ctx.lineTo(pts[pts.length-1].x,padT+H); ctx.closePath(); ctx.fillStyle=gr; ctx.fill();
+      ctx.beginPath(); pts.forEach(function(p,i){i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);}); ctx.strokeStyle=color||"#0284c7"; ctx.lineWidth=3.5; ctx.stroke();
+      pts.forEach(function(p,i){ ctx.beginPath(); ctx.arc(p.x,p.y,5,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill(); ctx.strokeStyle=color||"#0284c7"; ctx.lineWidth=3; ctx.stroke(); ctx.fillStyle="#0c2340"; ctx.font="bold 14px Arial"; ctx.textAlign="center"; if(n<=14||i===0||i===n-1||i%2===0) ctx.fillText(p.v.toLocaleString("uk-UA"),p.x,p.y-10); ctx.fillStyle="#475569"; ctx.font="12px Arial"; if(n<=10||i===0||i===n-1||i%Math.ceil(n/8)===0) ctx.fillText(String(labels[i]).slice(0,11),p.x,padT+H+22); });
+    }
+    return c.toDataURL("image/png");
+  }
+
+  function exportReportToWord(rep){
+    if(!rep) return;
+    var dmy = normDateStr(rep.reportDate).split("-").reverse().join("."), tClean = (rep.reportTime||"").replace(/^0/,""), body = "";
+    if(rep.reportType==="mprs_daily"){
+      var app = rep.rawPayload?.appendix || {};
+      var rows = (rep.mprsIndicators||[]).map(function(ind){
+        var note = [2,5,8,9].indexOf(ind.indicatorOrder)>=0 ? '<div style="font-size:10.5pt;margin-top:2pt">* Деталі операції як зазначено у додатку</div>' : "";
+        return '<tr><td style="padding:4pt 6pt;border:1pt solid #000">'+escHtml(ind.indicatorName)+note+'</td><td style="padding:4pt 6pt;border:1pt solid #000;text-align:center;background:#e2efda;font-weight:bold">'+ind.dailyCount+'</td><td style="padding:4pt 6pt;border:1pt solid #000;text-align:center;font-weight:bold">'+ind.ytdCount+'</td></tr>';
+      }).join("");
+      body = '<div style="text-align:center;font-weight:bold;text-decoration:underline;font-size:12.5pt">Казенне підприємство «Морська пошуково-рятувальна служба»</div>' +
+        '<div style="text-align:right;margin:6pt 0 8pt 0;font-size:11.5pt">Оперативна інформація станом на: &nbsp;&nbsp; <b>'+escHtml(tClean)+'</b> &nbsp;&nbsp;&nbsp; <b>'+escHtml(dmy)+'</b></div>' +
+        '<div style="text-align:center;font-weight:bold;margin-bottom:6pt">Функціонування підрозділів за ключовими напрямками діяльності</div>' +
+        '<table style="width:100%;border-collapse:collapse;margin-bottom:8pt;font-size:11pt"><tr><td style="border:1pt solid #000;padding:4pt 6pt">Державний морський рятувально-координаційний центр (ДМРКЦ)</td><td style="border:1pt solid #000;padding:4pt 6pt;width:24%;text-align:center;font-weight:bold">Цілодобово</td></tr><tr><td style="border:1pt solid #000;padding:4pt 6pt">Береговий радіоцентр ГМЗЛБ Морських районів А1, А2</td><td style="border:1pt solid #000;padding:4pt 6pt;text-align:center;font-weight:bold">Цілодобово</td></tr></table>' +
+        '<table style="width:100%;border-collapse:collapse;margin-bottom:8pt;font-size:10.5pt"><tr style="font-weight:bold;text-align:center"><td style="border:1pt solid #000;padding:5pt;text-align:left">Вид, напрямок діяльності та результат</td><td style="border:1pt solid #000;padding:5pt;width:14%">За минулу добу</td><td style="border:1pt solid #000;padding:5pt;width:14%">З початку року</td></tr>'+rows+'</table>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:11pt"><tr><td rowspan="2" style="border:1pt solid #000;padding:5pt">Кількість пошуково-рятувальних одиниць КП «МПРС», які перебувають в постійній готовності до реагування.</td><td style="border:1pt solid #000;padding:3pt 6pt;text-align:center;font-weight:bold;width:16%">На чергуванні</td><td style="border:1pt solid #000;padding:3pt 6pt;text-align:center;font-weight:bold;width:14%">Всього</td></tr><tr><td style="border:1pt solid #000;padding:4pt;text-align:center;background:#e2efda;font-weight:bold">'+(rep.unitsOnDuty??4)+'</td><td style="border:1pt solid #000;padding:4pt;text-align:center;font-weight:bold">'+(rep.unitsTotal??7)+'</td></tr></table>' +
+        '<br clear="all" style="page-break-before:always"/><table style="width:100%;border-collapse:collapse;font-size:11pt"><tr><td style="border:1pt solid #000;padding:5pt;text-align:center;font-weight:bold;font-size:12pt">ДОДАТОК ДО ЗВІТУ</td></tr><tr><td style="border:1pt solid #000;padding:5pt"><b>1. Характер події</b><br/>'+escHtml(app.eventType||"")+'<br/>&nbsp;</td></tr><tr><td style="border:1pt solid #000;padding:5pt"><b>2. Джерело первинного повідомлення та час отримання</b><br/>'+escHtml(app.source||"")+'<br/>&nbsp;</td></tr><tr><td style="border:1pt solid #000;padding:5pt"><b>3. Вжиті заходи (стислий звіт про хід операції)</b><br/>'+escHtml(app.actions||"")+'<br/><br/>&nbsp;</td></tr><tr><td style="border:1pt solid #000;padding:5pt"><b>4. Результат операції</b><br/>'+escHtml(app.result||"")+'<br/>&nbsp;</td></tr></table>';
+    } else if(rep.reportType==="ampu_bulletin") {
+      var canalsHtml = (rep.canalStatuses||[]).map(function(c){return '<div style="margin:2pt 0">'+escHtml(c.canalName)+' – '+escHtml(c.reason||c.statusText)+';</div>';}).join("");
+      var portsIncHtml = (rep.portStatuses||[]).map(function(p){
+        var upper=p.portName.replace("СМП «Ольвія»","СПЕЦІАЛІЗОВАНИЙ МОРСЬКИЙ ПОРТ ОЛЬВІЯ").toUpperCase();
+        var bt=p.hasIncident?((p.powerDetails&&p.powerStatus==="restored"?'<div><b><i>Для інформації</i></b><br/><i>'+escHtml(p.powerDetails)+'</i></div>':'')+'<div style="text-align:center;font-weight:bold;margin-top:4pt">Інформація про руйнування або пошкодження транспортної інфраструктури внаслідок обстрілів та виникнення надзвичайних ситуацій на транспорті</div><div>'+escHtml(p.incidentsSummary)+'</div>'):'<div>'+escHtml(p.incidentsSummary||"Інформація щодо АП та НС за добу не надходила")+'</div>';
+        return '<div style="margin-top:7pt"><b>'+escHtml(upper)+'</b>'+bt+'</div>';
+      }).join("");
+      var portsPwrHtml = (rep.portStatuses||[]).map(function(p){return '<div style="margin-top:4pt"><b>'+escHtml(p.portName.replace("Морський порт ","МП "))+'</b><br/>'+escHtml(p.powerDetails||"Працює в штатному режимі.")+'</div>';}).join("");
+      body = '<div style="text-align:center;font-weight:bold;font-size:12.5pt">Оперативна інформація<br/>ДП «Адміністрація морських портів України»'+(rep.periodStart?'<br/>з '+escHtml(rep.periodStart)+' до '+escHtml(rep.periodEnd):'')+'</div><p style="margin:8pt 0">Станом на '+escHtml(rep.reportTime)+' '+escHtml(dmy)+'</p>'+canalsHtml+portsIncHtml+'<div style="text-align:center;font-weight:bold;margin:12pt 0 6pt 0">ІНФОРМАЦІЯ ЩОДО ЗНЕСТРУМЛЕННЯ МОРСЬКИХ ПОРТІВ<br/>СТАНОМ НА '+escHtml(rep.reportTime)+' '+escHtml(dmy)+'</div>'+portsPwrHtml+'<table style="width:100%;margin-top:18pt;border:none;font-weight:bold"><tr><td style="width:65%">Диспетчер змінний відділу<br/>операційного забезпечення<br/>ДП «Адміністрація морських портів України»</td><td style="text-align:right;vertical-align:bottom">'+escHtml(rep.dispatcherName||"")+'</td></tr></table>';
+    } else {
+      var cFields = rep.rawPayload?.customFields || [];
+      body = '<div style="text-align:center;font-weight:bold;font-size:13pt">'+escHtml(rep.enterprise?.name||rep.enterprise?.shortName||"")+'</div><div style="text-align:center;margin:6pt 0 12pt 0"><b>'+escHtml(rep.title)+'</b><br/>Станом на '+escHtml(rep.reportTime)+' '+escHtml(dmy)+'</div><table style="width:100%;border-collapse:collapse;font-size:11pt"><tr><th style="border:1pt solid #000;padding:5pt;background:#f1f5f9">Показник</th><th style="border:1pt solid #000;padding:5pt;background:#f1f5f9;width:18%">За добу</th><th style="border:1pt solid #000;padding:5pt;background:#f1f5f9;width:18%">Накопичувально</th><th style="border:1pt solid #000;padding:5pt;background:#f1f5f9">Примітка</th></tr>'+cFields.map(function(f){return '<tr><td style="border:1pt solid #000;padding:4pt 6pt">'+escHtml(f.label)+'</td><td style="border:1pt solid #000;padding:4pt 6pt;text-align:center">'+escHtml(f.daily)+'</td><td style="border:1pt solid #000;padding:4pt 6pt;text-align:center">'+escHtml(f.total)+'</td><td style="border:1pt solid #000;padding:4pt 6pt">'+escHtml(f.note)+'</td></tr>';}).join("")+'</table><p style="margin-top:10pt">'+escHtml(rep.summaryNotes||"")+'</p><p style="margin-top:14pt"><b>Відповідальний:</b> '+escHtml(rep.dispatcherName||"")+'</p>';
+    }
+    var docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>@page{size:A4;margin:1.8cm 1.8cm 1.8cm 2cm}body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.25;color:#000}</style></head><body>'+body+'</body></html>';
+    dlFile((rep.enterprise?.code||"REPORT")+"_"+normDateStr(rep.reportDate)+".doc","\uFEFF"+docHtml,"application/msword;charset=utf-8");
+  }
+
+  function exportExecutiveWord(db, mode, targetDate, dateFrom, dateTo, entId){
+    var reps=(db.reports||[]).slice().sort(function(a,b){return(normDateStr(a.reportDate)+(a.reportTime||"")).localeCompare(normDateStr(b.reportDate)+(b.reportTime||""));});
+    var thS='border:1pt solid #0c2340;background:#0c2340;color:#fff;padding:4.5pt 6pt;font-size:9.5pt;text-align:left', tdS='border:1pt solid #cbd5e1;padding:4pt 6pt;font-size:9.5pt;vertical-align:top';
+    var imgTag=function(src){return '<div style="margin:6pt 0 10pt 0;page-break-inside:avoid"><img src="'+src+'" width="640" height="228" style="width:17cm;height:6.07cm;display:block;border:1pt solid #cbd5e1"/></div>';};
+    var minHdr=function(title,sub){return '<table style="width:100%;border-collapse:collapse;margin-bottom:10pt;border-bottom:3pt solid #c59b27"><tr><td style="background:#0c2340;color:#fff;padding:9pt 14pt"><div style="font-size:8.5pt;color:#f3d06b;text-transform:uppercase;letter-spacing:0.4pt;font-weight:bold">Міністерство з відновлення, інфраструктури та транспорту України · Департамент морського та внутрішнього водного транспорту</div><div style="font-size:15pt;font-weight:bold;margin-top:3pt">'+title+'</div><div style="font-size:9.5pt;color:#cbd5e1;margin-top:2pt">'+sub+'</div></td></tr></table>';};
+    var html="";
+    if(mode==="date"){
+      var dmy=targetDate.split("-").reverse().join("."), mprs=findRepForDate(reps,"mprs_daily",targetDate), ampu=findRepForDate(reps,"ampu_bulletin",targetDate), incs=ampu?.securityIncidents||[];
+      var normP=(ampu?.portStatuses||[]).filter(function(p){return p.powerStatus==="normal"||p.powerStatus==="restored";}).length, restP=(ampu?.portStatuses||[]).filter(function(p){return p.powerStatus==="restored";}).length, rstrP=(ampu?.portStatuses||[]).filter(function(p){return p.powerStatus==="restricted";}).length, openC=(ampu?.canalStatuses||[]).filter(function(c){return c.isOpen;}).length;
+      var val=function(c){return (mprs?.mprsIndicators||[]).find(function(i){return i.indicatorCode===c;})?.ytdCount||0;};
+      var pChart=makeChartPng("Енергостан портів на "+dmy,["Штатно","Відновлено","Обмеження"],[Math.max(0,normP-restP),restP,rstrP],"donut",["#16a34a","#0284c7","#d97706"]);
+      var mChart=makeChartPng("КП «МПРС»: показники з початку року",["Прохід суден","Safety","Авіація SAR","Врятовано","Сигн. лиха"],[val("war_zone_escort"),val("safety_calls"),val("aviation_sar"),val("persons_rescued"),val("distress_signals")],"bar","#0c2340");
+      html=minHdr("ОПЕРАТИВНА ДОВІДКА КЕРІВНИЦТВУ за "+dmy,"Система Ops-Reporting · Сформовано: "+new Date().toLocaleString("uk-UA"))+
+        '<table style="width:100%;border-collapse:collapse;margin-bottom:10pt;text-align:center"><tr><td style="border:1pt solid #0c2340;padding:6pt;background:#f8fafc;width:25%"><div style="font-size:8.5pt;color:#475569">ПРОХІД СУДЕН (РІК)</div><b style="font-size:14pt;color:#0c2340">'+val("war_zone_escort")+'</b></td><td style="border:1pt solid #0c2340;padding:6pt;background:#f8fafc;width:25%"><div style="font-size:8.5pt;color:#475569">ВРЯТОВАНО ОСІБ</div><b style="font-size:14pt;color:#b45309">'+val("persons_rescued")+'</b></td><td style="border:1pt solid #0c2340;padding:6pt;background:#f8fafc;width:25%"><div style="font-size:8.5pt;color:#475569">SAFETY (РІК)</div><b style="font-size:14pt;color:#0c2340">'+val("safety_calls")+'</b></td><td style="border:1pt solid #0c2340;padding:6pt;background:#f8fafc;width:25%"><div style="font-size:8.5pt;color:#475569">ПОРТИ / КАНАЛИ</div><b style="font-size:14pt;color:#15803d">'+normP+'/9 · '+openC+'/5</b></td></tr></table>'+
+        imgTag(pChart)+imgTag(mChart)+'<h3 style="color:#0c2340;margin:6pt 0 4pt 0;font-size:11pt">1. Стан судноплавних каналів та морських портів (ДП «АМПУ»)</h3>'+
+        (ampu?('<p style="font-size:9pt;color:#475569;margin:0 0 4pt 0">Джерело: <b>'+escHtml(ampu.title)+'</b></p><table style="width:100%;border-collapse:collapse;margin-bottom:8pt"><tr><th style="'+thS+'">Канал</th><th style="'+thS+';width:18%">Статус</th><th style="'+thS+'">Підстава / Примітка</th></tr>'+(ampu.canalStatuses||[]).map(function(c){return '<tr><td style="'+tdS+'"><b>'+escHtml(c.canalName)+'</b></td><td style="'+tdS+';color:'+(c.isOpen?'#15803d':'#b91c1c')+'"><b>'+escHtml(c.statusText)+'</b></td><td style="'+tdS+'">'+escHtml(c.reason)+'</td></tr>';}).join("")+'</table><table style="width:100%;border-collapse:collapse;margin-bottom:8pt"><tr><th style="'+thS+';width:22%">Морський порт</th><th style="'+thS+';width:14%">Режим</th><th style="'+thS+';width:34%">Енергозабезпечення</th><th style="'+thS+';width:30%">АП та НС</th></tr>'+(ampu.portStatuses||[]).map(function(p,idx){return '<tr style="'+(idx%2?'background:#f8fafc':'')+'"><td style="'+tdS+'"><b>'+escHtml(p.portName)+'</b></td><td style="'+tdS+'">'+escHtml(p.operationalMode)+'</td><td style="'+tdS+'">'+escHtml(p.powerDetails)+'</td><td style="'+tdS+'">'+escHtml(p.incidentsSummary)+'</td></tr>';}).join("")+'</table>'):'<p>Бюлетень ДП «АМПУ» за дату '+dmy+' відсутній.</p>')+
+        (incs.length?'<h3 style="color:#b91c1c;margin:6pt 0 4pt 0;font-size:10.5pt">Зафіксовані інциденти та обмеження</h3><ul>'+incs.map(function(x){return '<li style="font-size:9.5pt"><b>'+escHtml(x.portOrArea)+'</b> ('+escHtml(x.incidentTime)+'): '+escHtml(x.description)+' — <i>'+escHtml(x.resolution)+'</i></li>';}).join("")+'</ul>':'')+
+        '<br clear="all" style="page-break-before:always"/><h3 style="color:#0c2340;margin:0 0 6pt 0;font-size:11pt">2. Пошуково-рятувальна діяльність (КП «МПРС») на '+dmy+'</h3>'+
+        (mprs?('<table style="width:100%;border-collapse:collapse"><tr><th style="'+thS+'">Напрямок діяльності</th><th style="'+thS+';width:12%;text-align:right">За добу</th><th style="'+thS+';width:14%;text-align:right">З поч. року</th></tr>'+(mprs.mprsIndicators||[]).map(function(i,idx){return '<tr style="'+(idx%2?'background:#f8fafc':'')+'"><td style="'+tdS+'">'+escHtml(i.indicatorName)+'</td><td style="'+tdS+';text-align:right;background:#e2efda"><b>'+i.dailyCount+'</b></td><td style="'+tdS+';text-align:right"><b>'+i.ytdCount+'</b></td></tr>';}).join("")+'</table><p style="margin-top:6pt;font-size:10pt"><b>Сили на чергуванні ДМРКЦ / ГМЗЛБ (А1, А2):</b> '+(mprs.unitsOnDuty||4)+' з '+(mprs.unitsTotal||7)+' одиниць.</p>'):'<p>Звіт КП «МПРС» за дату '+dmy+' відсутній.</p>');
+    } else {
+      var selEnt=(!entId||entId==="all")?null:(db.enterprises||[]).find(function(e){return String(e.id)===String(entId);});
+      var subReps=reps.filter(function(r){var d=normDateStr(r.reportDate);return(!dateFrom||d>=dateFrom)&&(!dateTo||d<=dateTo)&&(!selEnt||String(r.enterpriseId)===String(selEnt.id));});
+      var mList=subReps.filter(function(r){return r.reportType==="mprs_daily";}), aList=subReps.filter(function(r){return r.reportType==="ampu_bulletin";}), cList=subReps.filter(function(r){return r.reportType==="custom_report";});
+      var allIncs=subReps.reduce(function(acc,r){return acc.concat(r.securityIncidents||[]);},[]), secNo=1;
+      html=minHdr("ЗАГАЛЬНИЙ АНАЛІТИЧНИЙ ЗВІТ"+(selEnt?" · "+escHtml(selEnt.shortName):" КЕРІВНИЦТВУ"),"Період: "+(dateFrom||"—")+" — "+(dateTo||"—")+" · Опрацьовано звітів: "+subReps.length+(allIncs.length?" · Інцидентів: "+allIncs.length:""));
+      if(mList.length){
+        var mFirst=mList[0],mLast=mList[mList.length-1],lblM=mList.map(function(r){return normDateStr(r.reportDate).slice(5);}),getArr=function(c,k){return mList.map(function(r){var x=(r.mprsIndicators||[]).find(function(i){return i.indicatorCode===c;});return x?x[k]:0;});};
+        var sumRows=(mLast?.mprsIndicators||[]).map(function(ind,idx){var fVal=(mFirst?.mprsIndicators||[]).find(function(x){return x.indicatorCode===ind.indicatorCode;})?.ytdCount||0;var sumD=mList.reduce(function(s,r){var x=(r.mprsIndicators||[]).find(function(i){return i.indicatorCode===ind.indicatorCode;});return s+(x?x.dailyCount:0);},0);return '<tr style="'+(idx%2?'background:#f8fafc':'')+'"><td style="'+tdS+'">'+escHtml(ind.indicatorName)+'</td><td style="'+tdS+';text-align:right">'+fVal+'</td><td style="'+tdS+';text-align:right;background:#e2efda"><b>'+sumD+'</b></td><td style="'+tdS+';text-align:right"><b>'+ind.ytdCount+'</b></td></tr>';}).join("");
+        html+='<h3 style="color:#0c2340;margin:6pt 0 4pt 0;font-size:11pt">'+(secNo++)+'. Зведені показники КП «МПРС» за період</h3><table style="width:100%;border-collapse:collapse;margin-bottom:8pt"><tr><th style="'+thS+'">Напрямок діяльності</th><th style="'+thS+';width:13%;text-align:right">Поч. періоду</th><th style="'+thS+';width:13%;text-align:right">Сума за період</th><th style="'+thS+';width:13%;text-align:right">На кінець (рік)</th></tr>'+sumRows+'</table><br clear="all" style="page-break-before:always"/><h3 style="color:#0c2340;margin:0 0 4pt 0;font-size:11pt">Динаміка показників КП «МПРС»</h3>'+imgTag(makeChartPng("КП «МПРС»: Виклики Safety (з початку року)",lblM,getArr("safety_calls","ytdCount"),"line","#0284c7"))+imgTag(makeChartPng("КП «МПРС»: Добова кількість викликів Safety",lblM,getArr("safety_calls","dailyCount"),"bar","#16a34a"))+imgTag(makeChartPng("КП «МПРС»: Прохід суден зоною воєнних дій (рік)",lblM,getArr("war_zone_escort","ytdCount"),"line","#0c2340"));
+      }
+      if(aList.length){
+        var lblA=aList.map(function(r){return normDateStr(r.reportDate).slice(5)+" "+r.reportTime;}), aLast=aList[aList.length-1];
+        html+=(mList.length?'<br clear="all" style="page-break-before:always"/>':'')+'<h3 style="color:#0c2340;margin:4pt 0;font-size:11pt">'+(secNo++)+'. Оперативна динаміка ДП «АМПУ»</h3>'+imgTag(makeChartPng("ДП «АМПУ»: Порти у штатному режимі (з 9)",lblA,aList.map(function(r){return (r.portStatuses||[]).filter(function(p){return p.powerStatus==="normal"||p.powerStatus==="restored";}).length;}),"bar","#0284c7"))+imgTag(makeChartPng("ДП «АМПУ»: Відкриті судноплавні канали (з 5)",lblA,aList.map(function(r){return (r.canalStatuses||[]).filter(function(c){return c.isOpen;}).length;}),"bar","#16a34a"))+'<h4 style="color:#0c2340;margin:6pt 0 4pt 0;font-size:10.5pt">Останній стан портів ('+normDateStr(aLast.reportDate)+' '+aLast.reportTime+')</h4><table style="width:100%;border-collapse:collapse;margin-bottom:8pt"><tr><th style="'+thS+'">Порт</th><th style="'+thS+'">Режим</th><th style="'+thS+'">Енергозабезпечення</th><th style="'+thS+'">АП та НС</th></tr>'+(aLast.portStatuses||[]).map(function(p,idx){return '<tr style="'+(idx%2?'background:#f8fafc':'')+'"><td style="'+tdS+'"><b>'+escHtml(p.portName)+'</b></td><td style="'+tdS+'">'+escHtml(p.operationalMode)+'</td><td style="'+tdS+'">'+escHtml(p.powerDetails)+'</td><td style="'+tdS+'">'+escHtml(p.incidentsSummary)+'</td></tr>';}).join("")+'</table>';
+      }
+      if(cList.length){
+        var cLast=cList[cList.length-1], cFields=cLast.rawPayload?.customFields||[], lblC=cList.map(function(r){return normDateStr(r.reportDate).slice(5);});
+        html+='<h3 style="color:#0c2340;margin:6pt 0 4pt 0;font-size:11pt">'+(secNo++)+'. Зведені показники ('+escHtml(selEnt?.shortName||"Індивідуальна форма")+')</h3><table style="width:100%;border-collapse:collapse;margin-bottom:8pt"><tr><th style="'+thS+'">Показник</th><th style="'+thS+';text-align:right">Сума за добу</th><th style="'+thS+';text-align:right">Останній підсумок</th><th style="'+thS+'">Примітка</th></tr>'+cFields.map(function(f,idx){var sD=cList.reduce(function(s,r){var x=(r.rawPayload?.customFields||[])[idx];return s+(Number(x?.daily)||0);},0);return '<tr style="'+(idx%2?'background:#f8fafc':'')+'"><td style="'+tdS+'"><b>'+escHtml(f.label)+'</b></td><td style="'+tdS+';text-align:right;background:#e2efda"><b>'+sD+'</b></td><td style="'+tdS+';text-align:right"><b>'+escHtml(f.total)+'</b></td><td style="'+tdS+'">'+escHtml(f.note)+'</td></tr>';}).join("")+'</table>';
+        if(cFields.length) html+=imgTag(makeChartPng(escHtml(cFields[0].label)+" (за період)",lblC,cList.map(function(r){return Number((r.rawPayload?.customFields||[])[0]?.total)||0;}),"line","#0284c7"));
+      }
+      if(aList.length||allIncs.length){
+        html+='<h3 style="color:#0c2340;margin:8pt 0 4pt 0;font-size:11pt">'+(secNo++)+'. Реєстр безпекових інцидентів та обмежень ('+allIncs.length+')</h3>'+(allIncs.length?'<table style="width:100%;border-collapse:collapse"><tr><th style="'+thS+';width:18%">Локація</th><th style="'+thS+';width:15%">Час</th><th style="'+thS+';width:9%">Рівень</th><th style="'+thS+'">Опис та ліквідація</th></tr>'+allIncs.map(function(x,idx){return '<tr style="'+(idx%2?'background:#f8fafc':'')+'"><td style="'+tdS+'"><b>'+escHtml(x.portOrArea)+'</b></td><td style="'+tdS+'">'+escHtml(x.incidentTime)+'</td><td style="'+tdS+'">'+escHtml(x.severity)+'</td><td style="'+tdS+'">'+escHtml(x.description)+' <i>('+escHtml(x.resolution)+')</i></td></tr>';}).join("")+'</table>':'<p>Інцидентів за період не зафіксовано.</p>');
+      }
+      if(!subReps.length) html+='<p>Звітів за обраний період та підприємство не знайдено.</p>';
+    }
+    var footers='<div style="mso-element:footer" id="ff1"><p class="MsoFooter" style="margin:0;font-size:8.5pt;color:#64748b">Система оперативної морської звітності Ops-Reporting · Департамент морського та внутрішнього водного транспорту</p></div><div style="mso-element:footer" id="f1"><table style="width:100%;border-collapse:collapse;border-top:1pt solid #c59b27"><tr><td style="padding-top:4pt;font-size:8.5pt;color:#475569">Міністерство з відновлення, інфраструктури та транспорту України · Департамент морського та внутрішнього водного транспорту</td><td style="padding-top:4pt;font-size:9pt;color:#0c2340;font-weight:bold;text-align:right">Сторінка <!--[if supportFields]><span style="mso-element:field-begin"></span> PAGE <span style="mso-element:field-separator"></span><![endif]-->2<!--[if supportFields]><span style="mso-element:field-end"></span><![endif]--> з <!--[if supportFields]><span style="mso-element:field-begin"></span> NUMPAGES <span style="mso-element:field-separator"></span><![endif]-->3<!--[if supportFields]><span style="mso-element:field-end"></span><![endif]--></td></tr></table></div>';
+    var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>@page Section1{size:29.7cm 21.0cm;mso-page-orientation:landscape;margin:1.3cm 1.4cm 1.6cm 1.4cm;mso-title-page:yes;mso-footer:f1;mso-first-footer:ff1}div.Section1{page:Section1}body{font-family:"Times New Roman",serif;font-size:10.5pt;color:#0f172a;line-height:1.25}</style></head><body><div class="Section1">'+html+footers+'</div></body></html>';
+    dlFile("Ops-Reporting_Executive_"+(mode==="date"?targetDate:(dateFrom+"_"+dateTo))+".doc","\uFEFF"+doc,"application/msword;charset=utf-8");
+  }
+
+  function exportZip1(){
+    var s=null;try{s=JSON.parse(sessionStorage.getItem(SESS_KEY));}catch(e){}
+    if(!s||s.role!=="admin"||!window.JSZip)return;
+    var db=loadDb(),zip=new JSZip();
+    zip.file("reports_full.json",JSON.stringify(db,null,2));
+    zip.file("seed_current_data.sql",db.reports.map(function(r){return "INSERT INTO ops_reporting.operational_reports (id, enterprise_id, report_type, report_date, report_time, title, status, summary_notes) VALUES ("+[r.id,r.enterpriseId,escSql(r.reportType),escSql(r.reportDate),escSql(r.reportTime),escSql(r.title),escSql(r.status),escSql(r.summaryNotes)].join(", ")+") ON CONFLICT DO NOTHING;";}).join("\n"));
+    zip.file("reports_summary.csv","\uFEFF"+toCsv(["id","enterprise_id","report_type","report_date","report_time","title","status"],db.reports.map(function(r){return[r.id,r.enterpriseId,r.reportType,r.reportDate,r.reportTime,r.title,r.status];})));
+    zip.generateAsync({type:"blob"}).then(function(blob){dlFile("Ops-Reporting_zip1_"+new Date().toISOString().slice(0,10)+".zip",blob,"application/zip");});
+  }
+  $("exportZipBtn").onclick=exportZip1;
+
+  if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  var MPRS_DEFS=[
+    [1,"distress_signals","Прийнято та опрацьовано сигналів лиха",false],[2,"sar_operations","Проведено пошуково-рятувальних операцій",true],
+    [3,"persons_rescued","Врятовано/надано допомогу осіб",false],[4,"medical_consultations","Організовано медичних консультацій",false],
+    [5,"medical_evacuations","Організовано/здійснено евакуацій за медичними показниками",true],[6,"aviation_sar","Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",false],
+    [7,"war_zone_escort","Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами (у т.ч. з безпосереднім ескортуванням)",false],
+    [8,"emergency_vessels","Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",true],
+    [9,"mas_assistance","Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",true],
+    [10,"safety_calls","Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",false]
+  ];
+  var DEFAULT_CANALS=["Канал Суліна","МПК гирло «Бистре»","Бузько-Дніпровсько-Лиманський канал","Херсонський морський канал","Український морський коридор (Велика Одеса)"];
+  var DEFAULT_PORTS=["Морський порт Південний","Морський порт Чорноморськ","Морський порт Одеса","Морський порт Ізмаїл","Морський порт Рені","Морський порт Усть-Дунайськ","Морський порт Миколаїв","СМП «Ольвія»","Морський порт Білгород-Дністровський"];
+  function toIsoDate(dmy){var p=dmy.split(".");return p[2]+"-"+p[1]+"-"+p[0];}
+
+  function parsePdfText(text, filename){
+    // --- OCR / PDF.js post-processing layer ---
+    function rejoinBrokenWords(s){
+      // Склеюємо типові розриви всередині ключових слів статусу
+      return (s||"")
+        .replace(/(\bв[іi]д)\s+(крит)/gi,"$1$2")
+        .replace(/(\bвідк)\s+(рит)/gi,"$1$2")
+        .replace(/(\bвідкр)\s+(ит)/gi,"$1$2")
+        .replace(/(\bзак)\s+(рит)/gi,"$1$2")
+        .replace(/(\bзакр)\s+(ит)/gi,"$1$2")
+        .replace(/(\bвідкрит)\s+(о\b)/gi,"$1$2")
+        .replace(/(\bзакрит)\s+(о\b)/gi,"$1$2");
+    }
+    function fixOcrText(s){
+      var t = rejoinBrokenWords(s);
+      // Словник типових OCR-помилок (кирилиця + пробіли всередині слів)
+      var fixes = [
+        [/в[іi]\s*д\s*к\s*р\s*и\s*т[оа]?/gi, "відкрито"],
+        [/з\s*а\s*к\s*р\s*и\s*т[оа]?/gi, "закрито"],
+        [/в[іi]д\s*крит/gi, "відкрит"],
+        [/зак\s*рит/gi, "закрит"],
+        [/сул[іi]н[аa]/gi, "Суліна"],
+        [/бистре/gi, "Бистре"],
+        [/бузько[\s\-]*дніпровсько[\s\-]*лиманський/gi, "Бузько-Дніпровсько-Лиманський"],
+        [/херсонський\s*морський/gi, "Херсонський морський"],
+        [/БІЛГОРОД\s*-\s*ДНІСТРОВСЬКИЙ/gi, "Білгород-Дністровський"],
+        [/УСТЬ\s*-\s*ДУНАЙСЬК/gi, "Усть-Дунайськ"]
+      ];
+      for(var i=0;i<fixes.length;i++) t = t.replace(fixes[i][0], fixes[i][1]);
+      return t;
+    }
+    function isCanalOpen(line){
+      if(!line) return false;
+      var norm = String(line).replace(/\s+/g,"").toLowerCase();
+      // пріоритет: якщо є «закрит» — вважаємо закритим (безпечніше)
+      if(/закрит/.test(norm)) return false;
+      if(/відкрит/.test(norm)) return true;
+      // додаткові варіанти
+      if(/в[iі]дкрит/.test(norm)) return true;
+      return false;
+    }
+    // --- кінець шару покращення ---
+
+    var clean = fixOcrText(
+      text.replace(/\s+/g," ")
+          .replace(/(\d)\s*:\s*(\d)/g,"$1:$2")
+          .replace(/(\d)\s+(\d)\s*:\s*(\d{2})/g,"$1$2:$3")
+          .replace(/(\d{2})\s*\.\s*(\d{2})\s*\.\s*(\d{4})/g,"$1.$2.$3")
+    ).trim();
+
+    var isMprs=/МПРС|ДМРКЦ|сигналів лиха/i.test(clean), headSlice=clean.slice(0,380);
+    var statusM=headSlice.match(/станом\s+на[:\s]+(\d{1,2}:\d{2})\s+(\d{2}\.\d{2}\.\d{4})/i), perM=headSlice.match(/з\s+(\d{1,2}:\d{2}\s+\d{2}\.\d{2}\.\d{4})\s+до\s+(\d{1,2}:\d{2}\s+\d{2}\.\d{2}\.\d{4})/i);
+    var fm=(filename||"").match(/(\d{2})\.(\d{2})\.(\d{4})/), dm=headSlice.match(/(\d{2})\.(\d{2})\.(\d{4})/), perEndM=perM?perM[2].match(/(\d{1,2}:\d{2})\s+(\d{2}\.\d{2}\.\d{4})/):null;
+    var reportDate=statusM?toIsoDate(statusM[2]):(perEndM?toIsoDate(perEndM[2]):(fm?toIsoDate(fm[0]):(dm?toIsoDate(dm[0]):new Date().toISOString().slice(0,10))));
+    var reportTime=statusM?statusM[1].padStart(5,"0"):(perEndM?perEndM[1].padStart(5,"0"):(isMprs?"08:00":"06:00"));
+    if(isMprs){
+      var uM=clean.match(/На чергуванні\s+Всього\s+(\d+)\s+(\d+)/i)||clean.match(/постійній готовності до реагування[.\s]+(\d+)\s+(\d+)/i);
+      var unitsOnDuty=uM?Number(uM[1]):4, unitsTotal=uM?Number(uM[2]):7;
+      var rxList=[/сигналів лиха\s+(\d+)\s+(\d+)/i,/пошуково-рятувальних операцій(?:\s*\*[^0-9]{0,90})?\s+(\d+)\s+(\d+)/i,/Врятовано\/надано допомогу осіб\s+(\d+)\s+(\d+)/i,/медичних консультацій\s+(\d+)\s+(\d+)/i,/за медичними показниками(?:\s*\*[^0-9]{0,90})?\s+(\d+)\s+(\d+)/i,/польотів авіації над морем\s+(\d+)\s+(\d+)/i,/встановленими маршрутами(?:\s*\([^)]*\))?\s+(\d+)\s+(\d+)/i,/суб['’ʼ]?єктами НСПРМ(?:\s*\*[^0-9]{0,90})?\s+(\d+)\s+(\d+)/i,/(?:від\s+15\.06\.2018|IMO\s+A\.950\(23\)[^0-9]*395\/27\/11-18\s+від\s+15\.06\.2018)(?:\s*\*[^0-9]{0,90})?\s+(\d+)\s+(\d+)/i,/категорії\s*[«"]Safety[»"]\s*від морських суден\s+(\d+)\s+(\d+)/i];
+      var mprsIndicators=MPRS_DEFS.map(function(d,i){var m=clean.match(rxList[i]);return{indicatorOrder:d[0],indicatorCode:d[1],indicatorName:d[2],dailyCount:m?Number(m[1]):0,ytdCount:m?Number(m[2]):0,hasAppendix:d[3]};});
+      var appIdx=clean.indexOf("ДОДАТОК ДО ЗВІТУ"), appendix=null;
+      if(appIdx>=0){
+        var appStr=clean.slice(appIdx), exSec=function(sR,eR){var sm=appStr.match(sR);if(!sm)return "";var sub=appStr.slice(sm.index+sm[0].length);if(eR){var em=sub.match(eR);if(em)sub=sub.slice(0,em.index);}return sub.trim();};
+        var ev=exSec(/1\.\s*Характер події/i,/2\.\s*Джерело/i), src=exSec(/2\.\s*Джерело первинного повідомлення та час отримання/i,/3\.\s*Вжиті заходи/i), act=exSec(/3\.\s*Вжиті заходи\s*\(стислий звіт про хід операції\)/i,/4\.\s*Результат операції/i), res=exSec(/4\.\s*Результат операції/i,null);
+        if(ev||src||act||res) appendix={eventType:ev,source:src,actions:act,result:res};
+      }
+      var saf=mprsIndicators[9]||{}, resc=mprsIndicators[2]||{};
+      var notes="ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні "+unitsOnDuty+" з "+unitsTotal+" одиниць. Safety: "+(saf.dailyCount||0)+" за добу ("+(saf.ytdCount||0)+" з поч. року)."+(resc.dailyCount?" Врятовано за добу: "+resc.dailyCount+" осіб.":"")+(appendix?.eventType?" Додаток: "+appendix.eventType:"");
+      return {reportType:"mprs_daily",reportDate:reportDate,reportTime:reportTime,title:"Оперативна інформація КП «МПРС» станом на "+reportTime+" "+reportDate.split("-").reverse().join("."),dispatcherName:"ДМРКЦ КП «МПРС»",sourceFilename:filename,unitsOnDuty:unitsOnDuty,unitsTotal:unitsTotal,summaryNotes:notes,mprsIndicators:mprsIndicators,canalStatuses:[],portStatuses:[],securityIncidents:[],rawPayload:{fullText:clean,appendix:appendix}};
+    }
+    var dispM=clean.match(/Диспетчер[\s\S]{0,120}?України\s+([А-ЯІЇЄҐ]\.[А-ЯІЇЄҐ]\.\s*[А-ЯІЇЄҐ][а-яіїєґ']+)/i), pIdx=clean.indexOf("МОРСЬКИЙ ПОРТ ПІВДЕННИЙ"), zIdx=clean.indexOf("ІНФОРМАЦІЯ ЩОДО ЗНЕСТРУМЛЕННЯ");
+    var canalBlock=clean.slice(0,pIdx>0?pIdx:1200), incBlock=pIdx>=0?clean.slice(pIdx,zIdx>pIdx?zIdx:clean.length):"", pwrBlock=zIdx>=0?clean.slice(zIdx):"";
+    var canalStatuses=[["Канал Суліна",/Канал Суліна\s*[–—-]?\s*([^;]+)/i],["МПК гирло «Бистре»",/МПК гирло «Бистре»\s*[–—-]?\s*([^;]+)/i],["Бузько-Дніпровсько-Лиманський канал",/Бузько-Дніпровсько-Лиманський канал\s*[–—-]?\s*([^;]+)/i],["Херсонський морський канал",/Херсонський морський канал\s*[–—-]?\s*([^;]+)/i],["Український морський коридор (Велика Одеса)",/Прохід суден коридором[^.;]+/i]].map(function(pair){
+      var m=canalBlock.match(pair[1]), line=m?m[0].trim():"", open=isCanalOpen(line);
+      var reasonRaw = m ? (m[1]||m[0]).trim().slice(0,180) : "";
+      // прибираємо зайвий статус зі строки причини, якщо він там єдиний зміст
+      var reason = reasonRaw.replace(/^(відкрито|закрито)(\s+для\s+руху\s+суден)?[\s–—-]*/i,"").trim() || reasonRaw;
+      return {canalName:pair[0], isOpen:open, statusText:open?"Відкрито":"Закрито для руху суден", reason:reason};
+    });
+    var pwrKeys=[["Морський порт Південний","МП Південний"],["Морський порт Чорноморськ","МП Чорноморськ"],["Морський порт Одеса","МП Одеса"],["Морський порт Ізмаїл","МП Ізмаїл"],["Морський порт Рені","МП Рені"],["Морський порт Усть-Дунайськ","МП Усть-Дунайськ"],["Морський порт Миколаїв","МП Миколаїв"],["СМП «Ольвія»","СМП «Ольвія»"],["Морський порт Білгород-Дністровський","МП Білгород-Дністровський"]];
+    var incKeys=[["Морський порт Південний","МОРСЬКИЙ ПОРТ ПІВДЕННИЙ"],["Морський порт Чорноморськ","МОРСЬКИЙ ПОРТ ЧОРНОМОРЬСК"],["Морський порт Одеса","МОРСЬКИЙ ПОРТ ОДЕСА"],["Морський порт Ізмаїл","МОРСЬКИЙ ПОРТ ІЗМАЇЛ"],["Морський порт Рені","МОРСЬКИЙ ПОРТ РЕНІ"],["Морський порт Усть-Дунайськ","МОРСЬКИЙ ПОРТ УСТЬ-ДУНАЙСЬК"],["Морський порт Миколаїв","МОРСЬКИЙ ПОРТ МИКОЛАЇВ"],["СМП «Ольвія»","СПЕЦІАЛІЗОВАНИЙ МОРСЬКИЙ ПОРТ ОЛЬВІЯ"],["Морський порт Білгород-Дністровський","МОРСЬКИЙ ПОРТ БІЛГОРОД-ДНІСТРОВСЬКИЙ"]];
+    function sliceBetween(txt,marker,allM,stopW){var idx=txt.indexOf(marker);if(idx<0)return "";var st=idx+marker.length,en=txt.length;allM.forEach(function(m){if(m!==marker){var j=txt.indexOf(m,st);if(j>st&&j<en)en=j;}});if(stopW){var sw=txt.indexOf(stopW,st);if(sw>st&&sw<en)en=sw;}return txt.slice(st,en).trim();}
+    var allPwrM=pwrKeys.map(function(x){return x[1];}), allIncM=incKeys.map(function(x){return x[1];}), securityIncidents=[];
+    var portStatuses=pwrKeys.map(function(pk,i){
+      var pName=pk[0], pText=sliceBetween(pwrBlock,pk[1],allPwrM,"Диспетчер"), iText=sliceBetween(incBlock,incKeys[i][1],allIncM,null)||sliceBetween(incBlock,pName.toUpperCase(),allIncM,null);
+      var restricted=/відсутн[єя]\s+електроживлення|обмежен/i.test(pText)||new RegExp(pName.replace("Морський порт ","")+"[^;]{0,60}з обмеженнями","i").test(canalBlock);
+      var restored=!restricted&&/відсутнє електропостачання[\s\S]*відновлено/i.test(iText), hasInc=iText.length>0&&!/Інформація щодо АП та НС за добу не надходила/i.test(iText)&&/влучання|БПЛА|пожеж|обстріл|пошкоджен/i.test(iText);
+      var powerDetails=restored?(iText.split("Інформація про руйнування")[0].replace("Для інформації","").trim()+" "+pText).trim():(pText||"Працює в штатному режимі.");
+      var incSum=hasInc?(iText.indexOf("Інформація про руйнування")>=0?iText.slice(iText.indexOf("Інформація про руйнування")):iText):"Інформація щодо АП та НС за добу не надходила";
+      if(hasInc) securityIncidents.push({portOrArea:pName,incidentTime:reportDate+" "+reportTime,category:"shelling_damage",severity:"high",description:incSum.slice(0,320),resolution:"Опрацьовано підрозділами ДСНС / АМПУ",casualties:0});
+      if(restored) securityIncidents.push({portOrArea:pName,incidentTime:reportDate+" "+reportTime,category:"power_outage",severity:"medium",description:iText.split("Інформація про руйнування")[0].replace("Для інформації","").trim().slice(0,280),resolution:"Електропостачання відновлено на всіх об’єктах",casualties:0});
+      if(restricted) securityIncidents.push({portOrArea:pName,incidentTime:reportDate+" "+reportTime,category:"power_outage",severity:"low",description:pText||"Обмеження по енергозабезпеченню",resolution:"Порт працює з обмеженнями по енергозабезпеченню",casualties:0});
+      return {portName:pName,powerStatus:restricted?"restricted":(restored?"restored":"normal"),powerDetails:powerDetails,incidentsSummary:incSum,hasIncident:hasInc,operationalMode:restricted?"Обмеження живлення":"Штатний режим"};
+    });
+    return {reportType:"ampu_bulletin",reportDate:reportDate,reportTime:reportTime,periodStart:perM?perM[1]:null,periodEnd:perM?perM[2]:null,title:"Оперативна інформація ДП «АМПУ» станом на "+reportTime+" "+reportDate.split("-").reverse().join("."),dispatcherName:dispM?dispM[1]:"Диспетчер ДП «АМПУ»",sourceFilename:filename,unitsOnDuty:null,unitsTotal:null,summaryNotes:canalBlock.slice(0,420),mprsIndicators:[],canalStatuses:canalStatuses,portStatuses:portStatuses,securityIncidents:securityIncidents,rawPayload:{fullText:clean}};
+  }
+
+  var PORT_NODES=[
+    {name:"Морський порт Рені",label:"Рені",x:72,y:232,lx:72,ly:217,ta:"middle",lat:45.451,lng:28.273},
+    {name:"Морський порт Ізмаїл",label:"Ізмаїл",x:142,y:248,lx:142,ly:233,ta:"middle",lat:45.337,lng:28.818},
+    {name:"Морський порт Усть-Дунайськ",label:"Усть-Дунайськ",x:218,y:224,lx:218,ly:209,ta:"middle",lat:45.457,lng:29.596},
+    {name:"Морський порт Білгород-Дністровський",label:"Білгород-Дністр.",x:338,y:172,lx:332,ly:156,ta:"middle",lat:46.197,lng:30.351},
+    {name:"Морський порт Чорноморськ",label:"Чорноморськ",x:422,y:146,lx:404,ly:132,ta:"end",lat:46.318,lng:30.654},
+    {name:"Морський порт Одеса",label:"Одеса",x:478,y:120,lx:476,ly:105,ta:"middle",lat:46.489,lng:30.748},
+    {name:"Морський порт Південний",label:"Південний",x:556,y:108,lx:558,ly:93,ta:"middle",lat:46.605,lng:31.026},
+    {name:"Морський порт Миколаїв",label:"Миколаїв",x:692,y:66,lx:706,ly:70,ta:"start",lat:46.942,lng:31.988},
+    {name:"СМП «Ольвія»",label:"СМП Ольвія",x:698,y:102,lx:712,ly:106,ta:"start",lat:46.842,lng:31.958}
+  ];
+  var MPRS_SHORT={distress_signals:"Сигнали лиха",sar_operations:"SAR операції",persons_rescued:"Врятовано осіб",medical_consultations:"Мед. конс.",medical_evacuations:"Медевакуації",aviation_sar:"Авіація SAR",war_zone_escort:"Прохід суден",emergency_vessels:"Плавзасоби",mas_assistance:"Допомога MAS",safety_calls:"Safety"};
+
+  var h = React.createElement;
+
+function LeafletMaritimeMap(props){
+    var boxRef=React.useRef(null), mapRef=React.useRef(null), layerRef=React.useRef(null);
+    React.useEffect(function(){
+      if(!window.L||!boxRef.current||mapRef.current)return;
+      var m=L.map(boxRef.current,{zoomControl:true,scrollWheelZoom:false}).setView([45.95,30.25],7);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{attribution:"Esri World Topo"}).addTo(m);
+      L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png",{opacity:0.85,attribution:"OpenSeaMap"}).addTo(m);
+      L.control.scale({imperial:false}).addTo(m);
+      layerRef.current=L.layerGroup().addTo(m); mapRef.current=m;
+      setTimeout(function(){m.invalidateSize();},180);
+      return function(){m.remove();mapRef.current=null;};
+    },[]);
+    React.useEffect(function(){
+      var m=mapRef.current, lg=layerRef.current; if(!m||!lg||!window.L)return;
+      lg.clearLayers();
+      var ampu=props.ampu, portMap={}; (ampu?.portStatuses||[]).forEach(function(p){portMap[p.portName]=p;});
+      var findC=function(part){return(ampu?.canalStatuses||[]).find(function(x){return x.canalName.indexOf(part)>=0;})||null;};
+      [
+        {canal:findC("Суліна"),lbl:"Канал Суліна",pts:[[45.337,28.818],[45.215,28.900],[45.156,29.660],[45.145,29.780]],openCol:"#16a34a",closeCol:"#d97706",lPos:[45.14,29.32]},
+        {canal:findC("Бистре"),lbl:"Бистре",pts:[[45.457,29.596],[45.385,29.685],[45.340,29.780],[45.290,29.880]],openCol:"#16a34a",closeCol:"#dc2626",lPos:[45.36,29.82]},
+        {canal:findC("коридор"),lbl:"Український морський коридор ↙",pts:[[46.605,31.026],[46.440,30.930],[46.220,30.860],[45.820,30.580],[45.380,30.320],[44.880,29.880]],openCol:"#0284c7",closeCol:"#dc2626",extra:[[46.489,30.748],[46.440,30.930]],lPos:[45.80,30.60]},
+        {canal:findC("коридор"),pts:[[46.318,30.654],[46.300,30.820],[46.440,30.930]],openCol:"#0284c7",closeCol:"#dc2626"},
+        {canal:findC("Бузько"),lbl:"БДЛК / ХМК",pts:[[46.942,31.988],[46.842,31.958],[46.630,31.880],[46.595,31.540],[46.460,31.380]],openCol:"#16a34a",closeCol:"#dc2626",lPos:[46.60,31.68]},
+        {canal:findC("Херсон"),pts:[[46.625,32.615],[46.550,32.280],[46.595,31.780],[46.595,31.540]],openCol:"#16a34a",closeCol:"#dc2626"}
+      ].forEach(function(rt){
+        var isOp=rt.canal?rt.canal.isOpen:false, col=isOp?rt.openCol:rt.closeCol, isSel=props.selCanal&&rt.canal&&props.selCanal.canalName===rt.canal.canalName;
+        L.polyline(rt.pts,{color:"#ffffff",weight:isSel?8:6,opacity:0.75}).addTo(lg);
+        var pl=L.polyline(rt.pts,{color:col,weight:isSel?5:3.5,dashArray:isOp?"8 6":"5 5",opacity:0.95}).addTo(lg);
+        if(rt.extra){L.polyline(rt.extra,{color:"#fff",weight:5,opacity:0.7}).addTo(lg);L.polyline(rt.extra,{color:col,weight:isSel?4.5:3,dashArray:isOp?"8 6":"5 5"}).addTo(lg);}
+        if(rt.canal){
+          pl.bindTooltip("<b>"+rt.canal.canalName+"</b>: "+rt.canal.statusText,{sticky:true});
+          pl.on("click",function(){props.onSelectCanal(rt.canal);});
+          if(rt.lbl&&rt.lPos){
+            var lm=L.circleMarker(rt.lPos,{radius:1,opacity:0,fillOpacity:0}).addTo(lg);
+            lm.bindTooltip('<span style="color:'+col+'">'+rt.lbl+'</span>',{permanent:true,direction:"center",className:"canal-lbl"});
+            lm.on("click",function(){props.onSelectCanal(rt.canal);});
+          }
+        }
+      });
+      L.circleMarker([45.255,30.204],{radius:4,color:"#0f172a",weight:1.5,fillColor:"#f8fafc",fillOpacity:1}).bindTooltip("о. Зміїний").addTo(lg);
+      var dirs={"Морський порт Білгород-Дністровський":"left","Морський порт Чорноморськ":"left","Морський порт Одеса":"left","Морський порт Миколаїв":"top","СМП «Ольвія»":"right"};
+      PORT_NODES.forEach(function(node){
+        var st=portMap[node.name], col=st?.hasIncident?"#dc2626":(st?.powerStatus==="restricted"?"#d97706":(st?.powerStatus==="restored"?"#0284c7":"#16a34a")), isSel=!props.selCanal&&props.selPort===node.name;
+        if(st?.hasIncident) L.marker([node.lat,node.lng],{icon:L.divIcon({className:"",html:'<div class="gis-pulse"></div>',iconSize:[22,22],iconAnchor:[11,11]}),interactive:false}).addTo(lg);
+        var cm=L.circleMarker([node.lat,node.lng],{radius:isSel?9:7,color:isSel?"#0284c7":"#0f172a",weight:isSel?3:2,fillColor:col,fillOpacity:0.95}).addTo(lg);
+        cm.bindTooltip(node.label,{permanent:true,direction:dirs[node.name]||"top",offset:[0,-4],className:"port-lbl"});
+        cm.on("click",function(){props.onSelectPort(node.name);});
+      });
+    },[props.ampu,props.selPort,props.selCanal]);
+    return h("div",{ref:boxRef,style:{height:"370px",width:"100%",borderRadius:"12px",zIndex:1}});
+  }
+
+  function ChartTooltip(props){
+    if(!props.active||!props.payload||!props.payload.length)return null;
+    return h("div",{className:"rounded-xl border bg-white/95 dark:bg-slate-900/95 px-3.5 py-2.5 text-xs shadow-xl space-y-1"},
+      h("div",{className:"font-bold font-mono text-slate-700 border-b pb-1"},props.label||props.payload[0]?.payload?.name),
+      props.payload.map(function(p,i){return h("div",{key:i,className:"flex items-center justify-between gap-4"},h("span",{className:"flex items-center gap-1.5"},h("span",{style:{width:8,height:8,borderRadius:2,background:p.color||p.fill||"#0284c7",display:"inline-block"}}),p.name),h("b",{className:"font-mono"},Number(p.value||0).toLocaleString("uk-UA")));})
+    );
+  }
+
+  function renderSingleChart(R,chartType,data,dataKey,name,color,autoScale,height,fixedMax,ticksArr){
+    if(!R)return h("div",{className:"text-xs text-slate-500 py-8 text-center"},"Графік доступний онлайн");
+    if(!data||!data.length)return h("div",{className:"text-xs text-slate-500 py-8 text-center"},"Немає даних");
+    var yDom=fixedMax!=null?[0,fixedMax]:(autoScale?["dataMin - 2","dataMax + 2"]:[0,"auto"]), ht=height||205;
+    var common=[h(R.CartesianGrid,{key:"g",strokeDasharray:"3 3",vertical:false,stroke:"#cbd5e1",strokeOpacity:0.65}),h(R.XAxis,{key:"x",dataKey:"name",fontSize:10,tickLine:false,axisLine:{stroke:"#cbd5e1"},padding:{left:12,right:12}}),h(R.YAxis,{key:"y",fontSize:10,tickLine:false,axisLine:false,domain:yDom,ticks:ticksArr||undefined,allowDecimals:false}),h(R.Tooltip,{key:"t",content:h(ChartTooltip)})];
+    if(chartType==="line")return h(R.ResponsiveContainer,{width:"100%",height:ht},h(R.LineChart,{data:data,margin:{top:18,right:14,left:-12,bottom:2}},common,h(R.Line,{type:"monotone",dataKey:dataKey,name:name,stroke:color,strokeWidth:2.8,dot:{r:4.5,fill:"#fff",stroke:color,strokeWidth:2.5},activeDot:{r:6.5}},h(R.LabelList,{dataKey:dataKey,position:"top",fontSize:10,fill:"#0c2340",fontWeight:700}))));
+    if(chartType==="bar")return h(R.ResponsiveContainer,{width:"100%",height:ht},h(R.BarChart,{data:data,margin:{top:18,right:14,left:-12,bottom:2}},common,h(R.Bar,{dataKey:dataKey,name:name,fill:color,radius:[6,6,0,0],maxBarSize:44},h(R.LabelList,{dataKey:dataKey,position:"top",fontSize:10,fill:"#0c2340",fontWeight:700}))));
+    if(chartType==="scatter")return h(R.ResponsiveContainer,{width:"100%",height:ht},h(R.ScatterChart,{margin:{top:16,right:14,left:-12,bottom:2}},h(R.CartesianGrid,{strokeDasharray:"3 3",stroke:"#cbd5e1"}),h(R.XAxis,{dataKey:"idx",name:"№",fontSize:10,type:"number",allowDecimals:false}),h(R.YAxis,{dataKey:dataKey,name:name,fontSize:10,domain:yDom,ticks:ticksArr||undefined}),h(R.Tooltip,{content:h(ChartTooltip)}),h(R.Scatter,{name:name,data:data.map(function(d,i){return Object.assign({idx:i+1},d);}),fill:color})));
+    var gid="grad_"+dataKey+"_"+color.replace("#","");
+    return h(R.ResponsiveContainer,{width:"100%",height:ht},h(R.AreaChart,{data:data,margin:{top:18,right:14,left:-12,bottom:2}},h("defs",null,h("linearGradient",{id:gid,x1:"0",y1:"0",x2:"0",y2:"1"},h("stop",{offset:"5%",stopColor:color,stopOpacity:0.32}),h("stop",{offset:"95%",stopColor:color,stopOpacity:0.03}))),common,h(R.Area,{type:"monotone",dataKey:dataKey,name:name,stroke:color,strokeWidth:2.6,fill:"url(#"+gid+")",dot:{r:4,fill:"#fff",stroke:color,strokeWidth:2},activeDot:{r:6}},h(R.LabelList,{dataKey:dataKey,position:"top",fontSize:10,fill:"#0c2340",fontWeight:700}))));
+  }
+
+  function renderDistChart(R,chartType,data,onItemClick){
+    if(!R)return h("div",{className:"text-xs text-slate-500 py-10 text-center"},"Графік доступний онлайн");
+    if(!data||!data.length)return h("div",{className:"text-xs text-slate-500 py-10 text-center"},"Немає даних");
+    if(chartType==="bar")return h(R.ResponsiveContainer,{width:"100%",height:220},h(R.BarChart,{data:data,layout:"vertical",margin:{left:10,right:24}},h(R.CartesianGrid,{strokeDasharray:"3 3",horizontal:false,stroke:"#e2e8f0"}),h(R.XAxis,{type:"number",fontSize:11,tickLine:false,axisLine:false}),h(R.YAxis,{type:"category",dataKey:"name",width:95,fontSize:10,tickLine:false,axisLine:false}),h(R.Tooltip,{content:h(ChartTooltip)}),h(R.Bar,{dataKey:"value",name:"Значення",radius:[0,5,5,0],onClick:onItemClick},data.map(function(e,i){return h(R.Cell,{key:i,fill:e.fill});}),h(R.LabelList,{dataKey:"value",position:"right",fontSize:10,fontWeight:700}))));
+    if(chartType==="radar")return h(R.ResponsiveContainer,{width:"100%",height:220},h(R.RadarChart,{data:data},h(R.PolarGrid,{stroke:"#cbd5e1"}),h(R.PolarAngleAxis,{dataKey:"name",fontSize:10}),h(R.PolarRadiusAxis,{fontSize:9}),h(R.Tooltip,{content:h(ChartTooltip)}),h(R.Radar,{name:"Показник",dataKey:"value",stroke:"#0284c7",fill:"#0ea5e9",fillOpacity:0.35})));
+    if(chartType==="radial")return h(R.ResponsiveContainer,{width:"100%",height:220},h(R.RadialBarChart,{innerRadius:"22%",outerRadius:"95%",data:data},h(R.RadialBar,{background:true,dataKey:"value",cornerRadius:6,onClick:onItemClick}),h(R.Tooltip,{content:h(ChartTooltip)})));
+    if(chartType==="treemap")return h(R.ResponsiveContainer,{width:"100%",height:220},h(R.Treemap,{data:data,dataKey:"value",nameKey:"name",stroke:"#fff"},h(R.Tooltip,{content:h(ChartTooltip)})));
+    return h(R.ResponsiveContainer,{width:"100%",height:220},h(R.PieChart,null,h(R.Tooltip,{content:h(ChartTooltip)}),h(R.Pie,{data:data,dataKey:"value",nameKey:"name",innerRadius:chartType==="pie"?0:50,outerRadius:80,paddingAngle:chartType==="pie"?1:3,strokeWidth:0,onClick:onItemClick},data.map(function(e,idx){return h(R.Cell,{key:idx,fill:e.fill,style:{cursor:"pointer"}});}))));
+  }
+
+  function App(){
+    var _db=React.useState(loadDb),db=_db[0],setDb=_db[1];
+    var _sess=React.useState(function(){try{return JSON.parse(sessionStorage.getItem(SESS_KEY));}catch(e){return null;}}),sess=_sess[0],setSess=_sess[1];
+    var _tab=React.useState("overview"),tab=_tab[0],setTab=_tab[1];
+    var _viewMode=React.useState("table"),viewMode=_viewMode[0],setViewMode=_viewMode[1];
+    var _selId=React.useState(db.reports[0]?.id||null),selId=_selId[0],setSelId=_selId[1];
+    var _showRaw=React.useState(false),showRaw=_showRaw[0],setShowRaw=_showRaw[1];
+    var _search=React.useState(""),search=_search[0],setSearch=_search[1];
+    var _typeFilter=React.useState("all"),typeFilter=_typeFilter[0],setTypeFilter=_typeFilter[1];
+    var _entFilter=React.useState("all"),entFilter=_entFilter[0],setEntFilter=_entFilter[1];
+    var _adminView=React.useState(function(){try{return sessionStorage.getItem("ops_admin_view")||"all";}catch(e){return "all";}}),adminView=_adminView[0],setAdminView=_adminView[1];
+    var _adminChartMode=React.useState("all"),adminChartMode=_adminChartMode[0],setAdminChartMode=_adminChartMode[1];
+    var _mprsMetric=React.useState("safety_calls"),mprsMetric=_mprsMetric[0],setMprsMetric=_mprsMetric[1];
+    var _adminMetric=React.useState("safety_calls"),adminMetric=_adminMetric[0],setAdminMetric=_adminMetric[1];
+    var _trendType=React.useState("line"),trendType=_trendType[0],setTrendType=_trendType[1];
+    var _distType=React.useState("donut"),distType=_distType[0],setDistType=_distType[1];
+    var _mprsDistType=React.useState("radar"),mprsDistType=_mprsDistType[0],setMprsDistType=_mprsDistType[1];
+    var _mapMode=React.useState(window.L?"gis":"svg"),mapMode=_mapMode[0],setMapMode=_mapMode[1];
+    var _mapAmpuId=React.useState("latest"),mapAmpuId=_mapAmpuId[0],setMapAmpuId=_mapAmpuId[1];
+    var _selPort=React.useState("Морський порт Південний"),selPort=_selPort[0],setSelPort=_selPort[1];
+    var _selCanal=React.useState(null),selCanal=_selCanal[0],setSelCanal=_selCanal[1];
+    var _portStatusFilter=React.useState("all"),portStatusFilter=_portStatusFilter[0],setPortStatusFilter=_portStatusFilter[1];
+    var _incFilter=React.useState("all"),incFilter=_incFilter[0],setIncFilter=_incFilter[1];
+    var _repDate=React.useState("2026-11-30"),repDate=_repDate[0],setRepDate=_repDate[1];
+    var _repFrom=React.useState("2026-11-01"),repFrom=_repFrom[0],setRepFrom=_repFrom[1];
+    var _repTo=React.useState("2026-12-31"),repTo=_repTo[0],setRepTo=_repTo[1];
+    var _repEnt=React.useState("all"),repEnt=_repEnt[0],setRepEnt=_repEnt[1];
+    var _calMonth=React.useState("2026-11"),calMonth=_calMonth[0],setCalMonth=_calMonth[1];
+        var _calDay=React.useState("2026-11-30"),calDay=_calDay[0],setCalDay=_calDay[1];
+        var _calEnt=React.useState("all"),calEnt=_calEnt[0],setCalEnt=_calEnt[1];
+    var _pass=React.useState(""),pass=_pass[0],setPass=_pass[1];
+    var _mode=React.useState("admin"),mode=_mode[0],setMode=_mode[1];
+    var _entCode=React.useState(db.enterprises[0]?.code||"MPRS"),entCode=_entCode[0],setEntCode=_entCode[1];
+    var _err=React.useState(""),err=_err[0],setErr=_err[1];
+    var _pdfMsg=React.useState(""),pdfMsg=_pdfMsg[0],setPdfMsg=_pdfMsg[1];
+    var _syncStatus=React.useState("Підключення до Supabase..."),syncStatus=_syncStatus[0],setSyncStatus=_syncStatus[1];
+    var _newEntPass=React.useState({}),newEntPass=_newEntPass[0],setNewEntPass=_newEntPass[1];
+    var _adminMsg=React.useState(""),adminMsg=_adminMsg[0],setAdminMsg=_adminMsg[1];
+    var _newEnt=React.useState({code:"",shortName:"",name:"",category:"custom",pass:""}),newEnt=_newEnt[0],setNewEnt=_newEnt[1];
+    var _editSchemaEntId=React.useState(null),editSchemaEntId=_editSchemaEntId[0],setEditSchemaEntId=_editSchemaEntId[1];
+    var _schemaDraft=React.useState([]),schemaDraft=_schemaDraft[0],setSchemaDraft=_schemaDraft[1];
+    var _editingRepId=React.useState(null),editingRepId=_editingRepId[0],setEditingRepId=_editingRepId[1];
+    var _manual=React.useState({type:"mprs_daily",enterpriseId:"",date:new Date().toISOString().slice(0,10),time:"08:00",periodStart:"",periodEnd:"",dispatcher:"ДМРКЦ КП «МПРС»",title:"",notes:"",unitsOnDuty:4,unitsTotal:7}),manual=_manual[0],setManual=_manual[1];
+    var _manualInds=React.useState(function(){return MPRS_DEFS.map(function(d){return{indicatorOrder:d[0],indicatorCode:d[1],indicatorName:d[2],dailyCount:0,ytdCount:0,hasAppendix:d[3]};});}),manualInds=_manualInds[0],setManualInds=_manualInds[1];
+    var _manualApp=React.useState({eventType:"",source:"",actions:"",result:""}),manualApp=_manualApp[0],setManualApp=_manualApp[1];
+    var _manualCanals=React.useState(function(){return DEFAULT_CANALS.map(function(c){return{canalName:c,isOpen:c.indexOf("Бистре")>=0||c.indexOf("коридор")>=0,statusText:(c.indexOf("Бистре")>=0||c.indexOf("коридор")>=0)?"Відкрито":"Закрито для руху суден",reason:""};});}),manualCanals=_manualCanals[0],setManualCanals=_manualCanals[1];
+    var _manualPorts=React.useState(function(){return DEFAULT_PORTS.map(function(p){return{portName:p,powerStatus:"normal",powerDetails:"Працює в штатному режимі",incidentsSummary:"Інформація щодо АП та НС за добу не надходила",hasIncident:false,operationalMode:"Штатний режим"};});}),manualPorts=_manualPorts[0],setManualPorts=_manualPorts[1];
+    var _manualIncs=React.useState([]),manualIncs=_manualIncs[0],setManualIncs=_manualIncs[1];
+    var _manualCustom=React.useState([]),manualCustom=_manualCustom[0],setManualCustom=_manualCustom[1];
+    var curCfg=getSbConfig();
+    var _sbUrl=React.useState(curCfg.url),sbUrl=_sbUrl[0],setSbUrl=_sbUrl[1];
+    var _sbKey=React.useState(curCfg.key),sbKey=_sbKey[0],setSbKey=_sbKey[1];
+
+    async function syncFromSupabase(){
+      var sb=getSupabaseClient(); if(!sb){setSyncStatus("Локальний режим");return;}
+      setSyncStatus("Синхронізація...");
+      try{
+        var entRes=await sb.from("enterprises").select("*").order("id",{ascending:true}); if(entRes.error)throw entRes.error;
+        var repRes=await sb.from("operational_reports").select("*, enterprise:enterprises(id,code,name,short_name,category), mprs_indicators(*), port_statuses(*), canal_statuses(*), security_incidents(*)").order("report_date",{ascending:false}).order("id",{ascending:false}); if(repRes.error)throw repRes.error;
+        var entMap={}, mappedEnts=(entRes.data||[]).map(function(e){entMap[e.id]=e;return{id:e.id,code:e.code,name:e.name,shortName:e.short_name,category:e.category,description:e.description,isActive:e.is_active,pass:e.access_passcode_hash||null,hasPasscode:Boolean(e.access_passcode_hash),formSchema:e.form_schema||null};});
+        var mappedReps=(repRes.data||[]).map(function(r){return mapReport(r,entMap);}), next={adminPass:ADMIN_PASS_HASH,enterprises:mappedEnts.length?mappedEnts:db.enterprises,reports:mappedReps};
+        saveDb(next); setDb(next);
+        if(mappedReps.length){if(!mappedReps.some(function(x){return x.id===selId;}))setSelId(mappedReps[0].id); setRepDate(normDateStr(mappedReps[0].reportDate));}
+        setSyncStatus("Supabase Online · "+mappedReps.length+" звітів");
+        if($("connBadge")) $("connBadge").textContent="Supabase Online · "+SUPABASE_SCHEMA;
+      }catch(ex){ setSyncStatus("Помилка Supabase: "+(ex.message||ex)); if($("connBadge"))$("connBadge").textContent="Помилка з'єднання з Supabase"; }
+    }
+
+    React.useEffect(function(){syncFromSupabase();},[]);
+    React.useEffect(function(){
+      var expBtn=$("exportZipBtn"),authBtn=$("authActionBtn"),roleTag=$("roleTag");
+      if(expBtn)expBtn.style.display=(sess&&sess.role==="admin")?"":"none";
+      if(authBtn)authBtn.style.display=sess?"":"none";
+      if(roleTag){if(!sess)roleTag.textContent="";else if(sess.role==="admin")roleTag.textContent="Адміністратор";else{var e=db.enterprises.find(function(x){return x.id===sess.enterpriseId;});roleTag.textContent=e?.shortName||"Підприємство";}}
+      if(sess&&sess.role==="enterprise"&&!editingRepId){
+        var e2=db.enterprises.find(function(x){return x.id===sess.enterpriseId;});
+        if(e2){var t=(e2.code==="MPRS"||e2.category==="sar")?"mprs_daily":((e2.code==="AMPU"||e2.category==="port_authority")?"ampu_bulletin":"custom_report");setManual(function(m){return Object.assign({},m,{type:t,enterpriseId:String(e2.id),dispatcher:e2.shortName});});if(t==="custom_report"){var sch=Array.isArray(e2.formSchema)&&e2.formSchema.length?e2.formSchema:[{label:"Оперативний показник 1",daily:0,total:0,note:""}];setManualCustom(sch.map(function(s){return{label:s.label,daily:0,total:0,note:""};}));}}
+      }
+    },[sess,db.enterprises]);
+
+    React.useEffect(function(){if(window.Motion&&window.Motion.animate){var el=$("tabPanel");if(el)window.Motion.animate(el,{opacity:[0.45,1],y:[8,0]},{duration:0.25});}},[tab,sess]);
+
+    var curEnt=sess?.role==="enterprise"?db.enterprises.find(function(e){return e.id===sess.enterpriseId;}):null;
+    function enterpriseProfile(ent){if(!ent)return "custom";if(ent.code==="MPRS"||ent.category==="sar")return "mprs";if(ent.code==="AMPU"||ent.category==="port_authority")return "ampu";return "custom";}
+    function reportProfile(r){var ent=(r.enterprise||db.enterprises.find(function(e){return String(e.id)===String(r.enterpriseId); }));var p=enterpriseProfile(ent);if(r.reportType==="mprs_daily")return "mprs";if(r.reportType==="ampu_bulletin")return "ampu";return p;}
+    var viewProfile=!sess?"guest":(sess.role==="admin"?(adminView==="all"?"admin":adminView):enterpriseProfile(curEnt));
+    var scopedReports=!sess?[]:(sess.role==="admin"?db.reports.filter(function(r){return adminView==="all"||reportProfile(r)===adminView;}):db.reports.filter(function(r){return r.enterpriseId===sess.enterpriseId;}));
+    var latestMprs=scopedReports.find(function(r){return r.reportType==="mprs_daily";}), bestMprs=scopedReports.find(function(r){return r.reportType==="mprs_daily"&&(r.mprsIndicators||[]).some(function(i){return i.indicatorCode==="war_zone_escort"&&i.ytdCount>0;});})||latestMprs;
+    var allAmpuList=scopedReports.filter(function(r){return r.reportType==="ampu_bulletin";}), latestAmpu=(mapAmpuId==="latest"?allAmpuList[0]:allAmpuList.find(function(r){return String(r.id)===String(mapAmpuId);}))||allAmpuList[0]||null;
+    var latestCustom=scopedReports.find(function(r){return r.reportType==="custom_report";}), allIncidents=scopedReports.filter(function(r){return r.reportType==="ampu_bulletin";}).reduce(function(acc,r){return acc.concat(r.securityIncidents||[]);},[]);
+
+    React.useEffect(function(){
+      var box=$("heroKpis"),ht=$("heroTitle"),hs=$("heroSub"); if(!box)return;
+      var val=function(rep,c){return(rep?.mprsIndicators||[]).find(function(i){return i.indicatorCode===c;})?.ytdCount||0;};
+      var normPorts=(latestAmpu?.portStatuses||[]).filter(function(p){return p.powerStatus==="normal"||p.powerStatus==="restored";}).length, openCanals=(latestAmpu?.canalStatuses||[]).filter(function(c){return c.isOpen;}).length, cards=[];
+      if(viewProfile==="mprs"){if(ht)ht.textContent="Оперативна панель КП «МПРС»";if(hs)hs.textContent="Моніторинг готовності ДМРКЦ, Берегового радіоцентру ГМЗЛБ (А1, А2), пошуково-рятувальних та авіаційних заходів.";cards=[{label:"Прохід суден (рік)",val:val(bestMprs,"war_zone_escort"),sub:"Зона воєн. дій",click:function(){setTab("overview");setMprsMetric("war_zone_escort");}},{label:"Врятовано осіб",val:val(bestMprs,"persons_rescued"),sub:"SAR операції",gold:true,click:function(){setTab("overview");setMprsMetric("persons_rescued");}},{label:"Safety (рік)",val:val(bestMprs,"safety_calls"),sub:"ГМЗЛБ А1–А2",click:function(){setTab("overview");setMprsMetric("safety_calls");}},{label:"Готовність / Звіти",val:(latestMprs?.unitsOnDuty||4)+"/"+(latestMprs?.unitsTotal||7)+" · "+scopedReports.length,sub:"Одиниць на чергуванні",raw:true,click:function(){setTab("reports");}}];}
+      else if(viewProfile==="ampu"){if(ht)ht.textContent="Оперативна панель ДП «АМПУ»";if(hs)hs.textContent="Контроль енергозабезпечення 9 морських портів, статусу судноплавних каналів та журналу безпекових інцидентів.";cards=[{label:"Порти штатно",val:normPorts+"/9",sub:"Без обмежень",raw:true,click:function(){setTab("overview");setPortStatusFilter("all");}},{label:"Відкриті канали",val:openCanals+"/5",sub:"Судноплавство",gold:true,raw:true,click:function(){setTab("overview");}},{label:"Інциденти / НС",val:allIncidents.length,sub:"Зафіксовано подій",click:function(){setTab("incidents");}},{label:"Бюлетенів АМПУ",val:scopedReports.length,sub:"У базі Supabase",click:function(){setTab("reports");}}];}
+      else if(viewProfile==="custom"){if(ht)ht.textContent="Оперативна панель · "+(curEnt?.shortName||"Підприємство");if(hs)hs.textContent=curEnt?.name||"Подання та аналітика оперативних звітів підприємства.";var cf=latestCustom?.rawPayload?.customFields||[];cards=[{label:"Усього звітів",val:scopedReports.length,sub:"У базі Supabase",click:function(){setTab("reports");}},{label:"Показників у формі",val:cf.length||(curEnt?.formSchema?.length||0),sub:"Активний шаблон",gold:true,click:function(){setTab("upload");}},{label:"Останній звіт",val:latestCustom?latestCustom.reportDate:"—",sub:latestCustom?.reportTime||"",raw:true,click:function(){setTab("reports");}},{label:"Затверджено",val:scopedReports.filter(function(x){return x.status==="approved";}).length,sub:"Перевірено адм.",click:function(){setTab("reports");}}];}
+      else{if(ht)ht.textContent="Оперативний облік звітів від ДП";if(hs)hs.textContent="Консолідований моніторинг морських підприємств, каналів, енергозабезпечення портів та готовності ДМРКЦ / ГМЗЛБ.";cards=[{label:"Прохід суден (рік)",val:val(bestMprs,"war_zone_escort"),sub:"КП «МПРС»",click:function(){setTab("overview");setAdminChartMode("select");setAdminMetric("war_zone_escort");}},{label:"Врятовано / Safety",val:val(bestMprs,"persons_rescued")+" / "+val(bestMprs,"safety_calls"),sub:"SAR та ГМЗЛБ",gold:true,raw:true,click:function(){setTab("overview");setAdminChartMode("select");setAdminMetric("safety_calls");}},{label:"Порти / Канали",val:normPorts+"/9 · "+openCanals+"/5",sub:"ДП «АМПУ»",raw:true,click:function(){setTab("overview");setAdminChartMode("select");setAdminMetric("ports_canals");}},{label:"Звітів / Інцидентів",val:scopedReports.length+" · "+allIncidents.length,sub:"Усі підприємства",raw:true,click:function(){setTab("reports");}}];}
+      box.innerHTML="";
+      cards.forEach(function(c,idx){var btn=document.createElement("button");btn.type="button";btn.className="kpi-card p-3.5";btn.onclick=c.click;btn.innerHTML='<div class="text-[10px] uppercase tracking-wider text-sky-200">'+c.label+'</div><div id="kpiNum_'+idx+'" class="text-xl sm:text-2xl font-extrabold tabular-nums mt-1 '+(c.gold?"text-[#f3d06b]":"")+'">'+(c.raw?c.val:"0")+'</div><div class="text-[10px] text-sky-300 mt-0.5">'+c.sub+'</div>';box.appendChild(btn);if(!c.raw&&window.anime){var el=btn.querySelector("#kpiNum_"+idx),o={v:0};anime({targets:o,v:Number(c.val)||0,round:1,duration:600,easing:"easeOutCubic",update:function(){if(el)el.textContent=o.v.toLocaleString("uk-UA");}});}else if(!c.raw){btn.querySelector("#kpiNum_"+idx).textContent=Number(c.val||0).toLocaleString("uk-UA");}});
+    },[viewProfile,scopedReports.length,bestMprs?.id,latestAmpu?.id,latestCustom?.id,allIncidents.length]);
+
+    $("authActionBtn").onclick=function(){sessionStorage.removeItem(SESS_KEY);setSess(null);setTab("overview");setEditingRepId(null);};
+
+    async function persistReportToSupabase(rep,isUpdate){
+      var targetEnt=db.enterprises.find(function(e){return String(e.id)===String(rep.enterpriseId);});
+      if(!targetEnt) throw new Error("Не знайдено підприємство для звіту.");
+      var targetProfile=enterpriseProfile(targetEnt);
+      if((rep.reportType==="mprs_daily"&&targetProfile!=="mprs")||(rep.reportType==="ampu_bulletin"&&targetProfile!=="ampu")) throw new Error("Невідповідність типу звіту та підприємства. МПРС може подавати лише добовий звіт МПРС, АМПУ — лише бюлетень АМПУ.");
+      if(rep.reportType==="mprs_daily"&&((rep.portStatuses||[]).length||(rep.canalStatuses||[]).length||(rep.securityIncidents||[]).length)) throw new Error("Звіт МПРС не може містити портові статуси або інциденти АМПУ.");
+      if(rep.reportType==="ampu_bulletin"&&(rep.mprsIndicators||[]).length) throw new Error("Бюлетень АМПУ не може містити показники МПРС.");
+      var sb=getSupabaseClient(); if(!sb)return{savedToSb:false,report:rep};
+      var payload={enterprise_id:rep.enterpriseId,report_type:rep.reportType,report_date:rep.reportDate,report_time:rep.reportTime,period_start:rep.periodStart||null,period_end:rep.periodEnd||null,title:rep.title,dispatcher_name:rep.dispatcherName||null,source_filename:rep.sourceFilename||null,status:rep.status,units_on_duty:rep.unitsOnDuty??null,units_total:rep.unitsTotal??null,summary_notes:rep.summaryNotes||null,raw_payload:rep.rawPayload||null};
+      var rid=rep.id;
+      if(!isUpdate){
+        var localDup=db.reports.find(function(x){
+          return x.enterpriseId===rep.enterpriseId && ((x.reportType===rep.reportType && normDateStr(x.reportDate)===normDateStr(rep.reportDate) && x.reportTime===rep.reportTime) || (rep.sourceFilename && x.sourceFilename===rep.sourceFilename));
+        });
+        if(localDup) throw new Error("Дублікат: звіт за "+rep.reportDate+" "+rep.reportTime+" вже існує (ID #"+localDup.id+"). Для правок натисніть «✏️ Коригувати».");
+        var dupQ=await sb.from("operational_reports").select("id").eq("enterprise_id",rep.enterpriseId).eq("report_type",rep.reportType).eq("report_date",rep.reportDate).eq("report_time",rep.reportTime).limit(1);
+        if(dupQ.error) throw dupQ.error;
+        if(dupQ.data&&dupQ.data.length) throw new Error("Дублікат у Supabase: звіт за "+rep.reportDate+" "+rep.reportTime+" вже є (ID #"+dupQ.data[0].id+").");
+        if(rep.sourceFilename){
+          var fQ=await sb.from("operational_reports").select("id").eq("enterprise_id",rep.enterpriseId).eq("source_filename",rep.sourceFilename).limit(1);
+          if(fQ.data&&fQ.data.length) throw new Error("Файл «"+rep.sourceFilename+"» вже завантажено раніше (ID #"+fQ.data[0].id+").");
+        }
+      }
+      if(isUpdate){
+        payload.updated_at=new Date().toISOString();
+        var upd=await sb.from("operational_reports").update(payload).eq("id",rid).select().single(); if(upd.error)throw upd.error;
+        await sb.from("mprs_indicators").delete().eq("report_id",rid); await sb.from("port_statuses").delete().eq("report_id",rid); await sb.from("canal_statuses").delete().eq("report_id",rid); await sb.from("security_incidents").delete().eq("report_id",rid);
+      } else {
+        var insRep=await sb.from("operational_reports").insert(payload).select().single(); if(insRep.error)throw insRep.error; rid=insRep.data.id;
+      }
+      if(rep.mprsIndicators?.length){var r1=await sb.from("mprs_indicators").insert(rep.mprsIndicators.map(function(i){return{report_id:rid,indicator_order:i.indicatorOrder,indicator_code:i.indicatorCode,indicator_name:i.indicatorName,daily_count:i.dailyCount,ytd_count:i.ytdCount,has_appendix:Boolean(i.hasAppendix)};}));if(r1.error)throw r1.error;}
+      if(rep.portStatuses?.length){var r2=await sb.from("port_statuses").insert(rep.portStatuses.map(function(p){return{report_id:rid,port_name:p.portName,power_status:p.powerStatus,power_details:p.powerDetails,incidents_summary:p.incidentsSummary,has_incident:Boolean(p.hasIncident),operational_mode:p.operationalMode};}));if(r2.error)throw r2.error;}
+      if(rep.canalStatuses?.length){var r3=await sb.from("canal_statuses").insert(rep.canalStatuses.map(function(c){return{report_id:rid,canal_name:c.canalName,is_open:Boolean(c.isOpen),status_text:c.statusText,reason:c.reason};}));if(r3.error)throw r3.error;}
+      if(rep.securityIncidents?.length){var r4=await sb.from("security_incidents").insert(rep.securityIncidents.map(function(x){return{report_id:rid,enterprise_id:rep.enterpriseId,port_or_area:x.portOrArea,incident_time:x.incidentTime,category:x.category,severity:x.severity,description:x.description,resolution:x.resolution,casualties:x.casualties||0};}));if(r4.error)throw r4.error;}
+      return{savedToSb:true,report:Object.assign({},rep,{id:rid})};
+    }
+
+    if(!sess){
+      return h("div",{id:"tabPanel",className:"max-w-md mx-auto card overflow-hidden my-6"},
+        h("div",{className:"bg-[#0c2340] text-white px-6 py-4 border-b-2 border-[#c59b27] flex justify-between items-center"},h("h2",{className:"text-base font-bold"},"Вхід у Ops-Reporting"),h("span",{className:"text-[11px] font-mono text-[#f3d06b]"},"⚓ v3.7")),
+        h("div",{className:"p-6 space-y-4"},
+          h("div",{className:"text-[11px] font-mono text-slate-500"},syncStatus),
+          h("div",{className:"grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-lg text-xs font-semibold"},
+            h("button",{type:"button",onClick:function(){setMode("enterprise");setErr("");},className:"py-2 rounded "+(mode==="enterprise"?"bg-white shadow":"")},"Підприємство"),
+            h("button",{type:"button",onClick:function(){setMode("admin");setErr("");},className:"py-2 rounded "+(mode==="admin"?"bg-white shadow":"")},"Адміністратор")
+          ),
+          mode==="enterprise"&&h("select",{value:entCode,onChange:function(e){setEntCode(e.target.value);},className:"w-full px-3 py-2 border rounded-lg text-sm"},db.enterprises.map(function(e){return h("option",{key:e.code,value:e.code},e.shortName+" ("+e.code+")");})),
+          h("input",{type:"password",value:pass,onChange:function(e){setPass(e.target.value);},onKeyDown:function(e){if(e.key==="Enter")$("loginSubmitBtn")?.click();},placeholder:"Введіть пароль",className:"w-full px-3 py-2 border rounded-lg text-sm"}),
+          err&&h("div",{className:"text-xs text-rose-600 font-semibold"},err),
+          h("button",{id:"loginSubmitBtn",type:"button",onClick:function(){
+            setErr("");
+            if(mode==="admin"){if(hashStr(pass.trim())!==ADMIN_PASS_HASH){setErr("Невірний пароль адміністратора");return;}var s2={role:"admin",enterpriseId:null};sessionStorage.setItem(SESS_KEY,JSON.stringify(s2));setSess(s2);setPass("");return;}
+            var ent=db.enterprises.find(function(e){return e.code===entCode;});if(!ent||!ent.pass){setErr("Пароль підприємства ще не призначено адміністратором.");return;}if(hashStr(pass.trim())!==ent.pass){setErr("Невірний пароль підприємства.");return;}var s3={role:"enterprise",enterpriseId:ent.id};sessionStorage.setItem(SESS_KEY,JSON.stringify(s3));setSess(s3);setPass("");
+          },className:"w-full py-2.5 rounded-lg bg-[#0c2340] text-white text-sm font-bold hover:bg-[#12355b]"},"Увійти в систему")
+        )
+      );
+    }
+
+    var filteredReports=scopedReports.filter(function(r){if(entFilter!=="all"&&String(r.enterpriseId)!==String(entFilter))return false;if(typeFilter!=="all"&&r.reportType!==typeFilter)return false;if(!search.trim())return true;var q=search.toLowerCase();return(r.title||"").toLowerCase().indexOf(q)>=0||(r.reportDate||"").indexOf(q)>=0||(r.sourceFilename||"").toLowerCase().indexOf(q)>=0||(r.summaryNotes||"").toLowerCase().indexOf(q)>=0;});
+    var selectedReport=filteredReports.find(function(r){return r.id===selId;})||filteredReports[0]||null;
+    var filteredIncidents=allIncidents.filter(function(inc){return incFilter==="all"||inc.severity===incFilter;});
+    var mprsReportsChron=scopedReports.filter(function(r){return r.reportType==="mprs_daily";}).slice().reverse();
+    var ampuReportsChron=allAmpuList.slice().reverse();
+    function buildMprsSeries(code){return mprsReportsChron.map(function(r){var ind=(r.mprsIndicators||[]).find(function(i){return i.indicatorCode===code;});return{name:normDateStr(r.reportDate).slice(5)+" "+r.reportTime,ytd:ind?.ytdCount||0,daily:ind?.dailyCount||0};});}
+    var ampuSeries=ampuReportsChron.map(function(r){return{name:normDateStr(r.reportDate).slice(5)+" "+r.reportTime,portsNorm:(r.portStatuses||[]).filter(function(p){return p.powerStatus==="normal"||p.powerStatus==="restored";}).length,canalsOpen:(r.canalStatuses||[]).filter(function(c){return c.isOpen;}).length};});
+    var portPieData=(function(){if(!latestAmpu?.portStatuses)return[];var n=0,res=0,rst=0;latestAmpu.portStatuses.forEach(function(p){if(p.powerStatus==="normal")n++;else if(p.powerStatus==="restored")res++;else rst++;});return[{name:"Штатно",key:"normal",value:n,fill:"#16a34a"},{name:"Відновлено",key:"restored",value:res,fill:"#0284c7"},{name:"Обмеження",key:"restricted",value:rst,fill:"#d97706"}].filter(function(x){return x.value>0;});})();
+    var mprsPalette=["#0c2340","#0284c7","#16a34a","#c59b27","#7c3aed","#dc2626","#0d9488","#ea580c","#2563eb","#db2777"];
+    var mprsDistData=(bestMprs?.mprsIndicators||[]).filter(function(i){return i.ytdCount>0;}).map(function(i,idx){return{name:MPRS_SHORT[i.indicatorCode]||i.indicatorCode,code:i.indicatorCode,value:i.ytdCount,fill:mprsPalette[idx%mprsPalette.length]};});
+
+    var handleFiles=async function(files){
+      if(!files||!files.length)return;
+      var ok=0, errs=[];
+      for(var fIdx=0;fIdx<files.length;fIdx++){
+        var file=files[fIdx];
+        try{
+          setPdfMsg("Обробка "+(fIdx+1)+"/"+files.length+": "+file.name+"...");
+          var text="";
+          if(/\.docx$/i.test(file.name) || /\.doc$/i.test(file.name)){
+            var abWord = await file.arrayBuffer();
+            var u8 = new Uint8Array(abWord);
+            // PK header → сучасний .docx (навіть якщо розширення .doc)
+            var isZip = u8.length > 4 && u8[0]===0x50 && u8[1]===0x4B;
+            // OLE/CFB magic → справжній бінарний Word 97–2003
+            var isOle = u8.length > 8 && u8[0]===0xD0 && u8[1]===0xCF && u8[2]===0x11 && u8[3]===0xE0;
+
+            if(isOle && !isZip){
+              // --- Професійний парсинг legacy .doc через @file-viewer/doc ---
+              setPdfMsg("Розпізнаю старий Word (.doc): "+file.name+"...");
+              try{
+                var msdocMod = await import("https://cdn.jsdelivr.net/npm/@file-viewer/doc@3.4.0/+esm");
+                var parseMsDoc = msdocMod.parseMsDoc || (msdocMod.default && msdocMod.default.parseMsDoc);
+                if(typeof parseMsDoc !== "function") throw new Error("parseMsDoc недоступний");
+                var parsedDoc = parseMsDoc(abWord);
+                var extractTextFromBlocks = function(blocks){
+                  var out = [];
+                  (blocks||[]).forEach(function(b){
+                    if(!b) return;
+                    if(b.type === "paragraph" && b.text) out.push(String(b.text).trim());
+                    else if(b.type === "table" && b.rows){
+                      b.rows.forEach(function(row){
+                        (row.cells||[]).forEach(function(cell){
+                          var cellTexts = [];
+                          (cell.paragraphs||[]).forEach(function(p){ if(p && p.text) cellTexts.push(String(p.text).trim()); });
+                          if(cell.blocks) cellTexts = cellTexts.concat(extractTextFromBlocks(cell.blocks).split(/\n+/).filter(Boolean));
+                          if(cellTexts.length) out.push(cellTexts.join(" "));
+                        });
+                      });
+                    }
+                  });
+                  return out.filter(Boolean).join("\n");
+                };
+                text = extractTextFromBlocks(parsedDoc && parsedDoc.blocks);
+                if(!text || text.replace(/\s+/g,"").length < 20){
+                  // fallback: HTML → plain text
+                  if(typeof msdocMod.parseMsDocToHtml === "function"){
+                    var htmlRes = await msdocMod.parseMsDocToHtml(abWord);
+                    var tmp = document.createElement("div");
+                    tmp.innerHTML = (htmlRes && htmlRes.html) || "";
+                    text = (tmp.innerText || tmp.textContent || "").replace(/\s+/g," ").trim();
+                  }
+                }
+                if(!text || text.replace(/\s+/g,"").length < 10){
+                  throw new Error("Не вдалося витягти текст із .doc");
+                }
+                setPdfMsg("Текст із .doc успішно витягнуто: "+file.name);
+              }catch(docEx){
+                console.warn("Legacy .doc parse failed:", docEx);
+                throw new Error("Не вдалося прочитати старий .doc («"+file.name+"»). "+(docEx && docEx.message ? docEx.message+" " : "")+"Збережіть файл як .docx у Word/LibreOffice і завантажте знову.");
+              }
+            } else {
+              // Сучасний .docx (або перейменований)
+              if(!window.JSZip) throw new Error("JSZip недоступний");
+              var zipDoc = await JSZip.loadAsync(abWord);
+              var docXmlFile = zipDoc.file("word/document.xml");
+              if(!docXmlFile) throw new Error("Файл word/document.xml не знайдено (можливо, пошкоджений або не Word-документ)");
+              var xmlDoc = new DOMParser().parseFromString(await docXmlFile.async("string"), "application/xml");
+              var paras = xmlDoc.getElementsByTagName("w:p"), parts = [];
+              for(var pIdx=0; pIdx<paras.length; pIdx++){
+                var ts = paras[pIdx].getElementsByTagName("w:t"), line = "";
+                for(var k=0; k<ts.length; k++) line += ts[k].textContent;
+                if(line.trim()) parts.push(line.trim());
+              }
+              text = parts.join(" ");
+            }
+          } else {
+            if(!window.pdfjsLib)throw new Error("PDF.js недоступний офлайн");
+            var ab = await file.arrayBuffer();
+            var pdf = await pdfjsLib.getDocument({data:new Uint8Array(ab)}).promise;
+            // 1) Спочатку звичайне витягування текстового шару
+            for(var i=1;i<=pdf.numPages;i++){
+              var p = await pdf.getPage(i), tc = await p.getTextContent();
+              text += tc.items.map(function(it){return it.str;}).join(" ") + "\n";
+            }
+            // 2) Fallback на Tesseract, якщо тексту майже немає (сканований PDF)
+            var letters = (text.match(/[А-Яа-яІіЇїЄєҐґA-Za-z]/g)||[]).length;
+            var needsOcr = letters < 80 || !/канал|порт|відкрит|закрит|станом|мпрс|ампу|сулін|бистре/i.test(text);
+            if(needsOcr && window.Tesseract){
+              setPdfMsg("Мало тексту — запускаю OCR (Tesseract) для "+file.name+"...");
+              try {
+                var ocrParts = [];
+                var maxPages = Math.min(pdf.numPages, 6); // обмежуємо для швидкості
+                var worker = await Tesseract.createWorker("ukr");
+                try{
+                  for(var pi=1; pi<=maxPages; pi++){
+                    setPdfMsg("OCR стор. "+pi+"/"+maxPages+" — "+file.name);
+                    var page = await pdf.getPage(pi);
+                    var viewport = page.getViewport({scale: 2.0}); // 2x для кращої якості
+                    var canvas = document.createElement("canvas");
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    var ctx = canvas.getContext("2d");
+                    await page.render({canvasContext: ctx, viewport: viewport}).promise;
+                    var result = await worker.recognize(canvas);
+                    if(result && result.data && result.data.text) ocrParts.push(result.data.text);
+                    canvas.width = canvas.height = 0;
+                  }
+                } finally {
+                  await worker.terminate();
+                }
+                var ocrText = ocrParts.join("\n");
+                if((ocrText.match(/[А-Яа-яІіЇїЄєҐґ]/g)||[]).length > letters){
+                  text = ocrText;
+                  setPdfMsg("OCR завершено для "+file.name+" (використано сканований шар)");
+                }
+              } catch(ocrEx) {
+                console.warn("Tesseract OCR failed, using PDF.js text layer:", ocrEx);
+                setPdfMsg("OCR не вдався, використовую текстовий шар PDF: "+file.name);
+              }
+            }
+          }
+          var parsed=parsePdfText(text,file.name), ent=sess.role==="admin"?db.enterprises.find(function(e){return parsed.reportType==="mprs_daily"?e.code==="MPRS":(parsed.reportType==="ampu_bulletin"?e.code==="AMPU":false);}):db.enterprises.find(function(e){return String(e.id)===String(sess.enterpriseId);});
+          if(!ent) throw new Error("Не вдалося однозначно визначити підприємство для типу звіту "+parsed.reportType+". Перевірте довідник підприємств.");
+          var entId=ent.id;
+          var newRep=Object.assign({id:Date.now()+fIdx,enterpriseId:entId,status:sess.role==="admin"?"approved":"submitted",enterprise:{id:ent.id,code:ent.code,name:ent.name,shortName:ent.shortName,category:ent.category}},parsed);
+          var res=await persistReportToSupabase(newRep,false);
+          db.reports.unshift(res.report); ok++;
+        }catch(ex){errs.push(file.name+": "+(ex.message||ex));}
+      }
+      var next=Object.assign({},db,{reports:db.reports.slice()}); saveDb(next); setDb(next);
+      if(next.reports[0])setSelId(next.reports[0].id);
+      setPdfMsg("Готово: оброблено "+ok+" файл(ів)."+(errs.length?" Помилки: "+errs.join("; "):" Збережено в Supabase!"));
+    };
+
+    function switchManualType(newType){
+      var ent=manual.enterpriseId?db.enterprises.find(function(e){return String(e.id)===String(manual.enterpriseId);}):null;
+      var disp=newType==="mprs_daily"?"ДМРКЦ КП «МПРС»":(newType==="ampu_bulletin"?"Диспетчер ДП «АМПУ»":(ent?.shortName||"Відповідальний"));
+      setManual(function(m){return Object.assign({},m,{type:newType,dispatcher:disp,title:""});});
+      if(newType==="custom_report"){var sch=Array.isArray(ent?.formSchema)&&ent.formSchema.length?ent.formSchema:[{label:"Показник 1",daily:0,total:0,note:""}];setManualCustom(sch.map(function(s){return{label:s.label,daily:0,total:0,note:""};}));}
+    }
+
+    function startEditReport(rep){
+      if(!rep)return; setEditingRepId(rep.id);
+      setManual({type:rep.reportType,enterpriseId:String(rep.enterpriseId),date:normDateStr(rep.reportDate)||new Date().toISOString().slice(0,10),time:rep.reportTime||"08:00",periodStart:rep.periodStart||"",periodEnd:rep.periodEnd||"",dispatcher:rep.dispatcherName||"",title:rep.title||"",notes:rep.summaryNotes||"",unitsOnDuty:rep.unitsOnDuty??4,unitsTotal:rep.unitsTotal??7});
+      if(rep.reportType==="mprs_daily"){setManualInds(rep.mprsIndicators?.length?rep.mprsIndicators.map(function(i){return Object.assign({},i);}):MPRS_DEFS.map(function(d){return{indicatorOrder:d[0],indicatorCode:d[1],indicatorName:d[2],dailyCount:0,ytdCount:0,hasAppendix:d[3]};}));setManualApp(rep.rawPayload?.appendix||{eventType:"",source:"",actions:"",result:""});}
+      else if(rep.reportType==="ampu_bulletin"){setManualCanals(rep.canalStatuses?.length?rep.canalStatuses.map(function(c){return Object.assign({},c);}):DEFAULT_CANALS.map(function(c){return{canalName:c,isOpen:false,statusText:"Закрито для руху суден",reason:""};}));setManualPorts(rep.portStatuses?.length?rep.portStatuses.map(function(p){return Object.assign({},p);}):DEFAULT_PORTS.map(function(p){return{portName:p,powerStatus:"normal",powerDetails:"Працює в штатному режимі",incidentsSummary:"Інформація щодо АП та НС за добу не надходила",hasIncident:false,operationalMode:"Штатний режим"};}));setManualIncs((rep.securityIncidents||[]).map(function(x){return Object.assign({},x);}));}
+      else{setManualCustom((rep.rawPayload?.customFields||[]).map(function(x){return Object.assign({},x);}));}
+      setTab("upload");
+    }
+
+    var prefillManual=function(){
+      if(manual.type==="mprs_daily"&&bestMprs){setManual(function(m){return Object.assign({},m,{unitsOnDuty:bestMprs.unitsOnDuty||4,unitsTotal:bestMprs.unitsTotal||7,dispatcher:bestMprs.dispatcherName||"ДМРКЦ КП «МПРС»",title:""});});if(bestMprs.mprsIndicators?.length)setManualInds(bestMprs.mprsIndicators.map(function(i){return Object.assign({},i,{dailyCount:0});}));}
+      else if(manual.type==="ampu_bulletin"&&latestAmpu){setManual(function(m){return Object.assign({},m,{dispatcher:latestAmpu.dispatcherName||"Диспетчер ДП «АМПУ»",title:""});});if(latestAmpu.canalStatuses?.length)setManualCanals(latestAmpu.canalStatuses.map(function(c){return Object.assign({},c);}));if(latestAmpu.portStatuses?.length)setManualPorts(latestAmpu.portStatuses.map(function(p){return Object.assign({},p,{hasIncident:false,incidentsSummary:"Інформація щодо АП та НС за добу не надходила"});}));}
+    };
+
+    var R=window.Recharts, portMap={}; (latestAmpu?.portStatuses||[]).forEach(function(p){portMap[p.portName]=p;});
+    var activePortObj=portMap[selPort]||(latestAmpu?.portStatuses||[])[0]||null;
+    var canalOpen=function(part){var c=(latestAmpu?.canalStatuses||[]).find(function(x){return x.canalName.indexOf(part)>=0;});return c?c.isOpen:false;};
+    var findCanal=function(part){return(latestAmpu?.canalStatuses||[]).find(function(x){return x.canalName.indexOf(part)>=0;})||null;};
+    var cSulina=findCanal("Суліна"), cBystre=findCanal("Бистре"), cCorr=findCanal("коридор"), cBdlk=findCanal("Бузько");
+    var visiblePorts=(latestAmpu?.portStatuses||[]).filter(function(p){return portStatusFilter==="all"||p.powerStatus===portStatusFilter;});
+    var trendButtons=[["line","Line"],["bar","Bar"],["area","Area"],["scatter","Scatter"]], distButtons=[["donut","Donut"],["pie","Pie"],["bar","Bar"],["radar","Radar"],["radial","Radial"],["treemap","Treemap"]];
+    var navTabs=[["overview","📊 Огляд та аналітика"],["calendar","📅 Календар звітів"],["reports","📑 Реєстр звітів ("+scopedReports.length+")"],["upload",editingRepId?"✏️ Коригування звіту":"📥 Подати звіт (PDF / DOCX / Вручну)"]].concat(viewProfile!=="mprs"&&viewProfile!=="custom"?[["incidents","⚠ Інциденти та порти ("+allIncidents.length+")"]]:[]).concat(sess.role==="admin"?[["admin","🛡 Адміністрування"]]:[]);
+
+    var topologyWidget=latestAmpu&&h("div",{className:"card p-5"},
+      h("div",{className:"flex flex-wrap items-center justify-between gap-2 mb-3"},
+        h("div",null,h("h3",{className:"text-base font-bold text-[#0c2340]"},"Морська карта коридорів та портової інфраструктури"),h("p",{className:"text-xs text-slate-500"},"Автоматично оновлюється зі звітів ДП «АМПУ» · Натисніть на порт або судноплавний шлях")),
+        h("div",{className:"flex flex-wrap items-center gap-2"},
+          allAmpuList.length>1&&h("select",{value:mapAmpuId,onChange:function(e){setMapAmpuId(e.target.value);},className:"px-2.5 py-1.5 border rounded-lg text-xs font-semibold"},h("option",{value:"latest"},"Останній ("+allAmpuList[0].reportDate+" "+allAmpuList[0].reportTime+")"),allAmpuList.map(function(a){return h("option",{key:a.id,value:String(a.id)},normDateStr(a.reportDate)+" "+a.reportTime);})),
+          h("div",{className:"inline-flex gap-0.5 bg-slate-100 p-1 rounded-lg text-[11px] font-semibold"},
+            window.L&&h("button",{onClick:function(){setMapMode("gis");},className:"px-2.5 py-1 rounded "+(mapMode==="gis"?"bg-white shadow text-[#0c2340]":"text-slate-600")},"🗺 GIS-карта"),
+            h("button",{onClick:function(){setMapMode("svg");},className:"px-2.5 py-1 rounded "+(mapMode==="svg"?"bg-white shadow text-[#0c2340]":"text-slate-600")},"📐 Схема")
+          ),
+          h("button",{onClick:function(){setSelId(latestAmpu.id);setTab("reports");},className:"px-3 py-1.5 rounded-lg border text-xs font-bold hover:border-[#c59b27]"},"Відкрити бюлетень →")
+        )
+      ),
+      h("div",{className:"grid lg:grid-cols-12 gap-5 items-stretch"},
+        h("div",{className:"lg:col-span-8 rounded-xl border overflow-hidden bg-slate-50/70 p-2.5 flex flex-col justify-between gap-2.5"},
+          (mapMode==="gis"&&window.L)
+            ? h(LeafletMaritimeMap,{ampu:latestAmpu,selPort:selPort,selCanal:selCanal,onSelectPort:function(n){setSelCanal(null);setSelPort(n);},onSelectCanal:function(c){setSelCanal(c);}})
+            : h("svg",{viewBox:"0 0 920 360",className:"w-full h-auto max-h-[345px] rounded-lg"},
+                h("defs",null,h("linearGradient",{id:"seaGrad",x1:"0",y1:"0",x2:"0",y2:"1"},h("stop",{offset:"0%",stopColor:"#e0f2fe"}),h("stop",{offset:"100%",stopColor:"#bae6fd"})),h("linearGradient",{id:"landGrad",x1:"0",y1:"0",x2:"0",y2:"1"},h("stop",{offset:"0%",stopColor:"#e2e8f0"}),h("stop",{offset:"100%",stopColor:"#f1f5f9"}))),
+                h("rect",{x:0,y:0,width:920,height:360,fill:"url(#seaGrad)"}),
+                h("path",{d:"M 235 280 Q 420 225 610 175 T 920 225",fill:"none",stroke:"#7dd3fc",strokeWidth:1.2,strokeDasharray:"4 4"}),
+                h("path",{d:"M 0 0 L 920 0 L 920 205 L 820 178 L 758 148 L 642 140 L 664 131 L 725 130 L 722 108 L 690 92 L 686 48 L 672 48 L 672 106 L 618 124 L 566 104 L 542 108 L 484 120 L 424 146 L 352 174 L 338 156 L 324 174 L 265 200 L 222 222 L 150 245 L 65 228 L 0 215 Z",fill:"url(#landGrad)",stroke:"#94a3b8",strokeWidth:1.5}),
+                h("path",{d:"M 0 242 L 72 243 L 144 258 L 208 246 L 238 278 L 222 332 L 208 360 L 0 360 Z",fill:"url(#landGrad)",stroke:"#94a3b8",strokeWidth:1.5}),
+                h("path",{d:"M 12 230 L 72 235 L 142 250 L 218 228",fill:"none",stroke:"#38bdf8",strokeWidth:3.5,strokeLinecap:"round"}),
+                h("text",{x:560,y:318,fontSize:13,fill:"#0369a1",fillOpacity:0.45,fontWeight:800,letterSpacing:"6px"},"ЧОРНЕ МОРЕ"),
+                h("circle",{cx:300,cy:292,r:3.2,fill:"#64748b",stroke:"#fff",strokeWidth:1}),h("text",{x:308,y:296,fontSize:9,fill:"#475569",fontWeight:600},"о. Зміїний"),
+                h("g",{onClick:function(){if(cSulina)setSelCanal(cSulina);},style:{cursor:"pointer"}},h("path",{d:"M 142 250 Q 195 278 258 326",fill:"none",stroke:canalOpen("Суліна")?"#16a34a":"#d97706",strokeWidth:selCanal===cSulina?4.5:2.6,strokeDasharray:"6 4"}),h("text",{x:218,y:342,fontSize:10,fontWeight:700,fill:canalOpen("Суліна")?"#15803d":"#b45309",textAnchor:"middle"},"Суліна ("+(canalOpen("Суліна")?"Відкр.":"Закр.")+")")),
+                h("g",{onClick:function(){if(cBystre)setSelCanal(cBystre);},style:{cursor:"pointer"}},h("path",{d:"M 218 228 Q 258 240 294 260",fill:"none",stroke:canalOpen("Бистре")?"#16a34a":"#dc2626",strokeWidth:selCanal===cBystre?4.5:2.8,strokeDasharray:"5 3"}),h("text",{x:294,y:252,fontSize:10,fontWeight:700,fill:canalOpen("Бистре")?"#15803d":"#b91c1c",textAnchor:"start"},"Бистре ("+(canalOpen("Бистре")?"Відкр.":"Закр.")+")")),
+                h("g",{onClick:function(){if(cCorr)setSelCanal(cCorr);},style:{cursor:"pointer"}},h("path",{d:"M 422 146 L 462 192 M 478 120 L 462 192 M 556 108 L 462 192 M 462 192 Q 395 268 292 346",fill:"none",stroke:canalOpen("коридор")?"#0284c7":"#dc2626",strokeWidth:selCanal===cCorr?5:3,strokeDasharray:"7 4"}),h("text",{x:442,y:284,fontSize:10.5,fontWeight:800,fill:canalOpen("коридор")?"#0369a1":"#b91c1c",textAnchor:"middle"},"Український морський коридор ↙")),
+                h("g",{onClick:function(){if(cBdlk)setSelCanal(cBdlk);},style:{cursor:"pointer"}},h("path",{d:"M 692 66 L 698 102 L 622 135 L 598 194",fill:"none",stroke:canalOpen("Бузько")?"#16a34a":"#dc2626",strokeWidth:selCanal===cBdlk?4.5:2.6,strokeDasharray:"5 4"}),h("text",{x:602,y:210,fontSize:10,fontWeight:700,fill:canalOpen("Бузько")?"#15803d":"#b91c1c",textAnchor:"middle"},"БДЛК / ХМК")),
+                PORT_NODES.map(function(node){var st=portMap[node.name],col=st?.hasIncident?"#dc2626":(st?.powerStatus==="restricted"?"#d97706":(st?.powerStatus==="restored"?"#0284c7":"#16a34a")),isSel=!selCanal&&selPort===node.name;return h("g",{key:node.name,onClick:function(){setSelCanal(null);setSelPort(node.name);},style:{cursor:"pointer"}},st?.hasIncident&&h("circle",{cx:node.x,cy:node.y,r:10,fill:"none",stroke:"#dc2626",strokeWidth:2,className:"pulse-ring"}),isSel&&h("circle",{cx:node.x,cy:node.y,r:12,fill:"none",stroke:"#0284c7",strokeWidth:2.5}),h("circle",{cx:node.x,cy:node.y,r:6.5,fill:col,stroke:"#0f172a",strokeWidth:1.8}),h("text",{x:node.lx,y:node.ly,fontSize:10.5,fontWeight:isSel?800:700,fill:isSel?"#0284c7":"#0f172a",stroke:"#fff",strokeWidth:2.5,paintOrder:"stroke",textAnchor:node.ta},node.label));})
+              ),
+          h("div",{className:"flex flex-wrap gap-2 pt-1.5 border-t text-[11px]"},(latestAmpu.canalStatuses||[]).map(function(c,i){var activeC=selCanal&&selCanal.canalName===c.canalName;return h("button",{key:i,onClick:function(){setSelCanal(c);},className:"px-2.5 py-1 rounded-full font-semibold transition border "+(activeC?"ring-2 ring-[#0284c7] ":"")+(c.isOpen?"bg-emerald-100 text-emerald-800 border-emerald-300":"bg-rose-100 text-rose-800 border-rose-300")},(c.isOpen?"● ":"✕ ")+c.canalName);}))
+        ),
+        h("div",{className:"lg:col-span-4 rounded-xl border bg-slate-50/70 p-4 flex flex-col justify-between space-y-3"},
+          selCanal?h("div",{className:"space-y-3"},
+            h("div",{className:"flex items-start justify-between gap-2 pb-2 border-b"},h("div",{className:"font-bold text-sm text-[#0c2340]"},selCanal.canalName),h("span",{className:"px-2 py-0.5 rounded text-[11px] font-bold "+(selCanal.isOpen?"bg-emerald-100 text-emerald-700":"bg-rose-100 text-rose-700")},selCanal.statusText)),
+            h("div",null,h("div",{className:"text-[11px] font-semibold uppercase text-slate-500 mb-1"},"Підстава / деталі"),h("p",{className:"text-xs text-slate-700 leading-relaxed"},selCanal.reason||"Оперативний статус каналу")),
+            h("button",{onClick:function(){setSelCanal(null);},className:"text-xs font-bold text-[#0284c7] hover:underline"},"← Повернутись до порту")
+          ):(activePortObj&&h("div",{className:"space-y-3"},
+            h("div",{className:"flex items-start justify-between gap-2 pb-2 border-b"},h("div",{className:"font-bold text-sm text-[#0c2340]"},activePortObj.portName),h("span",{className:"px-2 py-0.5 rounded text-[11px] font-bold "+(activePortObj.hasIncident?"bg-rose-100 text-rose-700":activePortObj.powerStatus==="restricted"?"bg-amber-100 text-amber-700":"bg-emerald-100 text-emerald-700")},activePortObj.operationalMode)),
+            h("div",null,h("div",{className:"text-[11px] font-semibold uppercase text-slate-500 mb-1"},"Енергозабезпечення"),h("p",{className:"text-xs text-slate-700 leading-relaxed"},activePortObj.powerDetails)),
+            h("div",null,h("div",{className:"text-[11px] font-semibold uppercase text-slate-500 mb-1"},"Події та НС за добу"),h("p",{className:"text-xs text-slate-600 leading-relaxed"},activePortObj.incidentsSummary))
+          )),
+          h("div",{className:"pt-2 border-t text-[11px] text-slate-500 flex flex-wrap gap-2.5"},h("span",null,"🟢 Штатно"),h("span",null,"🔵 Відновлено"),h("span",null,"🟡 Обмеж."),h("span",null,"🔴 НС"))
+        )
+      )
+    );
+
+    var portsGridWidget=latestAmpu&&h("div",{className:"card p-5 space-y-3"},
+      h("div",{className:"flex flex-wrap justify-between items-center gap-2"},
+        h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Матриця морських портів ("+visiblePorts.length+"/9)"),
+        h("div",{className:"flex gap-1 text-[11px]"},[["all","Усі"],["normal","Штатно"],["restored","Відновлено"],["restricted","Обмеження"]].map(function(f){return h("button",{key:f[0],onClick:function(){setPortStatusFilter(f[0]);},className:"px-2.5 py-1 rounded-lg border font-semibold "+(portStatusFilter===f[0]?"bg-[#0c2340] text-white":"bg-slate-50")},f[1]);}))
+      ),
+      h("div",{className:"grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3"},visiblePorts.map(function(p,i){var isSel=!selCanal&&selPort===p.portName;return h("button",{key:i,onClick:function(){setSelCanal(null);setSelPort(p.portName);},className:"text-left p-3 rounded-xl border card-click "+(isSel?"ring-2 ring-[#0284c7] bg-sky-50/40":"bg-slate-50/50")},h("div",{className:"flex items-center justify-between gap-1 text-xs font-bold text-[#0c2340]"},h("span",{className:"truncate"},p.portName.replace("Морський порт ","")),h("span",null,p.hasIncident?"🔴":p.powerStatus==="restricted"?"🟡":p.powerStatus==="restored"?"🔵":"🟢")),h("div",{className:"text-[11px] text-slate-500 mt-1 truncate"},p.operationalMode));}))
+    );
+
+    function mprsScalePairCard(code,title){
+      var sData=buildMprsSeries(code),last=sData[sData.length-1];
+      return h("div",{key:code,className:"card p-4 space-y-3"},
+        h("div",{className:"flex justify-between items-center gap-2"},h("h4",{className:"text-xs font-bold text-[#0c2340] uppercase tracking-wide"},title),last&&h("span",{className:"text-[11px] font-mono px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-bold"},"Рік: "+last.ytd+" · Доба: "+last.daily)),
+        h("div",{className:"grid sm:grid-cols-2 gap-4"},
+          h("div",{className:"p-3 rounded-xl bg-slate-50/70 border"},h("div",{className:"text-[11px] font-semibold text-[#0f3d6e] mb-1"},"З початку року (накопичення)"),renderSingleChart(R,trendType,sData,"ytd","З поч. року","#0284c7",true,195)),
+          h("div",{className:"p-3 rounded-xl bg-slate-50/70 border"},h("div",{className:"text-[11px] font-semibold text-emerald-700 mb-1"},"За минулу добу (подієва шкала)"),renderSingleChart(R,trendType==="area"?"bar":trendType,sData,"daily","За добу","#16a34a",false,195))
+        )
+      );
+    }
+
+    var lastA=ampuSeries[ampuSeries.length-1];
+    var ampuScalePairCard=h("div",{className:"card p-4 space-y-3"},
+      h("div",{className:"flex justify-between items-center gap-2"},h("h4",{className:"text-xs font-bold text-[#0c2340] uppercase tracking-wide"},"ДП «АМПУ»: Порти (0–9) та Канали (0–5)"),lastA&&h("span",{className:"text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold"},"Останній: "+lastA.portsNorm+"/9 портів · "+lastA.canalsOpen+"/5 каналів")),
+      h("div",{className:"grid sm:grid-cols-2 gap-4"},
+        h("div",{className:"p-3 rounded-xl bg-slate-50/70 border"},h("div",{className:"text-[11px] font-semibold text-[#0f3d6e] mb-1"},"Порти штатно / відновлено (з 9)"),renderSingleChart(R,trendType==="area"?"bar":trendType,ampuSeries,"portsNorm","Порти штатно","#0284c7",false,195,9,[0,3,6,9])),
+        h("div",{className:"p-3 rounded-xl bg-slate-50/70 border"},h("div",{className:"text-[11px] font-semibold text-emerald-700 mb-1"},"Відкриті канали (з 5)"),renderSingleChart(R,trendType==="area"?"bar":trendType,ampuSeries,"canalsOpen","Відкриті канали","#16a34a",false,195,5,[0,1,2,3,4,5]))
+      )
+    );
+
+    var repApp=selectedReport?.rawPayload?.appendix||null, repCustomFields=selectedReport?.rawPayload?.customFields||[];
+
+    return h("div",{id:"tabPanel",className:"space-y-6"},
+      h("div",{className:"flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3"},
+        h("div",{className:"flex flex-wrap gap-2"},navTabs.map(function(t){return h("button",{key:t[0],onClick:function(){setTab(t[0]);},className:"px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition "+(tab===t[0]?"bg-[#0c2340] text-white shadow-sm":"card hover:border-[#c59b27]")},t[1]);})),
+        h("div",{className:"flex items-center gap-2 text-[11px] font-mono text-slate-500"},h("span",{className:"inline-block w-2 h-2 rounded-full "+(syncStatus.indexOf("Online")>=0?"bg-emerald-500":"bg-amber-500")}),h("span",null,syncStatus),h("button",{type:"button",onClick:syncFromSupabase,className:"px-2.5 py-1 rounded-lg border bg-white text-slate-700 font-semibold hover:bg-slate-50"},"↻ Оновити"))
+      ),
+
+      tab==="overview"&&h("div",{className:"space-y-6"},
+        sess.role==="admin"&&h("div",{className:"card p-3 flex flex-wrap items-center gap-2"},h("span",{className:"text-xs font-bold text-slate-600 mr-2"},"Профіль даних:"),[["mprs","КП «МПРС»"],["ampu","ДП «АМПУ»"],["all","Усі підприємства"]].map(function(v){return h("button",{key:v[0],type:"button",onClick:function(){setAdminView(v[0]);try{sessionStorage.setItem("ops_admin_view",v[0]);}catch(e){}},className:"px-3 py-1.5 rounded-lg text-xs font-bold "+(adminView===v[0]?"bg-[#0c2340] text-white":"bg-slate-100 text-slate-700 hover:bg-slate-200")},v[1]);})),
+        viewProfile==="admin"&&h("div",{className:"grid sm:grid-cols-2 lg:grid-cols-4 gap-4"},db.enterprises.map(function(ent){var cnt=db.reports.filter(function(r){return r.enterpriseId===ent.id;}).length,last=db.reports.find(function(r){return r.enterpriseId===ent.id;});return h("button",{key:ent.id,onClick:function(){setEntFilter(String(ent.id));setTab("reports");},className:"card card-click p-4 text-left space-y-1.5"},h("div",{className:"flex items-center justify-between"},h("span",{className:"text-sm font-extrabold text-[#0c2340]"},ent.shortName),h("span",{className:"px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-100 text-sky-800"},cnt+" звітів")),h("div",{className:"text-[11px] text-slate-500 truncate"},ent.name),h("div",{className:"text-[11px] font-mono text-slate-600 pt-1 border-t"},last?("Останній: "+last.reportDate+" "+last.reportTime):"Звітів ще немає"));})),
+        viewProfile==="custom"&&h("div",{className:"card p-5 space-y-3"},h("div",{className:"flex justify-between items-center"},h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Останній звіт підприємства ("+(latestCustom?.reportDate||"—")+")"),h("button",{onClick:function(){setTab("upload");},className:"px-3 py-1.5 rounded-lg bg-[#0c2340] text-white text-xs font-bold"},"+ Подати новий звіт")),latestCustom&&latestCustom.rawPayload?.customFields?.length?h("table",{className:"w-full text-left text-xs border"},h("thead",null,h("tr",{className:"bg-[#0c2340] text-white"},h("th",{className:"p-2"},"Показник"),h("th",{className:"p-2 text-right"},"За добу"),h("th",{className:"p-2 text-right"},"Накопичувально"),h("th",{className:"p-2"},"Примітка"))),h("tbody",{className:"divide-y"},latestCustom.rawPayload.customFields.map(function(f,i){return h("tr",{key:i},h("td",{className:"p-2 font-semibold"},f.label),h("td",{className:"p-2 text-right font-mono"},f.daily),h("td",{className:"p-2 text-right font-mono font-bold"},f.total),h("td",{className:"p-2 text-slate-600"},f.note));}))):h("div",{className:"text-xs text-slate-500 py-6 text-center"},"Поки немає поданих звітів.")),
+        (viewProfile==="ampu"||viewProfile==="admin")&&topologyWidget,
+        viewProfile!=="custom"&&h("div",{className:"card p-4 flex flex-wrap items-center justify-between gap-3"},
+          h("div",{className:"flex flex-wrap items-center gap-2"},
+            h("span",{className:"text-xs font-bold text-[#0c2340]"},"Аналітичні графіки (роздільні шкали):"),
+            viewProfile==="admin"&&h("div",{className:"inline-flex gap-1 bg-slate-100 p-1 rounded-lg text-xs"},h("button",{onClick:function(){setAdminChartMode("all");},className:"px-3 py-1 rounded-md "+(adminChartMode==="all"?"bg-[#0c2340] text-white font-bold":"text-slate-600")},"Усі разом (по підприємствах)"),h("button",{onClick:function(){setAdminChartMode("select");},className:"px-3 py-1 rounded-md "+(adminChartMode==="select"?"bg-[#0c2340] text-white font-bold":"text-slate-600")},"Вибір зі списку")),
+            (viewProfile==="mprs"||(viewProfile==="admin"&&adminChartMode==="select"))&&h("select",{value:viewProfile==="mprs"?mprsMetric:adminMetric,onChange:function(e){viewProfile==="mprs"?setMprsMetric(e.target.value):setAdminMetric(e.target.value);},className:"px-3 py-1.5 border rounded-lg text-xs font-semibold"},Object.keys(MPRS_SHORT).map(function(k){return h("option",{key:k,value:k},"МПРС: "+MPRS_SHORT[k]);}),viewProfile==="admin"&&h("option",{value:"ports_canals"},"АМПУ: Порти і Канали"))
+          ),
+          h("div",{className:"inline-flex gap-0.5 bg-slate-100 p-1 rounded-lg text-[11px]"},trendButtons.map(function(tb){return h("button",{key:tb[0],onClick:function(){setTrendType(tb[0]);},className:"px-2.5 py-1 rounded "+(trendType===tb[0]?"bg-white font-bold shadow-sm text-[#0c2340]":"text-slate-600")},tb[1]);}))
+        ),
+        viewProfile==="admin"&&adminChartMode==="all"&&h("div",{className:"space-y-6"},
+          h("div",{className:"grid lg:grid-cols-2 gap-6"},mprsScalePairCard("safety_calls","КП «МПРС» · Виклики категорії «Safety»"),mprsScalePairCard("war_zone_escort","КП «МПРС» · Прохід суден зоною воєнних дій"),mprsScalePairCard("aviation_sar","КП «МПРС» · Забезпечення польотів авіації"),mprsScalePairCard("persons_rescued","КП «МПРС» · Врятовано / надано допомогу осіб")),
+          h("div",{className:"grid lg:grid-cols-12 gap-6"},
+            h("div",{className:"lg:col-span-7"},ampuScalePairCard),
+            h("div",{className:"lg:col-span-5 card p-5 flex flex-col justify-between space-y-3"},
+              h("div",{className:"flex flex-wrap items-center justify-between gap-2"},h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Структура енергостану портів"),h("div",{className:"inline-flex gap-0.5 bg-slate-100 p-1 rounded-lg text-[11px]"},distButtons.map(function(dbtn){return h("button",{key:dbtn[0],onClick:function(){setDistType(dbtn[0]);},className:"px-2 py-1 rounded "+(distType===dbtn[0]?"bg-white font-bold shadow-sm text-[#0c2340]":"text-slate-600")},dbtn[1]);}))),
+              renderDistChart(R,distType,portPieData,function(d){if(d?.key)setPortStatusFilter(portStatusFilter===d.key?"all":d.key);}),
+              h("div",{className:"flex flex-wrap gap-2 text-[11px] pt-2 border-t"},portPieData.map(function(d,i){return h("button",{key:i,onClick:function(){setPortStatusFilter(portStatusFilter===d.key?"all":d.key);},className:"inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border bg-slate-50"},h("span",{style:{width:8,height:8,background:d.fill,display:"inline-block",borderRadius:2}}),d.name+": ",h("b",null,d.value));}))
+            )
+          )
+        ),
+        viewProfile!=="custom"&&(viewProfile!=="admin"||adminChartMode==="select")&&h("div",{className:"grid lg:grid-cols-12 gap-6"},
+          h("div",{className:"lg:col-span-8"},(viewProfile==="ampu"||(viewProfile==="admin"&&adminMetric==="ports_canals"))?ampuScalePairCard:mprsScalePairCard(viewProfile==="mprs"?mprsMetric:adminMetric,"КП «МПРС» · "+(MPRS_SHORT[viewProfile==="mprs"?mprsMetric:adminMetric]||""))),
+          h("div",{className:"lg:col-span-4 card p-5 flex flex-col justify-between space-y-3"},
+            h("div",{className:"flex flex-wrap items-center justify-between gap-2"},h("h3",{className:"text-sm font-bold text-[#0c2340]"},viewProfile==="mprs"?"Структура заходів КП «МПРС»":"Структура енергостану портів"),h("div",{className:"inline-flex gap-0.5 bg-slate-100 p-1 rounded-lg text-[11px]"},distButtons.map(function(dbtn){var curT=viewProfile==="mprs"?mprsDistType:distType;return h("button",{key:dbtn[0],onClick:function(){viewProfile==="mprs"?setMprsDistType(dbtn[0]):setDistType(dbtn[0]);},className:"px-2 py-1 rounded "+(curT===dbtn[0]?"bg-white font-bold shadow-sm text-[#0c2340]":"text-slate-600")},dbtn[1]);}))),
+            viewProfile==="mprs"?renderDistChart(R,mprsDistType,mprsDistData,function(d){if(d?.code)setMprsMetric(d.code);}):renderDistChart(R,distType,portPieData,function(d){if(d?.key)setPortStatusFilter(portStatusFilter===d.key?"all":d.key);}),
+            h("div",{className:"flex flex-wrap gap-2 text-[11px] pt-2 border-t"},(viewProfile==="mprs"?mprsDistData:portPieData).map(function(d,i){return h("button",{key:i,onClick:function(){if(viewProfile==="mprs"&&d.code)setMprsMetric(d.code);if(viewProfile!=="mprs"&&d.key)setPortStatusFilter(portStatusFilter===d.key?"all":d.key);},className:"inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border bg-slate-50 hover:border-[#c59b27]"},h("span",{style:{width:8,height:8,background:d.fill,display:"inline-block",borderRadius:2}}),d.name+": ",h("b",null,d.value.toLocaleString("uk-UA")));}))
+          )
+        ),
+        (viewProfile==="ampu"||viewProfile==="admin")&&portsGridWidget,
+        (viewProfile==="mprs"||viewProfile==="admin")&&bestMprs&&h("div",{className:"grid lg:grid-cols-12 gap-6"},
+          h("div",{className:(viewProfile==="mprs"?"lg:col-span-8":"lg:col-span-7")+" card p-5"},
+            h("div",{className:"flex justify-between items-center mb-3"},h("div",null,h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Показники КП «МПРС» ("+bestMprs.reportDate+")"),h("p",{className:"text-xs text-slate-500"},"Клікніть на рядок для перегляду динаміки показника")),h("button",{onClick:function(){setSelId(bestMprs.id);setTab("reports");},className:"text-xs font-bold text-[#0284c7] hover:underline"},"Усі звіти →")),
+            h("div",{className:"overflow-x-auto"},h("table",{className:"w-full text-left text-xs border-collapse"},h("thead",null,h("tr",{className:"border-b text-slate-500"},h("th",{className:"py-2"},"Напрямок діяльності"),h("th",{className:"py-2 text-right"},"За добу"),h("th",{className:"py-2 text-right"},"З поч. року"))),h("tbody",{className:"divide-y"},(bestMprs.mprsIndicators||[]).map(function(ind){var activeRow=(viewProfile==="mprs"?mprsMetric:adminMetric)===ind.indicatorCode;return h("tr",{key:ind.indicatorOrder,onClick:function(){if(viewProfile==="mprs")setMprsMetric(ind.indicatorCode);else{setAdminChartMode("select");setAdminMetric(ind.indicatorCode);}},className:"cursor-pointer transition "+(activeRow?"bg-sky-50 font-semibold":"hover:bg-slate-50")},h("td",{className:"py-2.5 pr-3"},(activeRow?"▶ ":"")+ind.indicatorName),h("td",{className:"py-2.5 px-2 text-right font-mono font-bold"},ind.dailyCount),h("td",{className:"py-2.5 pl-2 text-right font-mono"},ind.ytdCount.toLocaleString("uk-UA")));}))))
+          ),
+          viewProfile==="mprs"?h("div",{className:"lg:col-span-4 card p-5 flex flex-col justify-between space-y-4"},h("div",null,h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Стан чергування ДМРКЦ / ГМЗЛБ"),h("p",{className:"text-xs text-slate-500 mt-1"},latestMprs?.summaryNotes||"ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово.")),h("div",{className:"space-y-2"},mprsReportsChron.slice(-5).reverse().map(function(r){return h("button",{key:r.id,onClick:function(){setSelId(r.id);setTab("reports");},className:"w-full text-left p-3 rounded-xl border bg-slate-50/70 card-click text-xs"},h("div",{className:"font-bold text-[#0c2340]"},r.title),h("div",{className:"text-slate-500 font-mono mt-0.5"},r.reportDate+" "+r.reportTime+" · "+(r.sourceFilename||"Ручний")));}))):h("div",{className:"lg:col-span-5 card p-5"},h("div",{className:"flex justify-between items-center mb-3"},h("div",null,h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Оперативні інциденти та обмеження"),h("p",{className:"text-xs text-slate-500"},"Останні події з бази Supabase")),h("button",{onClick:function(){setTab("incidents");},className:"text-xs font-bold text-[#0284c7] hover:underline"},"Журнал →")),h("div",{className:"space-y-3"},allIncidents.slice(0,5).map(function(inc,i){return h("button",{key:i,onClick:function(){setTab("incidents");},className:"w-full text-left p-3 rounded-xl border bg-slate-50/60 card-click text-xs space-y-1"},h("div",{className:"flex justify-between items-center gap-2"},h("span",{className:"font-bold text-[#0c2340]"},inc.portOrArea),h("span",{className:"font-mono text-[11px] "+(inc.severity==="high"?"text-rose-600 font-bold":"text-amber-600")},inc.incidentTime)),h("p",{className:"text-slate-600 line-clamp-2"},inc.description));}),!allIncidents.length&&h("div",{className:"text-xs text-slate-500 py-8 text-center"},"Інцидентів не зафіксовано")))
+        )
+      ),
+
+      tab==="calendar"&&(function(){
+        var ym=calMonth.split("-"),cy=Number(ym[0]),cm=Number(ym[1]),pad2=function(n){return n<10?"0"+n:String(n);};
+        var mNames=["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"];
+        var firstDow=(new Date(cy,cm-1,1).getDay()+6)%7, daysInM=new Date(cy,cm,0).getDate(), cells=[];
+        for(var k=0;k<firstDow;k++)cells.push(null);
+        for(var d=1;d<=daysInM;d++)cells.push(d);
+        while(cells.length%7!==0)cells.push(null);
+        var shiftM=function(dl){var dt=new Date(cy,cm-1+dl,1);setCalMonth(dt.getFullYear()+"-"+pad2(dt.getMonth()+1));};
+        var calScoped=scopedReports.filter(function(r){return sess.role!=="admin"||calEnt==="all"||String(r.enterpriseId)===String(calEnt);});
+        var dayMap={}, mReps=[], mPending=0, mIncs=0;
+        calScoped.forEach(function(r){
+          var ds=normDateStr(r.reportDate);
+          if(ds.slice(0,7)===calMonth){
+            mReps.push(r);
+            if(r.status!=="approved")mPending++;
+            mIncs+=(r.securityIncidents||[]).length;
+          }
+          if(!dayMap[ds])dayMap[ds]=[];
+          dayMap[ds].push(r);
+        });
+        var fullDays=Object.keys(dayMap).filter(function(ds){
+          if(ds.slice(0,7)!==calMonth)return false;
+          var arr=dayMap[ds];
+          return arr.some(function(x){return x.reportType==="mprs_daily";})&&arr.some(function(x){return x.reportType==="ampu_bulletin";});
+        }).length;
+        var selReps=dayMap[calDay]||[], todayIso=new Date().toISOString().slice(0,10);
+
+        return h("div",{className:"space-y-5"},
+          h("div",{className:"card p-4 flex flex-wrap items-center justify-between gap-3"},
+            h("div",{className:"flex items-center gap-2"},
+              h("button",{onClick:function(){shiftM(-1);},className:"px-3 py-1.5 rounded-lg border text-xs font-bold hover:bg-slate-50"},"←"),
+              h("div",{className:"text-sm sm:text-base font-extrabold text-[#0c2340] min-w-[150px] text-center"},mNames[cm-1]+" "+cy),
+              h("button",{onClick:function(){shiftM(1);},className:"px-3 py-1.5 rounded-lg border text-xs font-bold hover:bg-slate-50"},"→"),
+              h("button",{onClick:function(){setCalMonth(todayIso.slice(0,7));setCalDay(todayIso);},className:"px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold hover:bg-slate-200"},"Сьогодні")
+            ),
+            h("div",{className:"flex flex-wrap items-center gap-2 text-xs"},
+              sess.role==="admin"&&h("select",{value:calEnt,onChange:function(e){setCalEnt(e.target.value);},className:"px-3 py-1.5 border rounded-lg font-semibold"},h("option",{value:"all"},"Усі підприємства"),db.enterprises.map(function(e){return h("option",{key:e.id,value:String(e.id)},e.shortName);})),
+              h("span",{className:"px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold"},"Звітів за місяць: "+mReps.length),
+              sess.role==="admin"&&h("span",{className:"px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 font-semibold"},"Повних діб: "+fullDays+"/"+daysInM),
+              mPending>0&&h("span",{className:"px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-semibold"},"Очікують: "+mPending),
+              sess.role==="admin"&&mIncs>0&&h("span",{className:"px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 font-semibold"},"Інцидентів: "+mIncs)
+            )
+          ),
+          h("div",{className:"grid lg:grid-cols-12 gap-6 items-start"},
+            h("div",{className:"lg:col-span-8 card p-4"},
+              h("div",{className:"grid grid-cols-7 gap-1.5 mb-2 text-center text-[11px] font-bold text-slate-500"},["Пн","Вт","Ср","Чт","Пт","Сб","Нд"].map(function(w,i){return h("div",{key:w,className:i>=5?"text-rose-500":""},w);})),
+              h("div",{className:"grid grid-cols-7 gap-1.5"},
+                cells.map(function(dayNum,idx){
+                  if(!dayNum)return h("div",{key:"e"+idx,className:"min-h-[82px] rounded-xl bg-slate-50/40"});
+                  var iso=calMonth+"-"+pad2(dayNum), reps=dayMap[iso]||[], isSel=calDay===iso, isToday=todayIso===iso;
+                  var dayIncs=reps.reduce(function(s,r){return s+(r.securityIncidents||[]).length;},0);
+                  var isWknd=(idx%7)>=5;
+                  return h("button",{key:iso,type:"button",onClick:function(){setCalDay(iso);},className:"min-h-[82px] p-1.5 rounded-xl border text-left flex flex-col justify-between transition "+(isSel?"ring-2 ring-[#0284c7] bg-sky-50/70 border-[#0284c7]":"hover:border-[#c59b27] "+(isWknd?"bg-slate-50/80":"bg-white"))},
+                    h("div",{className:"flex justify-between items-center w-full"},
+                      h("span",{className:"text-xs font-extrabold "+(isToday?"px-1.5 py-0.5 rounded bg-[#0c2340] text-white":(isWknd?"text-rose-600":"text-slate-700"))},dayNum),
+                      dayIncs>0&&h("span",{className:"text-[10px] font-bold px-1 rounded bg-rose-100 text-rose-700"},"⚠"+dayIncs)
+                    ),
+                    h("div",{className:"space-y-0.5 w-full mt-1"},
+                      reps.slice(0,3).map(function(r,ri){
+                        var lbl=r.enterprise?.code||(r.reportType==="mprs_daily"?"MPRS":"AMPU"), ok=r.status==="approved";
+                        return h("div",{key:ri,className:"text-[10px] px-1 py-0.5 rounded font-mono font-semibold truncate "+(ok?"bg-emerald-100 text-emerald-800":"bg-amber-100 text-amber-800")},(ok?"✓ ":"⏳ ")+lbl+" "+r.reportTime);
+                      }),
+                      reps.length>3&&h("div",{className:"text-[9px] text-slate-500 font-mono"},"+"+(reps.length-3)+" ще")
+                    )
+                  );
+                })
+              )
+            ),
+            h("div",{className:"lg:col-span-4 card p-5 space-y-4"},
+              h("div",{className:"flex flex-wrap justify-between items-center gap-2 pb-3 border-b"},
+                h("div",null,h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Звіти за "+calDay.split("-").reverse().join(".")),h("p",{className:"text-xs text-slate-500"},"Знайдено: "+selReps.length)),
+                h("div",{className:"flex gap-1.5"},
+                  sess.role==="admin"&&h("button",{onClick:function(){exportExecutiveWord(db,"date",calDay,repFrom,repTo,"all");},className:"px-2.5 py-1.5 rounded-lg bg-[#0284c7] text-white text-xs font-bold"},"📊 Довідка (.doc)"),
+                  h("button",{onClick:function(){setEditingRepId(null);setManual(function(m){return Object.assign({},m,{date:calDay});});setTab("upload");},className:"px-2.5 py-1.5 rounded-lg bg-[#0c2340] text-white text-xs font-bold"},"+ Подати")
+                )
+              ),
+              sess.role==="admin"&&h("div",{className:"space-y-1.5 p-3 rounded-xl bg-slate-50 border text-xs"},
+                h("div",{className:"text-[11px] font-bold uppercase text-slate-500 mb-1"},"Контроль подачі по підприємствах"),
+                db.enterprises.map(function(ent){
+                  var has=selReps.some(function(r){return r.enterpriseId===ent.id;});
+                  return h("div",{key:ent.id,className:"flex justify-between items-center"},h("span",{className:"font-semibold"},ent.shortName),h("span",{className:"font-mono font-bold "+(has?"text-emerald-700":"text-rose-600")},has?"✓ Подано":"✗ Немає"));
+                })
+              ),
+              selReps.length?h("div",{className:"space-y-2.5 max-h-[420px] overflow-y-auto"},
+                selReps.map(function(r){
+                  return h("div",{key:r.id,className:"p-3 rounded-xl border bg-slate-50/60 space-y-2 text-xs"},
+                    h("div",{className:"flex justify-between items-start gap-2"},
+                      h("div",{className:"font-bold text-[#0c2340]"},r.title),
+                      h("span",{className:"px-1.5 py-0.5 rounded font-mono text-[10px] font-bold "+(r.status==="approved"?"bg-emerald-100 text-emerald-700":"bg-amber-100 text-amber-700")},r.status)
+                    ),
+                    h("div",{className:"text-[11px] text-slate-500 font-mono"},(r.enterprise?.shortName||"")+" · "+r.reportTime+(r.sourceFilename?" · "+r.sourceFilename:"")),
+                    h("div",{className:"flex flex-wrap gap-1.5 pt-1"},
+                      h("button",{onClick:function(){setSelId(r.id);setTab("reports");},className:"px-2.5 py-1 rounded border bg-white font-semibold hover:border-[#0284c7]"},"👁 Відкрити"),
+                      h("button",{onClick:function(){exportReportToWord(r);},className:"px-2.5 py-1 rounded bg-[#0284c7] text-white font-semibold"},"📝 Word"),
+                      (sess.role==="admin"||r.status!=="approved")&&h("button",{onClick:function(){startEditReport(r);},className:"px-2.5 py-1 rounded bg-amber-500 text-white font-semibold"},"✏️"),
+                      sess.role==="admin"&&r.status!=="approved"&&h("button",{onClick:async function(){
+                        var sb=getSupabaseClient();if(sb){var res=await sb.from("operational_reports").update({status:"approved"}).eq("id",r.id);if(res.error){alert(res.error.message);return;}}
+                        var next=Object.assign({},db,{reports:db.reports.map(function(x){return x.id===r.id?Object.assign({},x,{status:"approved"}):x;})});saveDb(next);setDb(next);
+                      },className:"px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold"},"✓ Затвердити")
+                    )
+                  );
+                })
+              ):h("div",{className:"text-xs text-slate-500 py-8 text-center"},"За обрану дату звітів немає. Натисніть «+ Подати», щоб внести звіт за "+calDay+".")
+            )
+          )
+        );
+      })(),
+             
+      tab==="reports"&&h("div",{className:"space-y-4"},
+        sess.role==="admin"&&h("div",{className:"card p-3 flex flex-wrap items-center gap-2"},h("span",{className:"text-xs font-bold text-slate-600 mr-2"},"Профіль даних:"),[["mprs","КП «МПРС»"],["ampu","ДП «АМПУ»"],["all","Усі підприємства"]].map(function(v){return h("button",{key:v[0],type:"button",onClick:function(){setAdminView(v[0]);try{sessionStorage.setItem("ops_admin_view",v[0]);}catch(e){}setEntFilter("all");setTypeFilter("all");setSelId(null);},className:"px-3 py-1.5 rounded-lg text-xs font-bold "+(adminView===v[0]?"bg-[#0c2340] text-white":"bg-slate-100 text-slate-700 hover:bg-slate-200")},v[1]);})),
+        h("div",{className:"card p-4 flex flex-wrap items-center justify-between gap-3"},
+          h("input",{type:"search",value:search,onChange:function(e){setSearch(e.target.value);},placeholder:"Пошук за назвою, датою, файлом...",className:"px-3 py-2 border rounded-lg text-xs flex-1 min-w-[220px]"}),
+          sess.role==="admin"&&h("select",{value:entFilter,onChange:function(e){setEntFilter(e.target.value);},className:"px-3 py-2 border rounded-lg text-xs"},h("option",{value:"all"},"Усі підприємства"),db.enterprises.map(function(e){return h("option",{key:e.id,value:String(e.id)},e.shortName);})),
+          h("select",{value:typeFilter,onChange:function(e){setTypeFilter(e.target.value);},className:"px-3 py-2 border rounded-lg text-xs"},h("option",{value:"all"},"Усі типи"),h("option",{value:"mprs_daily"},"КП «МПРС»"),h("option",{value:"ampu_bulletin"},"ДП «АМПУ»"),h("option",{value:"custom_report"},"Індивідуальні форми")),
+          h("div",{className:"inline-flex gap-1 bg-slate-100 p-1 rounded-lg text-xs font-semibold"},h("button",{onClick:function(){setViewMode("table");},className:"px-3 py-1.5 rounded "+(viewMode==="table"?"bg-white shadow":"")},"Список"),h("button",{onClick:function(){setViewMode("cards");},className:"px-3 py-1.5 rounded "+(viewMode==="cards"?"bg-white shadow":"")},"Картки"))
+        ),
+        viewMode==="cards"&&h("div",{className:"grid md:grid-cols-3 xl:grid-cols-4 gap-4"},filteredReports.map(function(r){return h("div",{key:r.id,onClick:function(){setSelId(r.id);setViewMode("table");setShowRaw(false);},className:"card card-click p-4 space-y-2 "+(selectedReport?.id===r.id?"ring-2 ring-[#c59b27]":"")},h("div",{className:"flex justify-between text-[11px] font-mono text-slate-500"},h("span",null,r.reportDate+" "+r.reportTime),h("span",{className:r.status==="approved"?"text-emerald-600 font-bold":"text-amber-600"},r.status)),h("div",{className:"text-sm font-bold text-[#0c2340]"},r.title),h("p",{className:"text-xs text-slate-600 line-clamp-3"},r.summaryNotes));})),
+        viewMode==="table"&&h("div",{className:"grid lg:grid-cols-12 gap-6 items-start"},
+          h("div",{className:"lg:col-span-4 card overflow-hidden"},h("div",{className:"bg-[#0c2340] text-white px-4 py-2.5 text-xs font-bold flex justify-between"},h("span",null,"Звіти ("+filteredReports.length+")"),h("span",{className:"text-[#f3d06b]"},"Supabase")),h("div",{className:"divide-y max-h-[760px] overflow-y-auto"},filteredReports.map(function(r){return h("button",{key:r.id,onClick:function(){setSelId(r.id);setShowRaw(false);},className:"w-full text-left p-3.5 text-xs hover:bg-slate-50 "+(selectedReport?.id===r.id?"bg-amber-50/70 border-l-4 border-[#c59b27]":"")},h("div",{className:"font-bold text-sm text-[#0c2340]"},r.title),h("div",{className:"text-slate-500 mt-1 font-mono flex justify-between"},h("span",null,r.reportDate+" "+r.reportTime+" · "+(r.enterprise?.shortName||"")),h("span",null,r.status)));}))),
+          selectedReport&&h("div",{className:"lg:col-span-8 card p-5 space-y-5"},
+            h("div",{className:"flex flex-wrap justify-between gap-2 pb-3 border-b"},
+              h("div",null,h("h3",{className:"text-base font-bold text-[#0c2340]"},selectedReport.title),h("div",{className:"text-xs text-slate-500 font-mono"},(selectedReport.sourceFilename||"Ручний ввід")+(selectedReport.dispatcherName?" · "+selectedReport.dispatcherName:""))),
+              h("div",{className:"flex flex-wrap gap-2"},
+                (sess.role==="admin"||selectedReport.status!=="approved")&&h("button",{onClick:function(){startEditReport(selectedReport);},className:"px-3 py-1.5 rounded bg-amber-500 text-white text-xs font-bold hover:brightness-105"},"✏️ Коригувати"),
+                h("button",{onClick:function(){exportReportToWord(selectedReport);},className:"px-3 py-1.5 rounded bg-[#0284c7] text-white text-xs font-bold hover:brightness-110"},"📝 Word (.doc)"),
+                h("button",{onClick:function(){window.print();},className:"px-3 py-1.5 rounded border text-xs font-bold"},"🖨 Друк"),
+                selectedReport.rawPayload?.fullText&&h("button",{onClick:function(){setShowRaw(!showRaw);},className:"px-3 py-1.5 rounded border text-xs font-bold"},showRaw?"Сховати текст":"📄 Повний текст"),
+                sess.role==="admin"&&selectedReport.status!=="approved"&&h("button",{onClick:async function(){var sb=getSupabaseClient();if(sb){var r=await sb.from("operational_reports").update({status:"approved"}).eq("id",selectedReport.id);if(r.error){alert(r.error.message);return;}}var next=Object.assign({},db,{reports:db.reports.map(function(x){return x.id===selectedReport.id?Object.assign({},x,{status:"approved"}):x;})});saveDb(next);setDb(next);},className:"px-3 py-1.5 rounded bg-emerald-600 text-white text-xs font-bold"},"Затвердити"),
+                (sess.role==="admin"||selectedReport.status!=="approved")&&h("button",{onClick:async function(){if(!confirm("Видалити звіт?"))return;var sb=getSupabaseClient();if(sb){var r=await sb.from("operational_reports").delete().eq("id",selectedReport.id);if(r.error){alert(r.error.message);return;}}var next=Object.assign({},db,{reports:db.reports.filter(function(x){return x.id!==selectedReport.id;})});saveDb(next);setDb(next);},className:"px-3 py-1.5 rounded border border-rose-300 text-rose-600 text-xs font-bold"},"Видалити")
+              )
+            ),
+            h("div",{className:"grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"},
+              h("div",{className:"p-2.5 rounded-lg bg-slate-50 border"},h("div",{className:"text-[10px] uppercase text-slate-500"},"Підприємство"),h("div",{className:"font-bold"},selectedReport.enterprise?.shortName||"—")),
+              h("div",{className:"p-2.5 rounded-lg bg-slate-50 border"},h("div",{className:"text-[10px] uppercase text-slate-500"},"Станом на / Період"),h("div",{className:"font-mono font-bold"},selectedReport.periodStart?(selectedReport.periodStart+" — "+selectedReport.periodEnd):(selectedReport.reportDate+" "+selectedReport.reportTime))),
+              h("div",{className:"p-2.5 rounded-lg bg-slate-50 border"},h("div",{className:"text-[10px] uppercase text-slate-500"},"Диспетчер / Підрозділ"),h("div",{className:"font-semibold"},selectedReport.dispatcherName||"—")),
+              h("div",{className:"p-2.5 rounded-lg bg-slate-50 border"},h("div",{className:"text-[10px] uppercase text-slate-500"},selectedReport.reportType==="mprs_daily"?"Готовність од.":"Статус"),h("div",{className:"font-mono font-bold"},selectedReport.reportType==="mprs_daily"?((selectedReport.unitsOnDuty||"—")+" / "+(selectedReport.unitsTotal||"—")):selectedReport.status))
+            ),
+            selectedReport.summaryNotes&&h("p",{className:"text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-lg border"},selectedReport.summaryNotes),
+            selectedReport.mprsIndicators?.length>0&&h("div",{className:"space-y-2"},h("div",{className:"text-xs font-bold text-[#0c2340]"},"Ключові напрямки діяльності КП «МПРС»"),h("table",{className:"w-full text-left text-xs border"},h("thead",null,h("tr",{className:"bg-[#0c2340] text-white"},h("th",{className:"p-2"},"Показник МПРС"),h("th",{className:"p-2 text-right"},"Доба"),h("th",{className:"p-2 text-right"},"Рік"))),h("tbody",{className:"divide-y"},selectedReport.mprsIndicators.map(function(ind){return h("tr",{key:ind.indicatorOrder},h("td",{className:"p-2"},ind.indicatorName+(ind.hasAppendix?" 📎":"")),h("td",{className:"p-2 text-right font-mono font-bold"},ind.dailyCount),h("td",{className:"p-2 text-right font-mono"},ind.ytdCount));})))),
+            repApp&&(repApp.eventType||repApp.actions||repApp.result)&&h("div",{className:"p-4 rounded-xl border border-amber-300 bg-amber-50/50 space-y-2 text-xs"},h("div",{className:"font-bold text-sm text-[#0c2340]"},"📎 ДОДАТОК ДО ЗВІТУ"),repApp.eventType&&h("div",null,h("b",null,"1. Характер події: "),repApp.eventType),repApp.source&&h("div",null,h("b",null,"2. Джерело: "),repApp.source),repApp.actions&&h("div",null,h("b",null,"3. Вжиті заходи: "),repApp.actions),repApp.result&&h("div",{className:"text-emerald-800 font-semibold"},h("b",null,"4. Результат операції: "),repApp.result)),
+            repCustomFields.length>0&&h("div",{className:"space-y-2"},h("div",{className:"text-xs font-bold text-[#0c2340]"},"Показники індивідуальної форми"),h("table",{className:"w-full text-left text-xs border"},h("thead",null,h("tr",{className:"bg-[#0c2340] text-white"},h("th",{className:"p-2"},"Показник"),h("th",{className:"p-2 text-right"},"За добу"),h("th",{className:"p-2 text-right"},"Накопичувально"),h("th",{className:"p-2"},"Примітка"))),h("tbody",{className:"divide-y"},repCustomFields.map(function(f,i){return h("tr",{key:i},h("td",{className:"p-2 font-semibold"},f.label),h("td",{className:"p-2 text-right font-mono"},f.daily),h("td",{className:"p-2 text-right font-mono font-bold"},f.total),h("td",{className:"p-2"},f.note));})))),
+            selectedReport.canalStatuses?.length>0&&h("div",{className:"space-y-2"},h("div",{className:"text-xs font-bold text-[#0c2340]"},"Стан судноплавних каналів"),h("table",{className:"w-full text-left text-xs border"},h("thead",null,h("tr",{className:"bg-[#0c2340] text-white"},h("th",{className:"p-2"},"Канал"),h("th",{className:"p-2"},"Статус"),h("th",{className:"p-2"},"Причина / Примітка"))),h("tbody",{className:"divide-y"},selectedReport.canalStatuses.map(function(c,i){return h("tr",{key:i},h("td",{className:"p-2 font-semibold"},c.canalName),h("td",{className:"p-2"},h("span",{className:"px-2 py-0.5 rounded font-bold "+(c.isOpen?"bg-emerald-100 text-emerald-700":"bg-rose-100 text-rose-700")},c.statusText)),h("td",{className:"p-2"},c.reason));})))),
+            selectedReport.portStatuses?.length>0&&h("div",{className:"space-y-2"},h("div",{className:"text-xs font-bold text-[#0c2340]"},"Енергозабезпечення та події по морських портах"),h("table",{className:"w-full text-left text-xs border"},h("thead",null,h("tr",{className:"bg-[#0c2340] text-white"},h("th",{className:"p-2"},"Порт"),h("th",{className:"p-2"},"Режим"),h("th",{className:"p-2"},"Енергостан"),h("th",{className:"p-2"},"АП та НС"))),h("tbody",{className:"divide-y"},selectedReport.portStatuses.map(function(p,i){return h("tr",{key:i},h("td",{className:"p-2 font-semibold"},p.portName),h("td",{className:"p-2"},p.operationalMode),h("td",{className:"p-2"},p.powerDetails),h("td",{className:"p-2"},p.incidentsSummary));})))),
+            selectedReport.securityIncidents?.length>0&&h("div",{className:"space-y-2"},h("div",{className:"text-xs font-bold text-[#0c2340]"},"Зафіксовані події та обмеження ("+selectedReport.securityIncidents.length+")"),selectedReport.securityIncidents.map(function(inc,i){return h("div",{key:i,className:"p-3 rounded-lg border bg-rose-50/40 text-xs space-y-1"},h("div",{className:"flex justify-between font-bold"},h("span",null,inc.portOrArea),h("span",{className:"font-mono"},inc.incidentTime+" · "+inc.severity)),h("div",null,inc.description),inc.resolution&&h("div",{className:"text-emerald-700 font-semibold"},inc.resolution));})),
+            showRaw&&selectedReport.rawPayload?.fullText&&h("div",{className:"p-3 rounded-lg border bg-slate-900 text-slate-100 text-[11px] font-mono leading-relaxed max-h-72 overflow-y-auto"},selectedReport.rawPayload.fullText)
+          )
+        )
+      ),
+
+      tab==="upload"&&h("div",{className:"grid lg:grid-cols-12 gap-6 items-start"},
+        !editingRepId&&h("div",{className:"lg:col-span-4 card p-6 space-y-4"},
+          h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Пакетне завантаження PDF / Word (.docx, .doc)"),
+          h("label",{onDragOver:function(e){e.preventDefault();},onDrop:function(e){e.preventDefault();handleFiles(e.dataTransfer.files);},className:"block border-2 border-dashed border-slate-300 hover:border-[#0c2340] rounded-xl p-8 text-center cursor-pointer bg-slate-50/70"},
+            h("div",{className:"text-2xl mb-2"},"📄"),
+            h("div",{className:"text-xs font-bold text-[#0c2340]"},"Перетягніть PDF або Word (.docx / .doc) сюди чи натисніть"),
+            h("div",{className:"text-[11px] text-slate-500 mt-1"},"Автоматичний парсинг МПРС (+ Додаток) та АМПУ із записом у Supabase"),
+            h("input",{type:"file",multiple:true,accept:".pdf,.docx,.doc,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document",onChange:function(e){handleFiles(e.target.files);},className:"hidden"})
+          ),
+          pdfMsg&&h("div",{className:"p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800"},pdfMsg)
+        ),
+        h("div",{className:(editingRepId?"lg:col-span-12":"lg:col-span-8")+" card p-6 space-y-5"},
+          h("div",{className:"flex flex-wrap justify-between items-center gap-2 border-b pb-3"},
+            h("div",null,h("h3",{className:"text-sm font-bold text-[#0c2340]"},editingRepId?("✏️ Коригування звіту #"+editingRepId):"Ручне заповнення звіту"),h("p",{className:"text-xs text-slate-500"},"Усі поля таблиць, каналів, портів, додатків та індивідуальних форм зберігаються у Supabase")),
+            h("div",{className:"flex gap-2"},editingRepId&&h("button",{type:"button",onClick:function(){setEditingRepId(null);setTab("reports");},className:"px-3 py-1.5 rounded-lg border border-rose-300 text-rose-600 text-xs font-bold"},"Скасувати"),!editingRepId&&h("button",{type:"button",onClick:prefillManual,className:"px-3 py-1.5 rounded-lg border text-xs font-bold hover:border-[#c59b27]"},"⚡ Заповнити за останнім звітом"))
+          ),
+          h("div",{className:"grid sm:grid-cols-3 gap-3 text-xs"},
+            h("select",{value:manual.type,disabled:Boolean(editingRepId),onChange:function(e){switchManualType(e.target.value);},className:"px-3 py-2 border rounded-lg font-semibold"},h("option",{value:"mprs_daily"},"Добовий звіт КП «МПРС»"),h("option",{value:"ampu_bulletin"},"Бюлетень ДП «АМПУ»"),h("option",{value:"custom_report"},"Індивідуальна форма підприємства")),
+            h("input",{type:"date",value:manual.date,onChange:function(e){setManual(Object.assign({},manual,{date:e.target.value}));},className:"px-3 py-2 border rounded-lg"}),
+            h("input",{type:"time",value:manual.time,onChange:function(e){setManual(Object.assign({},manual,{time:e.target.value}));},className:"px-3 py-2 border rounded-lg"})
+          ),
+          h("div",{className:"grid sm:grid-cols-3 gap-3 text-xs"},
+            sess.role==="admin"&&h("select",{value:manual.enterpriseId,onChange:function(e){var eid=e.target.value,ent=db.enterprises.find(function(x){return String(x.id)===String(eid);});setManual(Object.assign({},manual,{enterpriseId:eid,dispatcher:ent?ent.shortName:manual.dispatcher}));if(manual.type==="custom_report"&&ent){var sch=Array.isArray(ent.formSchema)&&ent.formSchema.length?ent.formSchema:[{label:"Показник 1",daily:0,total:0,note:""}];setManualCustom(sch.map(function(s){return{label:s.label,daily:0,total:0,note:""};}));}},className:"px-3 py-2 border rounded-lg"},h("option",{value:""},"Автовизначення підприємства"),db.enterprises.map(function(e){return h("option",{key:e.id,value:String(e.id)},e.shortName);})),
+            h("input",{type:"text",value:manual.dispatcher,onChange:function(e){setManual(Object.assign({},manual,{dispatcher:e.target.value}));},placeholder:"Диспетчер / відповідальний",className:"px-3 py-2 border rounded-lg"}),
+            manual.type==="ampu_bulletin"?h("div",{className:"flex gap-2"},h("input",{type:"text",value:manual.periodStart,onChange:function(e){setManual(Object.assign({},manual,{periodStart:e.target.value}));},placeholder:"Період з",className:"w-1/2 px-2 py-2 border rounded-lg"}),h("input",{type:"text",value:manual.periodEnd,onChange:function(e){setManual(Object.assign({},manual,{periodEnd:e.target.value}));},placeholder:"до",className:"w-1/2 px-2 py-2 border rounded-lg"})):(manual.type==="mprs_daily"?h("div",{className:"flex gap-2 items-center"},h("input",{type:"number",min:0,value:manual.unitsOnDuty,onChange:function(e){setManual(Object.assign({},manual,{unitsOnDuty:Number(e.target.value)}));},placeholder:"Черг.",className:"w-1/2 px-2 py-2 border rounded-lg"}),h("input",{type:"number",min:0,value:manual.unitsTotal,onChange:function(e){setManual(Object.assign({},manual,{unitsTotal:Number(e.target.value)}));},placeholder:"Всього",className:"w-1/2 px-2 py-2 border rounded-lg"})):h("div",{className:"text-slate-500 self-center font-mono"},"Шаблон підприємства"))
+          ),
+          h("input",{type:"text",value:manual.title,onChange:function(e){setManual(Object.assign({},manual,{title:e.target.value}));},placeholder:"Заголовок звіту (необов'язково — сформується автоматично)",className:"w-full px-3 py-2 border rounded-lg text-xs"}),
+          manual.type==="mprs_daily"&&h("div",{className:"space-y-4"},
+            h("div",{className:"overflow-x-auto border rounded-xl"},h("table",{className:"w-full text-left text-xs"},h("thead",null,h("tr",{className:"bg-slate-100 border-b"},h("th",{className:"p-2"},"Показник МПРС"),h("th",{className:"p-2 w-24 text-right"},"За добу"),h("th",{className:"p-2 w-28 text-right"},"З поч. року"))),h("tbody",{className:"divide-y"},manualInds.map(function(ind,idx){return h("tr",{key:ind.indicatorOrder},h("td",{className:"p-2"},ind.indicatorName),h("td",{className:"p-1.5 text-right"},h("input",{type:"number",min:0,value:ind.dailyCount,onChange:function(e){var val=Number(e.target.value)||0;setManualInds(manualInds.map(function(x,j){return j===idx?Object.assign({},x,{dailyCount:val}):x;}));},className:"w-20 px-2 py-1 border rounded text-right font-mono"})),h("td",{className:"p-1.5 text-right"},h("input",{type:"number",min:0,value:ind.ytdCount,onChange:function(e){var val=Number(e.target.value)||0;setManualInds(manualInds.map(function(x,j){return j===idx?Object.assign({},x,{ytdCount:val}):x;}));},className:"w-24 px-2 py-1 border rounded text-right font-mono"})));})))),
+            h("div",{className:"p-4 rounded-xl border bg-slate-50/70 space-y-2.5 text-xs"},h("div",{className:"font-bold text-[#0c2340]"},"ДОДАТОК ДО ЗВІТУ (за наявності події / операції)"),h("input",{placeholder:"1. Характер події",value:manualApp.eventType,onChange:function(e){setManualApp(Object.assign({},manualApp,{eventType:e.target.value}));},className:"w-full px-3 py-1.5 border rounded-lg"}),h("input",{placeholder:"2. Джерело первинного повідомлення та час отримання",value:manualApp.source,onChange:function(e){setManualApp(Object.assign({},manualApp,{source:e.target.value}));},className:"w-full px-3 py-1.5 border rounded-lg"}),h("textarea",{rows:2,placeholder:"3. Вжиті заходи (стислий звіт про хід операції)",value:manualApp.actions,onChange:function(e){setManualApp(Object.assign({},manualApp,{actions:e.target.value}));},className:"w-full px-3 py-1.5 border rounded-lg"}),h("input",{placeholder:"4. Результат операції",value:manualApp.result,onChange:function(e){setManualApp(Object.assign({},manualApp,{result:e.target.value}));},className:"w-full px-3 py-1.5 border rounded-lg"}))
+          ),
+          manual.type==="ampu_bulletin"&&h("div",{className:"space-y-4"},
+            h("div",{className:"space-y-2"},h("div",{className:"text-xs font-bold text-[#0c2340]"},"Судноплавні канали (5)"),h("div",{className:"space-y-2"},manualCanals.map(function(c,idx){return h("div",{key:idx,className:"grid sm:grid-cols-12 gap-2 items-center text-xs p-2 border rounded-lg bg-slate-50/50"},h("div",{className:"sm:col-span-4 font-semibold"},c.canalName),h("select",{value:c.isOpen?"open":"closed",onChange:function(e){var op=e.target.value==="open";setManualCanals(manualCanals.map(function(x,j){return j===idx?Object.assign({},x,{isOpen:op,statusText:op?"Відкрито":"Закрито для руху суден"}):x;}));},className:"sm:col-span-3 px-2 py-1 border rounded"},h("option",{value:"open"},"Відкрито"),h("option",{value:"closed"},"Закрито")),h("input",{placeholder:"Причина / деталі",value:c.reason,onChange:function(e){var v=e.target.value;setManualCanals(manualCanals.map(function(x,j){return j===idx?Object.assign({},x,{reason:v}):x;}));},className:"sm:col-span-5 px-2 py-1 border rounded"}));}))),
+            h("div",{className:"space-y-2"},h("div",{className:"text-xs font-bold text-[#0c2340]"},"Стан морських портів (9)"),h("div",{className:"space-y-2"},manualPorts.map(function(p,idx){return h("div",{key:idx,className:"grid sm:grid-cols-12 gap-2 items-center text-xs p-2 border rounded-lg bg-slate-50/50"},h("div",{className:"sm:col-span-3 font-semibold"},p.portName.replace("Морський порт ","")),h("select",{value:p.powerStatus,onChange:function(e){var ps=e.target.value;setManualPorts(manualPorts.map(function(x,j){return j===idx?Object.assign({},x,{powerStatus:ps,operationalMode:ps==="restricted"?"Обмеження живлення":"Штатний режим"}):x;}));},className:"sm:col-span-2 px-2 py-1 border rounded"},h("option",{value:"normal"},"Штатно"),h("option",{value:"restored"},"Відновлено"),h("option",{value:"restricted"},"Обмеження")),h("input",{placeholder:"Енергозабезпечення",value:p.powerDetails,onChange:function(e){var v=e.target.value;setManualPorts(manualPorts.map(function(x,j){return j===idx?Object.assign({},x,{powerDetails:v}):x;}));},className:"sm:col-span-4 px-2 py-1 border rounded"}),h("input",{placeholder:"Події / НС",value:p.incidentsSummary,onChange:function(e){var v=e.target.value;setManualPorts(manualPorts.map(function(x,j){return j===idx?Object.assign({},x,{incidentsSummary:v,hasIncident:v.trim()!==""&&!/не надходила/i.test(v)}):x;}));},className:"sm:col-span-3 px-2 py-1 border rounded"}));}))),
+            h("div",{className:"p-3 rounded-xl border bg-rose-50/30 space-y-2 text-xs"},h("div",{className:"flex justify-between items-center"},h("span",{className:"font-bold text-[#0c2340]"},"Безпекові інциденти / обмеження ("+manualIncs.length+")"),h("button",{type:"button",onClick:function(){setManualIncs(manualIncs.concat([{portOrArea:DEFAULT_PORTS[0],incidentTime:manual.date+" "+manual.time,category:"shelling_damage",severity:"medium",description:"",resolution:"",casualties:0}]));},className:"px-2.5 py-1 rounded bg-[#0c2340] text-white font-semibold"},"+ Додати інцидент")),manualIncs.map(function(inc,idx){return h("div",{key:idx,className:"grid sm:grid-cols-12 gap-2 p-2 border rounded bg-white"},h("select",{value:inc.portOrArea,onChange:function(e){var v=e.target.value;setManualIncs(manualIncs.map(function(x,j){return j===idx?Object.assign({},x,{portOrArea:v}):x;}));},className:"sm:col-span-4 px-2 py-1 border rounded"},DEFAULT_PORTS.map(function(pn){return h("option",{key:pn,value:pn},pn);})),h("select",{value:inc.severity,onChange:function(e){var v=e.target.value;setManualIncs(manualIncs.map(function(x,j){return j===idx?Object.assign({},x,{severity:v}):x;}));},className:"sm:col-span-3 px-2 py-1 border rounded"},h("option",{value:"high"},"Критичний (high)"),h("option",{value:"medium"},"Середній (medium)"),h("option",{value:"low"},"Низький (low)")),h("input",{placeholder:"Час події",value:inc.incidentTime,onChange:function(e){var v=e.target.value;setManualIncs(manualIncs.map(function(x,j){return j===idx?Object.assign({},x,{incidentTime:v}):x;}));},className:"sm:col-span-4 px-2 py-1 border rounded"}),h("button",{type:"button",onClick:function(){setManualIncs(manualIncs.filter(function(_,j){return j!==idx;}));},className:"sm:col-span-1 text-rose-600 font-bold"},"✕"),h("input",{placeholder:"Опис інциденту",value:inc.description,onChange:function(e){var v=e.target.value;setManualIncs(manualIncs.map(function(x,j){return j===idx?Object.assign({},x,{description:v}):x;}));},className:"sm:col-span-6 px-2 py-1 border rounded"}),h("input",{placeholder:"Реакція / ліквідація",value:inc.resolution,onChange:function(e){var v=e.target.value;setManualIncs(manualIncs.map(function(x,j){return j===idx?Object.assign({},x,{resolution:v}):x;}));},className:"sm:col-span-6 px-2 py-1 border rounded"}));}))
+          ),
+          manual.type==="custom_report"&&h("div",{className:"space-y-3"},h("div",{className:"flex justify-between items-center"},h("span",{className:"text-xs font-bold text-[#0c2340]"},"Показники індивідуальної форми ("+manualCustom.length+")"),h("button",{type:"button",onClick:function(){setManualCustom(manualCustom.concat([{label:"Новий показник",daily:0,total:0,note:""}]));},className:"px-2.5 py-1 rounded bg-[#0c2340] text-white text-xs font-semibold"},"+ Додати рядок")),manualCustom.map(function(f,idx){return h("div",{key:idx,className:"grid sm:grid-cols-12 gap-2 items-center text-xs p-2 border rounded-lg bg-slate-50/50"},h("input",{placeholder:"Назва показника",value:f.label,onChange:function(e){var v=e.target.value;setManualCustom(manualCustom.map(function(x,j){return j===idx?Object.assign({},x,{label:v}):x;}));},className:"sm:col-span-5 px-2 py-1 border rounded"}),h("input",{type:"number",placeholder:"Доба",value:f.daily,onChange:function(e){var v=Number(e.target.value)||0;setManualCustom(manualCustom.map(function(x,j){return j===idx?Object.assign({},x,{daily:v}):x;}));},className:"sm:col-span-2 px-2 py-1 border rounded text-right font-mono"}),h("input",{type:"number",placeholder:"Разом",value:f.total,onChange:function(e){var v=Number(e.target.value)||0;setManualCustom(manualCustom.map(function(x,j){return j===idx?Object.assign({},x,{total:v}):x;}));},className:"sm:col-span-2 px-2 py-1 border rounded text-right font-mono"}),h("input",{placeholder:"Примітка",value:f.note,onChange:function(e){var v=e.target.value;setManualCustom(manualCustom.map(function(x,j){return j===idx?Object.assign({},x,{note:v}):x;}));},className:"sm:col-span-2 px-2 py-1 border rounded"}),h("button",{type:"button",onClick:function(){setManualCustom(manualCustom.filter(function(_,j){return j!==idx;}));},className:"sm:col-span-1 text-rose-600 font-bold"},"✕"));})),
+          h("textarea",{rows:3,value:manual.notes,onChange:function(e){setManual(Object.assign({},manual,{notes:e.target.value}));},placeholder:"Загальний оперативний висновок зміни...",className:"w-full px-3 py-2 border rounded-lg text-xs"}),
+          h("button",{type:"button",onClick:async function(){
+            var entId=sess.role==="admin"?(manual.enterpriseId?Number(manual.enterpriseId):(db.enterprises.find(function(e){return manual.type==="mprs_daily"?e.code==="MPRS":(manual.type==="ampu_bulletin"?e.code==="AMPU":false);})||{}).id):sess.enterpriseId, ent=db.enterprises.find(function(e){return String(e.id)===String(entId);});
+            if(!ent){alert("Оберіть підприємство, яке відповідає типу звіту.");return;}
+            var autoTitle=(manual.type==="mprs_daily"?"Оперативна інформація КП «МПРС» станом на ":(manual.type==="ampu_bulletin"?"Оперативна інформація ДП «АМПУ» станом на ":(ent.shortName+" · Звіт станом на ")))+manual.time+" "+manual.date.split("-").reverse().join(".");
+            var hasApp=manualApp.eventType||manualApp.actions||manualApp.result, prevRep=editingRepId?db.reports.find(function(x){return x.id===editingRepId;}):null, rawP=prevRep?.rawPayload?Object.assign({},prevRep.rawPayload):{};
+            if(manual.type==="mprs_daily"&&hasApp)rawP.appendix=manualApp; if(manual.type==="custom_report")rawP.customFields=manualCustom;
+            var repObj={id:editingRepId||Date.now(),enterpriseId:entId,reportType:manual.type,reportDate:manual.date,reportTime:manual.time,periodStart:manual.periodStart||null,periodEnd:manual.periodEnd||null,title:manual.title.trim()||autoTitle,dispatcherName:manual.dispatcher||ent.shortName,sourceFilename:prevRep?.sourceFilename||null,status:editingRepId?(prevRep?.status||"approved"):(sess.role==="admin"?"approved":"submitted"),unitsOnDuty:manual.type==="mprs_daily"?manual.unitsOnDuty:null,unitsTotal:manual.type==="mprs_daily"?manual.unitsTotal:null,summaryNotes:manual.notes||autoTitle,enterprise:{id:ent.id,code:ent.code,shortName:ent.shortName,name:ent.name,category:ent.category},mprsIndicators:manual.type==="mprs_daily"?manualInds:[],canalStatuses:manual.type==="ampu_bulletin"?manualCanals:[],portStatuses:manual.type==="ampu_bulletin"?manualPorts:[],securityIncidents:manual.type==="ampu_bulletin"?manualIncs:[],rawPayload:Object.keys(rawP).length?rawP:null};
+            try{var res=await persistReportToSupabase(repObj,Boolean(editingRepId));var nextReports=editingRepId?db.reports.map(function(x){return x.id===editingRepId?res.report:x;}):[res.report].concat(db.reports);var next=Object.assign({},db,{reports:nextReports});saveDb(next);setDb(next);setEditingRepId(null);setManual(Object.assign({},manual,{title:"",notes:""}));setManualIncs([]);setManualApp({eventType:"",source:"",actions:"",result:""});setTab("reports");setSelId(res.report.id);}catch(ex){alert("Помилка Supabase: "+(ex.message||ex));}
+          },className:"px-6 py-2.5 rounded-lg bg-[#0c2340] text-white text-xs font-bold hover:bg-[#12355b]"},editingRepId?"💾 Зберегти зміни у Supabase":"Зберегти звіт у Supabase")
+        )
+      ),
+
+      tab==="incidents"&&h("div",{className:"space-y-6"},
+        portsGridWidget,
+        h("div",{className:"card p-5 space-y-4"},
+          h("div",{className:"flex flex-wrap justify-between items-center gap-2"},h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Журнал безпекових подій та обмежень ("+filteredIncidents.length+")"),h("div",{className:"inline-flex gap-1 bg-slate-100 p-1 rounded-lg text-xs"},[["all","Усі"],["high","Критичні"],["medium","Середні"],["low","Низькі"]].map(function(f){return h("button",{key:f[0],onClick:function(){setIncFilter(f[0]);},className:"px-2.5 py-1 rounded "+(incFilter===f[0]?"bg-white font-bold shadow-sm":"")},f[1]);}))),
+          h("div",{className:"overflow-x-auto"},h("table",{className:"w-full text-left text-xs border-collapse"},h("thead",null,h("tr",{className:"border-b text-slate-500"},h("th",{className:"p-2"},"Локація"),h("th",{className:"p-2"},"Час"),h("th",{className:"p-2"},"Рівень"),h("th",{className:"p-2"},"Опис"),h("th",{className:"p-2"},"Реакція"))),h("tbody",{className:"divide-y"},filteredIncidents.map(function(inc,i){return h("tr",{key:i,className:"hover:bg-slate-50/70"},h("td",{className:"p-2 font-semibold"},inc.portOrArea),h("td",{className:"p-2 font-mono whitespace-nowrap"},inc.incidentTime),h("td",{className:"p-2"},h("span",{className:"px-2 py-0.5 rounded font-bold "+(inc.severity==="high"?"bg-rose-100 text-rose-700":inc.severity==="medium"?"bg-amber-100 text-amber-700":"bg-sky-100 text-sky-700")},inc.severity)),h("td",{className:"p-2"},inc.description),h("td",{className:"p-2 text-emerald-700"},inc.resolution));}))))
+        )
+      ),
+
+      tab==="admin"&&sess.role==="admin"&&h("div",{className:"space-y-6"},
+        h("div",{className:"card p-5 space-y-4 border-l-4 border-[#c59b27]"},
+          h("div",null,h("h3",{className:"text-sm font-bold text-[#0c2340]"},"📊 Звіти керівництву у Word (.doc) з графіками та таблицями"),h("p",{className:"text-xs text-slate-500"},"Альбомний формат A4 у стилі Міністерства · Кожен графік з нового рядка · Нумерація сторінок знизу з 2-ї сторінки.")),
+          h("div",{className:"grid lg:grid-cols-2 gap-4 text-xs"},
+            h("div",{className:"p-3.5 rounded-xl border bg-slate-50/70 space-y-2"},
+              h("div",{className:"flex flex-wrap items-center justify-between gap-2"},h("div",{className:"font-bold text-[#0c2340]"},"На окрему дату:"),h("div",{className:"flex items-center gap-2"},h("input",{type:"date",value:repDate,onChange:function(e){setRepDate(e.target.value);},className:"px-2.5 py-1.5 border rounded-lg"}),h("button",{type:"button",onClick:function(){exportExecutiveWord(db,"date",repDate,repFrom,repTo,"all");},className:"px-3.5 py-1.5 rounded-lg bg-[#0284c7] text-white font-bold hover:brightness-110"},"📝 Довідка за дату (.doc)"))),
+              h("div",{className:"text-[11px] font-mono text-slate-500"},"На "+repDate+": МПРС "+(findRepForDate(db.reports,"mprs_daily",repDate)?"✓":"✗")+" · АМПУ "+(findRepForDate(db.reports,"ampu_bulletin",repDate)?"✓":"✗"))
+            ),
+            h("div",{className:"p-3.5 rounded-xl border bg-slate-50/70 space-y-2"},
+              h("div",{className:"font-bold text-[#0c2340]"},"Загальний за період (за підприємством або всі):"),
+              h("div",{className:"flex flex-wrap items-center gap-2"},
+                h("select",{value:repEnt,onChange:function(e){setRepEnt(e.target.value);},className:"px-2.5 py-1.5 border rounded-lg font-semibold"},h("option",{value:"all"},"Усі підприємства"),db.enterprises.map(function(e){return h("option",{key:e.id,value:String(e.id)},e.shortName);})),
+                h("input",{type:"date",value:repFrom,onChange:function(e){setRepFrom(e.target.value);},className:"px-2 py-1.5 border rounded-lg"}),
+                h("input",{type:"date",value:repTo,onChange:function(e){setRepTo(e.target.value);},className:"px-2 py-1.5 border rounded-lg"}),
+                h("button",{type:"button",onClick:function(){exportExecutiveWord(db,"period",repDate,repFrom,repTo,repEnt);},className:"px-3.5 py-1.5 rounded-lg bg-[#0c2340] text-white font-bold hover:bg-[#12355b]"},"📑 Загальний звіт (.doc)")
+              )
+            )
+          )
+        ),
+        h("div",{className:"card p-5 flex flex-wrap items-center justify-between gap-4"},
+          h("div",null,h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Резервне копіювання, експорт SQL та автономний index.html"),h("p",{className:"text-xs text-slate-500"},"Кнопка «index.html» зберігає готовий файл із поточними ключами Supabase для публікації на GitHub.")),
+          h("div",{className:"flex flex-wrap gap-2 text-xs font-bold"},
+            h("button",{onClick:function(){dlFile("ops_reporting_backup_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(db,null,2),"application/json");},className:"px-3 py-2 rounded-lg border hover:bg-slate-50"},"⤓ Резерв JSON"),
+            h("label",{className:"px-3 py-2 rounded-lg border hover:bg-slate-50 cursor-pointer"},"⤒ Відновити JSON",h("input",{type:"file",accept:".json",className:"hidden",onChange:async function(e){var f=e.target.files[0];if(!f)return;var p=JSON.parse(await f.text());if(p&&Array.isArray(p.reports)){saveDb(p);setDb(p);setAdminMsg("Резерв JSON відновлено.");}}})),
+            h("button",{onClick:function(){var html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;if(sbUrl&&sbKey){html=html.replace(/var NEXT_PUBLIC_SUPABASE_URL = "[^"]*";/,'var NEXT_PUBLIC_SUPABASE_URL = "'+sbUrl.trim()+'";').replace(/var NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "[^"]*";/,'var NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "'+sbKey.trim()+'";');}dlFile("index.html",html,"text/html;charset=utf-8");},className:"px-3 py-2 rounded-lg border hover:bg-slate-50"},"📄 index.html"),
+            h("button",{onClick:exportZip1,className:"px-3 py-2 rounded-lg bg-[#0c2340] text-white"},"📦 Завантажити zip1")
+          )
+        ),
+        h("div",{className:"card p-6 space-y-4"},
+          h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Підключення до Supabase (схема "+SUPABASE_SCHEMA+")"),
+          h("div",{className:"grid sm:grid-cols-2 gap-3 text-xs"},h("input",{type:"url",value:sbUrl,onChange:function(e){setSbUrl(e.target.value);},placeholder:"NEXT_PUBLIC_SUPABASE_URL",className:"px-3 py-2 border rounded-lg"}),h("input",{type:"text",value:sbKey,onChange:function(e){setSbKey(e.target.value);},placeholder:"NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",className:"px-3 py-2 border rounded-lg font-mono"})),
+          h("div",{className:"flex flex-wrap gap-3 items-center"},
+            h("button",{type:"button",onClick:function(){localStorage.setItem(SB_CFG_KEY,JSON.stringify({url:sbUrl.trim(),key:sbKey.trim()}));syncFromSupabase();},className:"px-4 py-2 bg-[#0c2340] text-white rounded-lg text-xs font-bold"},"Підключити та синхронізувати"),
+            h("button",{type:"button",onClick:function(){localStorage.removeItem(SB_CFG_KEY);setSbUrl(NEXT_PUBLIC_SUPABASE_URL);setSbKey(NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);setTimeout(syncFromSupabase,50);},className:"px-3 py-2 border rounded-lg text-xs font-semibold hover:bg-slate-50"},"↺ Скинути до стандартних"),
+            h("span",{className:"text-xs text-slate-500"},syncStatus)
+          )
+        ),
+        h("div",{className:"card p-6 space-y-4"},
+          h("h3",{className:"text-sm font-bold text-[#0c2340]"},"Підприємства, паролі та конструктор форм"),
+          adminMsg&&h("div",{className:"text-xs font-semibold text-emerald-700"},adminMsg),
+          db.enterprises.map(function(ent){return h("div",{key:ent.id,className:"py-3 border-b space-y-2 text-xs"},
+            h("div",{className:"flex flex-wrap items-center justify-between gap-2"},
+              h("div",null,h("span",{className:"font-bold text-sm"},ent.shortName+" · "),h("span",{className:"font-mono text-slate-500"},ent.code),h("div",{className:"text-slate-500"},ent.name+" · ",h("span",{className:ent.hasPasscode?"text-emerald-600 font-semibold":"text-amber-600 font-semibold"},ent.hasPasscode?"Пароль призначено":"Пароль не призначено"))),
+              h("div",{className:"flex flex-wrap gap-2"},
+                h("button",{type:"button",onClick:function(){if(editSchemaEntId===ent.id){setEditSchemaEntId(null);return;}setEditSchemaEntId(ent.id);setSchemaDraft(Array.isArray(ent.formSchema)&&ent.formSchema.length?ent.formSchema.map(function(s){return Object.assign({},s);}):[{label:"Оперативний показник 1"}]);},className:"px-3 py-1.5 border rounded-lg font-semibold hover:border-[#c59b27]"},"⚙ Форма звіту"),
+                h("input",{type:"password",placeholder:"Новий пароль (мін. 6)",value:newEntPass[ent.id]||"",onChange:function(e){setNewEntPass(Object.assign({},newEntPass,(function(o){o[ent.id]=e.target.value;return o;})({})));},className:"px-2.5 py-1.5 border rounded-lg"}),
+                h("button",{type:"button",onClick:async function(){var p=(newEntPass[ent.id]||"").trim();if(p.length<6){setAdminMsg("Пароль має бути не менше 6 символів");return;}var hPass=hashStr(p),sb=getSupabaseClient();if(sb){var upd=await sb.from("enterprises").update({access_passcode_hash:hPass}).eq("id",ent.id);if(upd.error){setAdminMsg("Помилка Supabase: "+upd.error.message);return;}}var next=Object.assign({},db,{enterprises:db.enterprises.map(function(x){return x.id===ent.id?Object.assign({},x,{pass:hPass,hasPasscode:true}):x;})});saveDb(next);setDb(next);setNewEntPass(Object.assign({},newEntPass,(function(o){o[ent.id]="";return o;})({})));setAdminMsg("Пароль для "+ent.shortName+" збережено"+(sb?" у Supabase!":" локально."));},className:"px-3 py-1.5 bg-[#0c2340] text-white rounded-lg font-semibold"},"Встановити пароль")
+              )
+            ),
+            editSchemaEntId===ent.id&&h("div",{className:"p-3 rounded-xl bg-slate-50 border space-y-2"},
+              h("div",{className:"flex justify-between items-center"},h("span",{className:"font-bold text-[#0c2340]"},"Поля індивідуальної форми для "+ent.shortName),h("button",{type:"button",onClick:function(){setSchemaDraft(schemaDraft.concat([{label:"Новий показник"}]));},className:"px-2 py-1 rounded bg-[#0c2340] text-white"},"+ Додати поле")),
+              schemaDraft.map(function(f,idx){return h("div",{key:idx,className:"flex gap-2"},h("input",{value:f.label,onChange:function(e){var v=e.target.value;setSchemaDraft(schemaDraft.map(function(x,j){return j===idx?{label:v}:x;}));},className:"flex-1 px-2.5 py-1 border rounded bg-white"}),h("button",{type:"button",onClick:function(){setSchemaDraft(schemaDraft.filter(function(_,j){return j!==idx;}));},className:"text-rose-600 font-bold px-2"},"✕"));}),
+              h("button",{type:"button",onClick:async function(){var sb=getSupabaseClient();if(sb){var u=await sb.from("enterprises").update({form_schema:schemaDraft}).eq("id",ent.id);if(u.error){setAdminMsg("Для збереження шаблону в Supabase виконайте: ALTER TABLE ops_reporting.enterprises ADD COLUMN IF NOT EXISTS form_schema JSONB;");return;}}var next=Object.assign({},db,{enterprises:db.enterprises.map(function(x){return x.id===ent.id?Object.assign({},x,{formSchema:schemaDraft}):x;})});saveDb(next);setDb(next);setEditSchemaEntId(null);setAdminMsg("Форму звіту збережено!");},className:"px-3 py-1.5 bg-emerald-600 text-white rounded font-bold"},"Зберегти шаблон форми")
+            )
+          );}),
+          h("div",{className:"pt-3 space-y-3"},
+            h("div",{className:"text-xs font-bold text-[#0c2340]"},"+ Додати нове підприємство / філію"),
+            h("div",{className:"grid sm:grid-cols-5 gap-2 text-xs"},
+              h("input",{placeholder:"Код (PORT_ODESA)",value:newEnt.code,onChange:function(e){setNewEnt(Object.assign({},newEnt,{code:e.target.value.toUpperCase()}));},className:"px-2.5 py-2 border rounded-lg"}),
+              h("input",{placeholder:"Коротка назва",value:newEnt.shortName,onChange:function(e){setNewEnt(Object.assign({},newEnt,{shortName:e.target.value}));},className:"px-2.5 py-2 border rounded-lg"}),
+              h("input",{placeholder:"Повна офіційна назва",value:newEnt.name,onChange:function(e){setNewEnt(Object.assign({},newEnt,{name:e.target.value}));},className:"px-2.5 py-2 border rounded-lg"}),
+              h("select",{value:newEnt.category,onChange:function(e){setNewEnt(Object.assign({},newEnt,{category:e.target.value}));},className:"px-2.5 py-2 border rounded-lg"},h("option",{value:"custom"},"Індивідуальна форма (нове підприємство)"),h("option",{value:"port_authority"},"Бюлетень ДП «АМПУ»"),h("option",{value:"sar"},"Добовий звіт КП «МПРС»")),
+              h("input",{type:"password",placeholder:"Пароль (опц.)",value:newEnt.pass,onChange:function(e){setNewEnt(Object.assign({},newEnt,{pass:e.target.value}));},className:"px-2.5 py-2 border rounded-lg"})
+            ),
+            h("button",{type:"button",onClick:async function(){
+              if(!newEnt.code.trim()||!newEnt.shortName.trim()||!newEnt.name.trim())return;
+              var hPass=newEnt.pass.trim().length>=6?hashStr(newEnt.pass.trim()):null, sb=getSupabaseClient(), createdId=Date.now();
+              if(sb){var ins=await sb.from("enterprises").insert({code:newEnt.code.trim(),short_name:newEnt.shortName.trim(),name:newEnt.name.trim(),category:newEnt.category,access_passcode_hash:hPass,is_active:true}).select().single();if(ins.error){setAdminMsg("Помилка Supabase: "+ins.error.message);return;}createdId=ins.data.id;}
+              var entObj={id:createdId,code:newEnt.code.trim(),shortName:newEnt.shortName.trim(),name:newEnt.name.trim(),category:newEnt.category,pass:hPass,hasPasscode:Boolean(hPass),isActive:true,formSchema:null};
+              var next=Object.assign({},db,{enterprises:db.enterprises.concat([entObj])}); saveDb(next); setDb(next); setNewEnt({code:"",shortName:"",name:"",category:"custom",pass:""});
+              setAdminMsg("Підприємство створено! Натисніть «⚙ Форма звіту» для налаштування полів.");
+            },className:"px-4 py-2 bg-[#0284c7] text-white rounded-lg text-xs font-bold"},"Створити підприємство")
+          )
+        )
+      )
+    );
+  }
+  ReactDOM.createRoot($("appRoot")).render(h(App));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1925 @@
+{
+  "exportedAt": "2026-11-30T14:23:34.385Z",
+  "enterprises": [
+    {
+      "id": 1,
+      "code": "MPRS",
+      "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+      "shortName": "КП «МПРС»",
+      "category": "sar",
+      "description": "Державний морський рятувально-координаційний центр (ДМРКЦ) та Береговий радіоцентр ГМЗЛБ Морських районів А1, А2.",
+      "isActive": true,
+      "hasPasscode": false
+    },
+    {
+      "id": 2,
+      "code": "AMPU",
+      "name": "Державне підприємство «Адміністрація морських портів України»",
+      "shortName": "ДП «АМПУ»",
+      "category": "port_authority",
+      "description": "Оперативний моніторинг морських портів України, судноплавних каналів, енергозабезпечення та надзвичайних ситуацій.",
+      "isActive": true,
+      "hasPasscode": false
+    }
+  ],
+  "reports": [
+    {
+      "id": 15,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 29.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 29.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:23:01.819Z",
+      "updatedAt": "2026-11-30T14:23:01.819Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 254,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 3567,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 14,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 28.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 28.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:22:52.214Z",
+      "updatedAt": "2026-11-30T14:22:52.214Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 254,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 2,
+          "ytdCount": 3567,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 13,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 27.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 27.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:21:49.215Z",
+      "updatedAt": "2026-11-30T14:21:49.215Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 1,
+          "ytdCount": 25,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 21,
+          "ytdCount": 254,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 3565,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 12,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 27.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 27.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:21:38.808Z",
+      "updatedAt": "2026-11-30T14:21:38.808Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 1,
+          "ytdCount": 25,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 21,
+          "ytdCount": 254,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 3565,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 11,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 25.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 0 за добу (0 з поч. року). Джерело: DAILY REPORT 25.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:20:47.645Z",
+      "updatedAt": "2026-11-30T14:20:47.645Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 24,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 233,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 3561,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 10,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 24.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 0 за добу (0 з поч. року). Джерело: DAILY REPORT 24.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:20:23.534Z",
+      "updatedAt": "2026-11-30T14:20:23.534Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 24,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 233,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 3,
+          "ytdCount": 3561,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 9,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 23.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 23.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:20:11.292Z",
+      "updatedAt": "2026-11-30T14:20:11.292Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 24,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 233,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 3558,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 8,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 22.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 22.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:19:55.947Z",
+      "updatedAt": "2026-11-30T14:19:55.947Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 24,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 233,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 3558,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 7,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 21.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 21.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:19:43.278Z",
+      "updatedAt": "2026-11-30T14:19:43.278Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 24,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 233,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 7,
+          "ytdCount": 3558,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 6,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 20.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 20.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:18:34.780Z",
+      "updatedAt": "2026-11-30T14:18:34.780Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 24,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 233,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 3551,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 5,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "dispatcherName": "ДМРКЦ КП «МПРС»",
+      "sourceFilename": "DAILY REPORT 19.11.2026.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Повідомлень «Safety»: 4 за добу (7 з поч. року). Джерело: DAILY REPORT 19.11.2026.pdf.",
+      "createdAt": "2026-11-30T14:18:15.133Z",
+      "updatedAt": "2026-11-30T14:18:15.133Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 24,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 233,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 2,
+          "ytdCount": 3551,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 4,
+          "ytdCount": 7,
+          "hasAppendix": false
+        }
+      ],
+      "canalStatuses": [],
+      "portStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 2,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-30",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 30.11.2026",
+      "sourceFilename": "DAILY_REPORT_30.11.2026_7baa5eaa.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (райони А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Оброблено 9 викликів «Safety» (3255 з початку року).",
+      "createdAt": "2026-11-30T14:13:40.697Z",
+      "updatedAt": "2026-11-30T14:13:40.697Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 211,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 254,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 595,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами (у т.ч. з безпосереднім ескортуванням)",
+          "dailyCount": 0,
+          "ytdCount": 3567,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 9,
+          "ytdCount": 3255,
+          "hasAppendix": false
+        }
+      ],
+      "portStatuses": [],
+      "canalStatuses": [],
+      "securityIncidents": []
+    },
+    {
+      "id": 4,
+      "enterpriseId": 2,
+      "reportType": "ampu_bulletin",
+      "reportDate": "2026-11-30",
+      "reportTime": "06:00",
+      "periodStart": "29.11.2026 06:00",
+      "periodEnd": "30.11.2026 06:00",
+      "title": "Оперативна інформація ДП «АМПУ» станом на 06:00 30.11.2026",
+      "dispatcherName": "В.О. Істомін",
+      "sourceFilename": "___06.00_30.11.2026_ea8058f0.pdf",
+      "status": "approved",
+      "summaryNotes": "Добове зведення станом на 06:00 30.11.2026. Канал Суліна закрито через погоду, гирло Бистре та Український морський коридор відкрито. Південний, Одеса, Чорноморськ, Ізмаїл, Рені — без обмежень живлення.",
+      "createdAt": "2026-11-30T14:13:40.697Z",
+      "updatedAt": "2026-11-30T14:13:40.697Z",
+      "enterprise": {
+        "id": 2,
+        "code": "AMPU",
+        "name": "Державне підприємство «Адміністрація морських портів України»",
+        "shortName": "ДП «АМПУ»",
+        "category": "port_authority"
+      },
+      "mprsIndicators": [],
+      "portStatuses": [
+        {
+          "portName": "Морський порт Південний",
+          "powerStatus": "restored",
+          "powerDetails": "12:00 28.11 відсутнє електропостачання на всіх об’єктах; 14:00 28.11 відновлено на АТ «ОПЗ», ПФ ДП «АМПУ», ТОВ «Дельта Вільмар»; 10:20 29.11 відновлено на всіх об’єктах. Працює без обмежень.",
+          "incidentsSummary": "10:56–11:00 29.11.2026 влучання БПЛА в адмінбудівлю ПФ ДП «АМПУ» №605 (не використовується). Пожежу ліквідовано о 12:24 ДСНС. Постраждалих немає.",
+          "hasIncident": true,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Чорноморськ",
+          "powerStatus": "normal",
+          "powerDetails": "Без обмежень по енергозабезпеченню",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Одеса",
+          "powerStatus": "normal",
+          "powerDetails": "Без обмежень по енергозабезпеченню",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Ізмаїл",
+          "powerStatus": "normal",
+          "powerDetails": "Без обмежень по енергозабезпеченню",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Рені",
+          "powerStatus": "normal",
+          "powerDetails": "Без обмежень. РП «Орлівка» та паромний комплекс працюють у штатному режимі.",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Усть-Дунайськ",
+          "powerStatus": "restricted",
+          "powerDetails": "Працює з обмеженнями по енергозабезпеченню: на об’єктах ТОВ «Вімексім Логістік» (м. Вилкове та причальна споруда на 40-му км р. Дунай) відсутнє електроживлення.",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Обмеження живлення"
+        },
+        {
+          "portName": "Морський порт Миколаїв",
+          "powerStatus": "normal",
+          "powerDetails": "Працює в штатному режимі",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "СМП «Ольвія»",
+          "powerStatus": "normal",
+          "powerDetails": "Працює в штатному режимі",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Білгород-Дністровський",
+          "powerStatus": "normal",
+          "powerDetails": "Працює в штатному режимі",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        }
+      ],
+      "canalStatuses": [
+        {
+          "canalName": "Канал Суліна",
+          "isOpen": false,
+          "statusText": "Закрито для руху суден",
+          "reason": "Несприятливі погодні умови з 22:00 27.11.2026"
+        },
+        {
+          "canalName": "МПК гирло «Бистре»",
+          "isOpen": true,
+          "statusText": "Відкрито",
+          "reason": "Прохід суден до портів Дунаю відкрито"
+        },
+        {
+          "canalName": "Бузько-Дніпровсько-Лиманський канал",
+          "isOpen": false,
+          "statusText": "Закрито для руху суден",
+          "reason": "Обмеження навігації воєнного стану"
+        },
+        {
+          "canalName": "Херсонський морський канал",
+          "isOpen": false,
+          "statusText": "Закрито для руху суден",
+          "reason": "Обмеження навігації воєнного стану"
+        },
+        {
+          "canalName": "Український морський коридор (Велика Одеса)",
+          "isOpen": true,
+          "statusText": "Відкрито",
+          "reason": "Прохід суден коридором до портів Великої Одеси відкрито"
+        }
+      ],
+      "securityIncidents": [
+        {
+          "id": 4,
+          "reportId": 4,
+          "enterpriseId": 2,
+          "portOrArea": "Морський порт Південний",
+          "incidentTime": "29.11.2026 10:56–12:24",
+          "category": "shelling_damage",
+          "severity": "high",
+          "description": "Влучання невідомого військового засобу (імовірно БПЛА) в адмінбудівлю ПФ ДП «АМПУ» №605 під час повітряної тривоги, ліквідація пожежі ДСНС.",
+          "resolution": "Пожежу ліквідовано о 12:24 29.11.2026, постраждалі відсутні.",
+          "casualties": 0,
+          "enterprise": {
+            "id": 2,
+            "code": "AMPU",
+            "shortName": "ДП «АМПУ»"
+          },
+          "report": {
+            "id": 4,
+            "reportDate": "2026-11-30",
+            "reportTime": "06:00",
+            "title": "Оперативна інформація ДП «АМПУ» станом на 06:00 30.11.2026"
+          }
+        },
+        {
+          "id": 5,
+          "reportId": 4,
+          "enterpriseId": 2,
+          "portOrArea": "Морський порт Усть-Дунайськ",
+          "incidentTime": "30.11.2026 06:00",
+          "category": "power_outage",
+          "severity": "low",
+          "description": "Триває відсутність електроживлення на об’єктах портового оператора ТОВ «Вімексім Логістік» (м. Вилкове та 40-й км р. Дунай).",
+          "resolution": "Порт працює з обмеженнями по енергозабезпеченню.",
+          "casualties": 0,
+          "enterprise": {
+            "id": 2,
+            "code": "AMPU",
+            "shortName": "ДП «АМПУ»"
+          },
+          "report": {
+            "id": 4,
+            "reportDate": "2026-11-30",
+            "reportTime": "06:00",
+            "title": "Оперативна інформація ДП «АМПУ» станом на 06:00 30.11.2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "enterpriseId": 2,
+      "reportType": "ampu_bulletin",
+      "reportDate": "2026-11-29",
+      "reportTime": "20:00",
+      "periodStart": "29.11.2026 06:00",
+      "periodEnd": "29.11.2026 20:00",
+      "title": "Оперативна інформація ДП «АМПУ» станом на 20:00 29.11.2026",
+      "dispatcherName": "В.О. Істомін",
+      "sourceFilename": "___20.00_29.11.2026_83441703.pdf",
+      "status": "approved",
+      "summaryNotes": "Усть-Дунайськ з обмеженнями живлення (ТОВ «Вімексім Логістік»). У порту Південний відновлено електропостачання на всіх об’єктах о 10:20; о 10:56–11:00 зафіксовано влучання БПЛА в адмінбудівлю №605, пожежу ліквідовано о 12:24 без постраждалих.",
+      "createdAt": "2026-11-30T14:13:40.697Z",
+      "updatedAt": "2026-11-30T14:13:40.697Z",
+      "enterprise": {
+        "id": 2,
+        "code": "AMPU",
+        "name": "Державне підприємство «Адміністрація морських портів України»",
+        "shortName": "ДП «АМПУ»",
+        "category": "port_authority"
+      },
+      "mprsIndicators": [],
+      "portStatuses": [
+        {
+          "portName": "Морський порт Південний",
+          "powerStatus": "restored",
+          "powerDetails": "12:00 28.11 відсутнє електропостачання на всіх об’єктах; 14:00 28.11 відновлено на АТ «ОПЗ», ПФ ДП «АМПУ», ТОВ «Дельта Вільмар»; 10:20 29.11 відновлено на всіх об’єктах. Працює без обмежень.",
+          "incidentsSummary": "10:56–11:00 29.11.2026 влучання БПЛА в адмінбудівлю ПФ ДП «АМПУ» №605 (не використовується). Пожежу ліквідовано о 12:24 ДСНС. Постраждалих немає.",
+          "hasIncident": true,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Чорноморськ",
+          "powerStatus": "normal",
+          "powerDetails": "Без обмежень по енергозабезпеченню",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Одеса",
+          "powerStatus": "normal",
+          "powerDetails": "Без обмежень по енергозабезпеченню",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Ізмаїл",
+          "powerStatus": "normal",
+          "powerDetails": "Без обмежень по енергозабезпеченню",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Рені",
+          "powerStatus": "normal",
+          "powerDetails": "Без обмежень. РП «Орлівка» та паромний комплекс працюють у штатному режимі.",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Усть-Дунайськ",
+          "powerStatus": "restricted",
+          "powerDetails": "Працює з обмеженнями по енергозабезпеченню: на об’єктах ТОВ «Вімексім Логістік» (м. Вилкове та причальна споруда на 40-му км р. Дунай) відсутнє електроживлення.",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Обмеження живлення"
+        },
+        {
+          "portName": "Морський порт Миколаїв",
+          "powerStatus": "normal",
+          "powerDetails": "Працює в штатному режимі",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "СМП «Ольвія»",
+          "powerStatus": "normal",
+          "powerDetails": "Працює в штатному режимі",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        },
+        {
+          "portName": "Морський порт Білгород-Дністровський",
+          "powerStatus": "normal",
+          "powerDetails": "Працює в штатному режимі",
+          "incidentsSummary": "Інформація щодо АП та НС за добу не надходила",
+          "hasIncident": false,
+          "operationalMode": "Штатний режим"
+        }
+      ],
+      "canalStatuses": [
+        {
+          "canalName": "Канал Суліна",
+          "isOpen": false,
+          "statusText": "Закрито для руху суден",
+          "reason": "Несприятливі погодні умови з 22:00 27.11.2026"
+        },
+        {
+          "canalName": "МПК гирло «Бистре»",
+          "isOpen": true,
+          "statusText": "Відкрито",
+          "reason": "Прохід суден до портів Дунаю відкрито"
+        },
+        {
+          "canalName": "Бузько-Дніпровсько-Лиманський канал",
+          "isOpen": false,
+          "statusText": "Закрито для руху суден",
+          "reason": "Обмеження навігації воєнного стану"
+        },
+        {
+          "canalName": "Херсонський морський канал",
+          "isOpen": false,
+          "statusText": "Закрито для руху суден",
+          "reason": "Обмеження навігації воєнного стану"
+        },
+        {
+          "canalName": "Український морський коридор (Велика Одеса)",
+          "isOpen": true,
+          "statusText": "Відкрито",
+          "reason": "Прохід суден коридором до портів Великої Одеси відкрито"
+        }
+      ],
+      "securityIncidents": [
+        {
+          "id": 1,
+          "reportId": 3,
+          "enterpriseId": 2,
+          "portOrArea": "Морський порт Південний",
+          "incidentTime": "29.11.2026 10:56–12:24",
+          "category": "shelling_damage",
+          "severity": "high",
+          "description": "Під час повітряної тривоги (10:56–11:00) зафіксовано влучання невідомого військового засобу (імовірно БПЛА) в адмінбудівлю ПФ ДП «АМПУ» №605 (не використовується в повсякденній діяльності), виникла пожежа.",
+          "resolution": "О 12:24 29.11.2026 пожежу ліквідовано силами та засобами пожежних розрахунків ДСНС. Постраждалі відсутні.",
+          "casualties": 0,
+          "enterprise": {
+            "id": 2,
+            "code": "AMPU",
+            "shortName": "ДП «АМПУ»"
+          },
+          "report": {
+            "id": 3,
+            "reportDate": "2026-11-29",
+            "reportTime": "20:00",
+            "title": "Оперативна інформація ДП «АМПУ» станом на 20:00 29.11.2026"
+          }
+        },
+        {
+          "id": 2,
+          "reportId": 3,
+          "enterpriseId": 2,
+          "portOrArea": "Морський порт Південний",
+          "incidentTime": "28.11.2026 12:00 — 29.11.2026 10:20",
+          "category": "power_outage",
+          "severity": "medium",
+          "description": "Повна відсутність електропостачання на об’єктах портової інфраструктури з 12:00 28.11.2026; о 14:00 28.11 відновлено на АТ «ОПЗ», ПФ ДП «АМПУ» та ТОВ «Дельта Вільмар».",
+          "resolution": "Станом на 10:20 29.11.2026 електропостачання відновлено на всіх об’єктах порту.",
+          "casualties": 0,
+          "enterprise": {
+            "id": 2,
+            "code": "AMPU",
+            "shortName": "ДП «АМПУ»"
+          },
+          "report": {
+            "id": 3,
+            "reportDate": "2026-11-29",
+            "reportTime": "20:00",
+            "title": "Оперативна інформація ДП «АМПУ» станом на 20:00 29.11.2026"
+          }
+        },
+        {
+          "id": 3,
+          "reportId": 3,
+          "enterpriseId": 2,
+          "portOrArea": "Морський порт Усть-Дунайськ",
+          "incidentTime": "29.11.2026 20:00",
+          "category": "power_outage",
+          "severity": "low",
+          "description": "На об’єктах портового оператора ТОВ «Вімексім Логістік» (офісна будівля в м. Вилкове, причальна споруда на 40-му км р. Дунай) відсутнє електроживлення.",
+          "resolution": "Порт працює з обмеженнями по енергозабезпеченню.",
+          "casualties": 0,
+          "enterprise": {
+            "id": 2,
+            "code": "AMPU",
+            "shortName": "ДП «АМПУ»"
+          },
+          "report": {
+            "id": 3,
+            "reportDate": "2026-11-29",
+            "reportTime": "20:00",
+            "title": "Оперативна інформація ДП «АМПУ» станом на 20:00 29.11.2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "enterpriseId": 1,
+      "reportType": "mprs_daily",
+      "reportDate": "2026-11-29",
+      "reportTime": "08:00",
+      "title": "Оперативна інформація КП «МПРС» станом на 08:00 29.11.2026",
+      "sourceFilename": "DAILY_REPORT_29.11.2026_9310a1e5.pdf",
+      "status": "approved",
+      "unitsOnDuty": 4,
+      "unitsTotal": 7,
+      "summaryNotes": "ДМРКЦ та Береговий радіоцентр ГМЗЛБ (райони А1, А2) працюють цілодобово. На чергуванні 4 з 7 одиниць. Оброблено 9 викликів «Safety».",
+      "createdAt": "2026-11-30T14:13:40.697Z",
+      "updatedAt": "2026-11-30T14:13:40.697Z",
+      "enterprise": {
+        "id": 1,
+        "code": "MPRS",
+        "name": "Казенне підприємство «Морська пошуково-рятувальна служба»",
+        "shortName": "КП «МПРС»",
+        "category": "sar"
+      },
+      "mprsIndicators": [
+        {
+          "indicatorOrder": 1,
+          "indicatorCode": "distress_signals",
+          "indicatorName": "Прийнято та опрацьовано сигналів лиха",
+          "dailyCount": 0,
+          "ytdCount": 211,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 2,
+          "indicatorCode": "sar_operations",
+          "indicatorName": "Проведено пошуково-рятувальних операцій",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 3,
+          "indicatorCode": "persons_rescued",
+          "indicatorName": "Врятовано/надано допомогу осіб",
+          "dailyCount": 0,
+          "ytdCount": 254,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 4,
+          "indicatorCode": "medical_consultations",
+          "indicatorName": "Організовано медичних консультацій",
+          "dailyCount": 0,
+          "ytdCount": 0,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 5,
+          "indicatorCode": "medical_evacuations",
+          "indicatorName": "Організовано/здійснено евакуацій за медичними показниками",
+          "dailyCount": 0,
+          "ytdCount": 5,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 6,
+          "indicatorCode": "aviation_sar",
+          "indicatorName": "Здійснено заходів з пошуково-рятувального забезпечення польотів авіації над морем",
+          "dailyCount": 0,
+          "ytdCount": 595,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 7,
+          "indicatorCode": "war_zone_escort",
+          "indicatorName": "Пошуково-рятувальне забезпечення переходу суден через зону воєнних дій встановленими маршрутами (у т.ч. з безпосереднім ескортуванням)",
+          "dailyCount": 0,
+          "ytdCount": 3567,
+          "hasAppendix": false
+        },
+        {
+          "indicatorOrder": 8,
+          "indicatorCode": "emergency_vessels",
+          "indicatorName": "Залучення плавзасобів для пошуково-рятувального забезпечення ліквідації надзвичайних подій у взаємодії з іншими суб’єктами НСПРМ",
+          "dailyCount": 0,
+          "ytdCount": 1,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 9,
+          "indicatorCode": "mas_assistance",
+          "indicatorName": "Надання допомоги морським суднам для запобігання виникнення надзвичайних подій (MAS) згідно резолюції IMO A.950(23)",
+          "dailyCount": 0,
+          "ytdCount": 25,
+          "hasAppendix": true
+        },
+        {
+          "indicatorOrder": 10,
+          "indicatorCode": "safety_calls",
+          "indicatorName": "Прийнято та оброблено повідомлень/викликів категорії «Safety» від морських суден",
+          "dailyCount": 9,
+          "ytdCount": 3246,
+          "hasAppendix": false
+        }
+      ],
+      "portStatuses": [],
+      "canalStatuses": [],
+      "securityIncidents": []
+    }
+  ],
+  "incidents": [
+    {
+      "id": 4,
+      "reportId": 4,
+      "enterpriseId": 2,
+      "portOrArea": "Морський порт Південний",
+      "incidentTime": "29.11.2026 10:56–12:24",
+      "category": "shelling_damage",
+      "severity": "high",
+      "description": "Влучання невідомого військового засобу (імовірно БПЛА) в адмінбудівлю ПФ ДП «АМПУ» №605 під час повітряної тривоги, ліквідація пожежі ДСНС.",
+      "resolution": "Пожежу ліквідовано о 12:24 29.11.2026, постраждалі відсутні.",
+      "casualties": 0,
+      "enterprise": {
+        "id": 2,
+        "code": "AMPU",
+        "shortName": "ДП «АМПУ»"
+      },
+      "report": {
+        "id": 4,
+        "reportDate": "2026-11-30",
+        "reportTime": "06:00",
+        "title": "Оперативна інформація ДП «АМПУ» станом на 06:00 30.11.2026"
+      }
+    },
+    {
+      "id": 5,
+      "reportId": 4,
+      "enterpriseId": 2,
+      "portOrArea": "Морський порт Усть-Дунайськ",
+      "incidentTime": "30.11.2026 06:00",
+      "category": "power_outage",
+      "severity": "low",
+      "description": "Триває відсутність електроживлення на об’єктах портового оператора ТОВ «Вімексім Логістік» (м. Вилкове та 40-й км р. Дунай).",
+      "resolution": "Порт працює з обмеженнями по енергозабезпеченню.",
+      "casualties": 0,
+      "enterprise": {
+        "id": 2,
+        "code": "AMPU",
+        "shortName": "ДП «АМПУ»"
+      },
+      "report": {
+        "id": 4,
+        "reportDate": "2026-11-30",
+        "reportTime": "06:00",
+        "title": "Оперативна інформація ДП «АМПУ» станом на 06:00 30.11.2026"
+      }
+    },
+    {
+      "id": 1,
+      "reportId": 3,
+      "enterpriseId": 2,
+      "portOrArea": "Морський порт Південний",
+      "incidentTime": "29.11.2026 10:56–12:24",
+      "category": "shelling_damage",
+      "severity": "high",
+      "description": "Під час повітряної тривоги (10:56–11:00) зафіксовано влучання невідомого військового засобу (імовірно БПЛА) в адмінбудівлю ПФ ДП «АМПУ» №605 (не використовується в повсякденній діяльності), виникла пожежа.",
+      "resolution": "О 12:24 29.11.2026 пожежу ліквідовано силами та засобами пожежних розрахунків ДСНС. Постраждалі відсутні.",
+      "casualties": 0,
+      "enterprise": {
+        "id": 2,
+        "code": "AMPU",
+        "shortName": "ДП «АМПУ»"
+      },
+      "report": {
+        "id": 3,
+        "reportDate": "2026-11-29",
+        "reportTime": "20:00",
+        "title": "Оперативна інформація ДП «АМПУ» станом на 20:00 29.11.2026"
+      }
+    },
+    {
+      "id": 2,
+      "reportId": 3,
+      "enterpriseId": 2,
+      "portOrArea": "Морський порт Південний",
+      "incidentTime": "28.11.2026 12:00 — 29.11.2026 10:20",
+      "category": "power_outage",
+      "severity": "medium",
+      "description": "Повна відсутність електропостачання на об’єктах портової інфраструктури з 12:00 28.11.2026; о 14:00 28.11 відновлено на АТ «ОПЗ», ПФ ДП «АМПУ» та ТОВ «Дельта Вільмар».",
+      "resolution": "Станом на 10:20 29.11.2026 електропостачання відновлено на всіх об’єктах порту.",
+      "casualties": 0,
+      "enterprise": {
+        "id": 2,
+        "code": "AMPU",
+        "shortName": "ДП «АМПУ»"
+      },
+      "report": {
+        "id": 3,
+        "reportDate": "2026-11-29",
+        "reportTime": "20:00",
+        "title": "Оперативна інформація ДП «АМПУ» станом на 20:00 29.11.2026"
+      }
+    },
+    {
+      "id": 3,
+      "reportId": 3,
+      "enterpriseId": 2,
+      "portOrArea": "Морський порт Усть-Дунайськ",
+      "incidentTime": "29.11.2026 20:00",
+      "category": "power_outage",
+      "severity": "low",
+      "description": "На об’єктах портового оператора ТОВ «Вімексім Логістік» (офісна будівля в м. Вилкове, причальна споруда на 40-му км р. Дунай) відсутнє електроживлення.",
+      "resolution": "Порт працює з обмеженнями по енергозабезпеченню.",
+      "casualties": 0,
+      "enterprise": {
+        "id": 2,
+        "code": "AMPU",
+        "shortName": "ДП «АМПУ»"
+      },
+      "report": {
+        "id": 3,
+        "reportDate": "2026-11-29",
+        "reportTime": "20:00",
+        "title": "Оперативна інформація ДП «АМПУ» станом на 20:00 29.11.2026"
+      }
+    }
+  ]
+}
